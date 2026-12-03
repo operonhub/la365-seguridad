@@ -1,0 +1,4 @@
+# Solo se sube lo que Vercel publica
+/*
+!dist
+!vercel.json

@@ -44,13 +44,17 @@ Para pasar a producción, cuando el cliente confirme el dominio oficial:
 
 ## Publicar
 
-**Hosting final: Vercel** (proyecto `la365-seguridad`).
+**Hosting final: Vercel.** El proyecto es `la365-seguridad`, en el equipo "Santiago's projects", y responde en https://la365-seguridad.vercel.app.
+
+El repo (`operonhub/la365-seguridad`) es **privado y de una organización**. El plan Hobby de Vercel no permite conectar ese tipo de repo, así que **el push no publica solo**: el deploy se hace a mano desde esta carpeta.
 
 ```powershell
 python build.py
 git add -A; git commit -m "..."; git push
-vercel deploy --prod      # desde esta carpeta, si el push no dispara el deploy solo
+vercel deploy --prod
 ```
+
+`.vercelignore` hace que solo se suban `dist/` y `vercel.json`. Para tener deploy automático en cada push hay dos caminos: pasar Vercel a Pro, o hacer público el repo.
 
 **Vista previa vieja en Netlify** (solo para comparar):
 - ⚠️ La carpeta sigue vinculada al sitio de la demo vieja (`.netlify/state.json` → la365-seguridad-demo). Esa demo se conserva para que el cliente compare la versión anterior con la nueva, así que **nunca** hay que usar `netlify deploy` sin `--site`.
