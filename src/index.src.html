@@ -1,0 +1,1121 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L&amp;A 365 · Seguridad Privada en Buenos Aires</title>
+<meta name="description" content="L&A 365 S.R.L. — Seguridad privada en Ciudad de Buenos Aires. Vigilancia física, control de accesos, consorcios, industrias y eventos. Atención 24 h, los 365 días.">
+<meta name="theme-color" content="#0b0b0c">
+<!--SEO-->
+<link rel="icon" href="assets/logo-la365.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/SVGLoader.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/environments/RoomEnvironment.js" crossorigin>
+<link rel="preload" href="assets/logo-3d.json" as="fetch" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&display=swap&text=__HAND__" rel="stylesheet">
+<script>
+/* La intro se ve una vez por pestaña; ?nointro la saltea. Se decide antes de pintar para que no parpadee. */
+(function(){var d=document.documentElement,seen=false;try{seen=!!sessionStorage.getItem('la365-intro');sessionStorage.setItem('la365-intro','1')}catch(e){}
+if(!seen&&!/nointro/.test(location.search)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('intro');})();
+</script>
+<style>
+:root{
+  --ink:#0b0b0c; --panel:#131315; --line:#272522;
+  --text:#ece6d8; --muted:#958f84;
+  --gold:#d8ab45; --gold-hi:#f3d47e; --gold-lo:#9a6c1c;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --sans:"Archivo",system-ui,sans-serif;
+  --gutter:clamp(16px,4vw,56px);
+  --max:1260px;
+  --ease:cubic-bezier(.2,.75,.15,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ink);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.wide{font-stretch:125%;font-variation-settings:"wdth" 125}
+.eyebrow{color:var(--gold);display:flex;gap:12px;align-items:center}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+::selection{background:var(--gold);color:#111}
+
+/* ================= BOTONES ================= */
+.btn{position:relative;display:inline-flex;align-items:center;gap:14px;height:60px;padding:0 22px 0 8px;font-weight:700;font-size:16px;letter-spacing:.01em;border-radius:4px;isolation:isolate;overflow:hidden;transition:transform .5s var(--ease),box-shadow .4s}
+.btn .chip{width:44px;height:44px;border-radius:3px;display:grid;place-items:center;flex:none}
+.btn .chip svg{width:21px;height:21px}
+.btn .arrow{width:18px;height:18px;margin-left:6px;transition:transform .4s var(--ease)}
+/* primario: placa de metal dorado */
+.btn-primary{color:#140f05;background:linear-gradient(180deg,#f6dc8c 0%,#ddb04c 48%,#bf8b29 52%,#d9aa45 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 0 rgba(90,58,7,.45),0 14px 34px -14px rgba(216,171,69,.75)}
+.btn-primary .chip{background:#140f05;color:var(--gold-hi)}
+.btn-primary::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);transform:translateX(-120%);transition:transform .9s var(--ease)}
+/* secundario: fantasma con relleno que sube */
+.btn-ghost{color:var(--text);padding-left:8px;box-shadow:inset 0 0 0 1px rgba(236,230,216,.22)}
+.btn-ghost .chip{background:rgba(236,230,216,.07);color:var(--gold)}
+.btn-ghost::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--text);transform:translateY(101%);transition:transform .5s var(--ease)}
+@media (hover:hover){
+  .btn-primary:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 0 rgba(90,58,7,.45),0 18px 44px -12px rgba(216,171,69,.95)}
+  .btn-primary:hover::after{transform:translateX(120%)}
+  .btn:hover .arrow{transform:translateX(5px)}
+  .btn-ghost:hover{color:#111}
+  .btn-ghost:hover::before{transform:none}
+  .btn-ghost:hover .chip{background:#111}
+}
+.btn-sm{height:44px;padding:0 16px 0 5px;font-size:14px;gap:10px}
+.btn-sm .chip{width:34px;height:34px}
+.btn-sm .chip svg{width:17px;height:17px}
+
+/* ================= INTRO (la arma el canvas 3D del hero) ================= */
+.boot{position:absolute;left:0;right:0;bottom:11svh;z-index:3;display:none;justify-items:center;gap:10px;color:var(--muted);text-align:center;pointer-events:none}
+.intro .boot{display:grid}
+.boot b{color:var(--gold);font-weight:500}
+.boot small{color:#58534b;font-size:10px}
+.intro #top,.intro .hero-copy,.intro .hero-hud{opacity:0}
+.intro .hero::after{opacity:0}
+
+/* ================= NAV ================= */
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+header.solid{background:rgba(11,11,12,.82);backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px);border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:40px;height:auto}
+.brand strong{font-weight:800;font-size:17px;letter-spacing:.06em;line-height:1.1}
+.brand small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--muted);font-weight:400}
+.nav-links{display:flex;gap:34px;align-items:center;font-size:15px;color:#cfc8b9}
+.nav-links > a:not(.btn){position:relative}
+.nav-links > a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+@media (hover:hover){.nav-links > a:not(.btn):hover::after{transform:scaleX(1);transform-origin:left}}
+
+/* ================= HERO ================= */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:150px 0 80px;overflow:hidden;isolation:isolate;background:var(--ink)}
+/* el escudo 3D gira de fondo, visto por una cámara de vigilancia */
+#stage{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:-2;opacity:0;transition:opacity 1.2s}
+#stage.on{opacity:1}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;transition:opacity 1.2s;background:linear-gradient(90deg,rgba(11,11,12,.85) 0%,rgba(11,11,12,.5) 36%,transparent 58%)}
+.hero-fallback{display:none;position:absolute;z-index:-2;right:9%;top:50%;width:min(34vw,440px);transform:translateY(-50%)}
+.no3d .hero-fallback{display:block}
+.no3d #stage{display:none}
+.hero-copy{position:relative;z-index:2;width:100%}
+.hero-copy > div{max-width:680px}
+.hud.hero-hud{position:absolute;inset:98px var(--gutter) 22px;z-index:1}
+.hud.glitch{transform:translate(3px,-1px);filter:drop-shadow(-2px 0 rgba(229,72,77,.75)) drop-shadow(2px 0 rgba(90,200,255,.6))}
+.status{display:inline-flex;align-items:center;gap:12px;color:#cfc8b9}
+.dot{width:8px;height:8px;border-radius:50%;background:#4fd18b;box-shadow:0 0 0 0 rgba(79,209,139,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(79,209,139,0)}100%{box-shadow:0 0 0 0 rgba(79,209,139,0)}}
+.hero h1{font-weight:850;font-size:clamp(40px,5.5vw,92px);font-stretch:110%!important;font-variation-settings:"wdth" 110!important;line-height:.93;letter-spacing:-.025em;margin:26px 0 30px}
+.line{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.line > span{display:inline-block}
+.hero h1 em{font-style:normal;background:linear-gradient(180deg,#f8e2a0,#d8ab45 55%,#a8761f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:48ch;color:#cfc8b9;font-size:clamp(17px,1.4vw,19.5px)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+.facts{display:flex;gap:clamp(26px,4vw,56px);margin-top:54px;padding-top:24px;border-top:1px solid var(--line)}
+.facts div{display:grid;gap:2px}
+.facts b{font-size:clamp(30px,3vw,42px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.facts b small{font-size:.55em;color:var(--gold);margin-left:2px}
+.facts div > span{color:var(--muted);font-size:14.5px}
+
+/* HUD de cámara de vigilancia */
+.hud{position:absolute;inset:16px;z-index:4;pointer-events:none;color:#e9e3d3;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.hud i{position:absolute;width:26px;height:26px;border-color:var(--gold);border-style:solid;border-width:0}
+.hud i:nth-child(1){top:0;left:0;border-top-width:2px;border-left-width:2px}
+.hud i:nth-child(2){top:0;right:0;border-top-width:2px;border-right-width:2px}
+.hud i:nth-child(3){bottom:0;left:0;border-bottom-width:2px;border-left-width:2px}
+.hud i:nth-child(4){bottom:0;right:0;border-bottom-width:2px;border-right-width:2px}
+.hud .tl{position:absolute;top:10px;left:38px}
+.hud .tr{position:absolute;top:10px;right:38px;display:flex;gap:12px;align-items:center;font-variant-numeric:tabular-nums}
+.hud .rec{color:#ff5a5f;font-weight:500}
+.hud.hero-hud .tr{font-size:13px;top:6px}
+.hud.hero-hud .tr::before{width:11px;height:11px;box-shadow:0 0 12px #e5484d}
+.hud .tr::before{order:-1;content:"";width:8px;height:8px;border-radius:50%;background:#e5484d;animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.hud .bl{position:absolute;bottom:10px;left:38px;font-variant-numeric:tabular-nums}
+.hud .br{position:absolute;bottom:10px;right:38px;color:var(--gold)}
+
+/* ================= SECTORES: muro de monitores ================= */
+.monitors{background:var(--panel);border-block:1px solid var(--line)}
+.wall{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:10px;background:#070707;border-radius:6px;box-shadow:inset 0 0 0 1px #1f1d1a,0 40px 80px -40px #000}
+.mon{position:relative;aspect-ratio:16/10;background:radial-gradient(120% 90% at 50% 40%,#141312,#0a0a0a);border-radius:3px;overflow:hidden;isolation:isolate;color:var(--gold);transition:box-shadow .4s}
+.mon img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) sepia(.32) contrast(1.18) brightness(.62);transform:scale(1.06);transition:filter .5s,transform 9s linear}
+.mon.on img{transform:scale(1.01)}
+.mon-st{position:absolute;right:11px;top:25px;z-index:4;font-size:9px;letter-spacing:.14em;color:#8f887a}
+.zz,.zz *,.zz *::before,.zz *::after{animation-play-state:paused!important}
+.mon::before{content:"";position:absolute;inset:-50%;z-index:2;pointer-events:none;background-image:var(--noise);opacity:.07;animation:static .4s steps(4) infinite;transition:opacity .35s}
+.mon::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px),linear-gradient(rgba(0,0,0,.55),transparent 28%,transparent 55%,rgba(0,0,0,.85)),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.6))}
+.mon.boot::before{opacity:.85}
+@keyframes static{25%{transform:translate(-7%,4%)}50%{transform:translate(5%,-6%)}75%{transform:translate(-3%,-2%)}}
+.mon-cam,.mon-rec{position:absolute;top:9px;z-index:4;font-size:10px;letter-spacing:.14em;color:#bdb6a7}
+.mon-cam{left:11px}
+.mon-rec{right:11px;display:flex;gap:6px;align-items:center;color:var(--gold);opacity:0;transition:opacity .3s .2s}
+.mon.on .mon-rec{opacity:1}
+.mon-rec::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 6px var(--gold);animation:blink 2.4s steps(2) infinite}
+.mon h3{position:absolute;left:11px;bottom:8px;z-index:4;font-size:clamp(13px,1.15vw,16px);font-weight:700;letter-spacing:-.005em;line-height:1.15;color:var(--text)}
+@media (hover:hover){
+  .mon:hover{box-shadow:inset 0 0 0 1px var(--gold)}
+  .mon:hover img{filter:grayscale(.15) sepia(.15) contrast(1.08) brightness(.85);animation:jitter .5s steps(2) 1}
+}
+@keyframes jitter{25%{transform:translate(2px,-1px)}50%{transform:translate(-2px,1px)}75%{transform:translate(1px,0)}}
+
+/* Dibujo de líneas (planos y monitores): cada trazo se dibuja al encenderse */
+.d{stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 1.5s var(--ease) calc(var(--i,0)*.07s)}
+.f{opacity:0;transition:opacity .6s calc(.7s + var(--i,0)*.07s)}
+.on .d{stroke-dashoffset:0}
+.on .f{opacity:1}
+.m{stroke:#5f594f}
+.f.m{stroke:#5f594f}
+
+/* ================= SECCIONES ================= */
+section{padding:clamp(84px,11vw,150px) 0;position:relative}
+.sec-head{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;margin-bottom:64px}
+.sec-head h2,.h2{font-size:clamp(36px,4.8vw,66px);line-height:.98;font-weight:800;letter-spacing:-.02em;margin-top:18px}
+.sec-head p{color:var(--muted);max-width:44ch;justify-self:end}
+
+/* Servicios: planos que se dibujan (scroll con panel fijo en escritorio) */
+.plans{display:grid;grid-template-columns:1fr 1.08fr;gap:clamp(40px,6vw,96px);align-items:start}
+.plan-step{min-height:64vh;display:flex;flex-direction:column;justify-content:center;padding:36px 0;opacity:.28;transition:opacity .5s}
+.plan-step.on{opacity:1}
+.plan-num{color:var(--gold)}
+.plan-step h3{font-size:clamp(28px,3.1vw,44px);font-weight:800;letter-spacing:-.015em;line-height:1.02;margin:14px 0 16px}
+.plan-step p{color:#cfc8b9;max-width:46ch}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips li{box-shadow:inset 0 0 0 1px var(--line);padding:6px 12px;font-size:14px;color:#cfc8b9;border-radius:2px}
+.plan-stage{position:sticky;top:13vh;height:74vh;display:grid;grid-template-rows:auto 1fr auto;background:#0e0e10;border-radius:4px;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.plan-bar,.plan-foot{display:flex;justify-content:space-between;gap:12px;padding:14px 18px;color:var(--muted);font-size:11px}
+.plan-bar{border-bottom:1px solid var(--line)}
+.plan-bar span:first-child{color:var(--gold)}
+.plan-foot{border-top:1px solid var(--line)}
+.scale{display:flex;align-items:center;gap:8px}
+.scale i{width:48px;height:6px;border:1px solid var(--muted);border-top:0}
+.plan-canvas,.plan-step .plan-fig{background-image:linear-gradient(rgba(216,171,69,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(216,171,69,.055) 1px,transparent 1px);background-size:24px 24px;background-position:center}
+.plan-canvas{position:relative}
+.plan-canvas .plan-fig{position:absolute;inset:5% 6%;opacity:0;transition:opacity .45s}
+.plan-canvas .plan-fig.on{opacity:1}
+.plan-fig svg{display:block;width:100%;height:100%;overflow:visible;color:var(--gold)}
+.plan-fig text{font-family:var(--mono);font-size:9px;letter-spacing:.14em;fill:var(--muted);stroke:none}
+.plan-fig .dot,.plan-fig .walker{fill:var(--gold);stroke:none}
+.plan-fig .crowd{fill:#6d665a;stroke:none}
+.plan-fig .chk{stroke:var(--ink);stroke-width:2;opacity:0}
+.plan-fig text{font-size:6.5px;letter-spacing:.12em}
+.plan-fig .wl{stroke:var(--gold);stroke-width:.9}
+.plan-fig .thin{stroke-width:.7}
+.plan-fig .hatch{fill:url(#hatch);stroke:none}
+.plan-fig .hatch2{fill:url(#hatch2);stroke:none}
+.plan-fig .cut{fill:#0e0e10;stroke:none}
+.plan-fig .wn{stroke:var(--gold);stroke-width:.45}
+.plan-fig .leaf{stroke:var(--gold);stroke-width:.8}
+.plan-fig .sw{stroke:#6b655a;stroke-width:.5;stroke-dasharray:2 2}
+.plan-fig .dm{stroke:#57524a;stroke-width:.45}
+.plan-fig .ax{stroke:#3b3732;stroke-width:.45;stroke-dasharray:10 3 2 3}
+.plan-fig .bub{stroke:#57524a;stroke-width:.6;fill:#0e0e10}
+.plan-fig .fov{fill:rgba(216,171,69,.07);stroke:var(--gold);stroke-width:.4;stroke-dasharray:2 3}
+.plan-fig .camb,.plan-fig .gd,.plan-fig .northp{fill:var(--gold);stroke:none}
+.plan-fig .gr{stroke:var(--gold);stroke-width:.6}
+.plan-fig .zone{fill:rgba(216,171,69,.05);stroke:var(--gold);stroke-width:.5;stroke-dasharray:3 3}
+.plan-fig .fur{stroke:#8a8274;stroke-width:.6}
+.plan-fig .dash{stroke-dasharray:2 2}
+.plan-fig .rm{fill:#b3aa98;font-size:6.5px;letter-spacing:.22em}
+.plan-fig .t{fill:var(--muted);font-size:5.5px}
+.plan-fig .tg{fill:var(--gold);font-size:5.5px}
+.plan-fig .pin{fill:#0e0e10;font-size:6px;font-weight:700;letter-spacing:0}
+.plan-fig .barrier{stroke:var(--gold);stroke-width:2.2}
+.plan-fig .carmove{fill:#0e0e10;stroke:var(--gold);stroke-width:.9}
+.plan-fig .trail{stroke:var(--gold);stroke-width:1.5;stroke-dasharray:1 1}
+.plan-fig .chkon{stroke:#0e0e10;stroke-width:1.4}
+.plan-fig .exitp{stroke:var(--gold);stroke-width:1}
+.plan-fig .camg{transform-box:view-box;animation:camsweep 7s ease-in-out infinite}
+@keyframes camsweep{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+.ping{stroke:var(--gold);stroke-width:1;transform-box:fill-box;transform-origin:center;animation:ping 2.4s ease-out infinite}
+@keyframes ping{0%{opacity:.7;transform:scale(.55)}100%{opacity:0;transform:scale(1.2)}}
+.flow{stroke:var(--gold);stroke-dasharray:6 7;animation:flow 1.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-26}}
+.arm{transform-box:view-box;transform-origin:73px 184px;animation:arm 5s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes arm{0%,22%{transform:rotate(0)}38%,68%{transform:rotate(-72deg)}84%,100%{transform:rotate(0)}}
+.win{fill:var(--gold);stroke:none;opacity:0;animation:win 7s steps(1) infinite}
+@keyframes win{0%,46%{opacity:0}47%,100%{opacity:.5}}
+.eye{transform-box:view-box;transform-origin:282px 51px;animation:eye 6s ease-in-out infinite}
+@keyframes eye{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(16deg)}}
+
+/* Método: libro de novedades */
+.method{background:var(--panel);border-block:1px solid var(--line);overflow:hidden}
+.book{--ink2:#25367c;--rule:42px;--mcol:96px;--gap:22px;position:relative;max-width:1000px;margin:0 auto;background:#ebe4d3;color:#2a2722;border-radius:3px 6px 6px 3px;padding:clamp(22px,4vw,44px) clamp(18px,4.4vw,56px) clamp(26px,4vw,40px);box-shadow:0 50px 90px -40px rgba(0,0,0,.9),0 2px 0 #d8cfba,0 4px 0 #cdc3ab,0 6px 0 #c2b79d;transform:rotate(-.6deg)}
+.book::before{content:"";position:absolute;inset:0 auto 0 0;width:44px;border-radius:inherit;background:linear-gradient(90deg,rgba(60,45,20,.22),transparent);pointer-events:none}
+.book::after{content:"";position:absolute;inset:0;border-radius:inherit;background-image:var(--noise);opacity:.045;pointer-events:none}
+.book-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 24px;font-size:10.5px;color:#6d665a;padding-bottom:12px;border-bottom:2px solid #2a2722}
+.book-head span:first-child{color:#2a2722;font-weight:500}
+.log{list-style:none;position:relative;background:repeating-linear-gradient(180deg,transparent 0 calc(var(--rule) - 1px),rgba(37,54,124,.2) calc(var(--rule) - 1px) var(--rule))}
+.log::before{content:"";position:absolute;top:0;bottom:0;left:calc(var(--mcol) + var(--gap) / 2);width:4px;border-inline:1px solid rgba(176,58,52,.4)}
+.log li{display:grid;grid-template-columns:var(--mcol) 1fr auto;column-gap:var(--gap);line-height:var(--rule)}
+.hw{font-family:"Caveat",cursive;font-weight:500;font-size:28px;color:var(--ink2)}
+.log time{white-space:nowrap}
+.log p{margin:0}
+.log .w{display:inline-block}
+.log li b{font-size:10px;font-weight:500;letter-spacing:.12em;color:#8a8274;white-space:nowrap;transition:color .5s}
+.log li.on b{color:#2a2722}
+.book-sign{display:flex;justify-content:flex-end;align-items:flex-end;gap:clamp(18px,4vw,40px);margin-top:28px;position:relative;z-index:1}
+.sig svg{display:block;width:170px;height:58px;overflow:visible}
+.sig path{fill:none;stroke:var(--ink2);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.3s cubic-bezier(.5,0,.3,1)}
+.book.signed .sig path{stroke-dashoffset:0}
+.sig small{display:block;border-top:1px solid #2a2722;padding-top:6px;margin-top:2px;font-size:9.5px;color:#6d665a}
+.stamp{color:var(--ink2);border:3px double currentColor;border-radius:4px;padding:9px 14px 8px;text-align:center;font-weight:900;font-size:21px;letter-spacing:.06em;line-height:1;opacity:0;transform:rotate(-9deg) scale(1.7);transition:opacity .15s,transform .45s cubic-bezier(.3,1.7,.5,1)}
+.stamp small{display:block;font-family:var(--mono);font-weight:500;font-size:8.5px;letter-spacing:.22em;margin-top:6px}
+.book.stamped .stamp{opacity:.82;transform:rotate(-9deg) scale(1)}
+
+/* Personal + pilares */
+.crew{display:grid;grid-template-columns:5fr 6fr;gap:clamp(32px,6vw,96px);align-items:start}
+.crew-photo{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:4px}
+@media (min-width:961px){.crew-photo{position:sticky;top:110px}}
+.crew-photo img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;filter:grayscale(.9) contrast(1.12) brightness(.82)}
+.crew-photo figcaption{position:absolute;left:0;bottom:0;background:var(--ink);padding:12px 16px;color:var(--gold)}
+.crew h2{margin:18px 0 26px}
+.pil-k{color:var(--muted);font-size:11px;margin-top:46px}
+.pil{list-style:none;margin-top:14px;border-top:1px solid var(--line)}
+.pil li{display:grid;grid-template-columns:44px 1fr;column-gap:12px;padding:20px 0 22px;border-bottom:1px solid var(--line)}
+.pil li > .mono{color:var(--muted);padding-top:.9em;transition:color .5s}
+.pil b{font-size:clamp(28px,3.4vw,48px);font-weight:800;line-height:1.04;letter-spacing:-.02em;color:#3a3731;transition:color .5s}
+.pil p{grid-column:2;color:var(--muted);font-size:16px;margin-top:6px;max-width:46ch;opacity:.5;transition:opacity .5s}
+.pil li.lit b{color:var(--text)}
+.pil li.lit > .mono{color:var(--gold)}
+.pil li.lit p{opacity:1}
+.pil li.lit:last-child b{color:var(--gold)}
+
+/* CTA final */
+.final{padding-bottom:110px}
+.cta-card{position:relative;border-radius:6px;background:radial-gradient(120% 140% at 0% 0%,#211c12,var(--panel) 55%);padding:clamp(30px,6vw,80px);display:grid;grid-template-columns:1.25fr 1fr;gap:48px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.cta-card::before{content:"";position:absolute;inset:0;padding:1px;border-radius:inherit;background:conic-gradient(from var(--a),transparent 0 78%,var(--gold-hi) 90%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:beam 6s linear infinite;pointer-events:none}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes beam{to{--a:360deg}}
+.cta-card .wm{position:absolute;right:-60px;bottom:-90px;width:340px;opacity:.06;pointer-events:none;filter:grayscale(1)}
+.cta-card h2{margin:18px 0 22px}
+.cta-card p{color:#cfc8b9;max-width:44ch}
+.cta-card .btn{margin-top:34px}
+.contact{display:grid;align-content:center;border-left:1px solid var(--line);padding-left:clamp(24px,4vw,48px);position:relative}
+.contact a{display:grid;gap:4px;padding:18px 0;border-bottom:1px solid var(--line)}
+.contact a:last-of-type{border:0}
+.hab{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:14px 16px;border-radius:6px;background:rgba(216,171,69,.06);box-shadow:inset 0 0 0 1px rgba(216,171,69,.22);color:#cfc8b9;font-size:13.5px;line-height:1.45}
+.hab svg{width:18px;height:18px;flex:none;fill:var(--gold);margin-top:1px}
+.contact .mono{color:var(--muted);font-size:11px}
+.contact b{font-weight:600;font-size:18px;word-break:break-word;transition:color .3s,transform .5s var(--ease);display:inline-block}
+@media (hover:hover){.contact a:hover b{color:var(--gold);transform:translateX(6px)}}
+.ev{margin-top:30px;display:grid;gap:22px}
+.ev fieldset{border:0;padding:0;margin:0;min-width:0}
+.ev legend{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:11px;margin-bottom:12px;padding:0}
+.ev legend i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--gold-lo);color:var(--gold);font-size:10px;letter-spacing:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;font-size:15px;font-weight:600;color:#cfc8b9;box-shadow:inset 0 0 0 1px rgba(236,230,216,.16);transition:box-shadow .3s,color .3s,background .3s}
+@media (hover:hover){.chips label:hover span{color:var(--text);box-shadow:inset 0 0 0 1px rgba(236,230,216,.4)}}
+.chips input:checked + span{color:var(--gold-hi);background:rgba(216,171,69,.09);box-shadow:inset 0 0 0 1px var(--gold)}
+.chips input:focus-visible + span{outline:2px solid var(--gold-hi);outline-offset:2px}
+.ev input[type=text]{width:100%;max-width:420px;height:48px;padding:0 16px;border:0;border-radius:6px;background:rgba(0,0,0,.28);box-shadow:inset 0 0 0 1px rgba(236,230,216,.16);color:var(--text);font:inherit;font-size:16px;transition:box-shadow .3s}
+.ev input[type=text]::placeholder{color:#6f695f}
+.ev input[type=text]:focus{outline:0;box-shadow:inset 0 0 0 1px var(--gold)}
+.ev-out{border-left:2px solid var(--gold-lo);padding:12px 16px;background:rgba(0,0,0,.24);border-radius:0 6px 6px 0;transition:background .5s}
+.ev-out .mono{font-size:10px;color:var(--muted)}
+.cta-card .ev-out p{color:var(--text);margin-top:4px;font-size:16px;max-width:none}
+.ev-out.pulse{background:rgba(216,171,69,.1);transition-duration:.05s}
+.cta-card .ev .btn{margin-top:4px;justify-self:start}
+
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:8px 28px;flex-wrap:wrap;align-items:center}
+footer .wrap > span:nth-child(2){font-size:12.5px;order:3;flex-basis:100%}
+
+/* WhatsApp flotante */
+.wa-float{position:fixed;right:20px;bottom:4.6rem;z-index:40;width:62px;height:62px;border-radius:50%;color:#140f05;display:grid;place-items:center;background:linear-gradient(180deg,#f6dc8c,#d3a23c 55%,#b8862a);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 12px 30px rgba(0,0,0,.55);transform:scale(0);transition:transform .45s cubic-bezier(.2,1.5,.4,1)}
+.wa-float.show{transform:scale(1)}
+.wa-float::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(216,171,69,.5);animation:ring 2.4s infinite}
+@keyframes ring{from{transform:scale(.85);opacity:1}to{transform:scale(1.35);opacity:0}}
+.wa-float svg{width:28px;height:28px}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width:960px){
+  .nav-links > a:not(.btn){display:none}
+  .hero{padding-top:96px;align-items:flex-start}
+  .hero-copy{margin-top:30svh}
+  .hero::after{background:linear-gradient(180deg,rgba(11,11,12,.2) 0%,transparent 20%,rgba(11,11,12,.6) 44%,rgba(11,11,12,.92) 68%)}
+  .hud.hero-hud{inset:88px 12px 14px}
+  .hero-fallback{right:50%;top:calc(96px + 4svh);transform:translateX(50%);width:min(56vw,280px)}
+  .sec-head,.crew,.cta-card{grid-template-columns:1fr}
+  .sec-head p{justify-self:start}
+  .wall{grid-template-columns:repeat(2,1fr);gap:8px;padding:8px}
+  .mon-st{display:none}
+  .mon-cam{font-size:9px;left:9px;top:8px}
+  .mon-rec{font-size:0;gap:0;right:9px;top:11px}
+  .plans{grid-template-columns:1fr}
+  .plan-stage{display:none}
+  .plan-step{min-height:0;opacity:1;padding:34px 0;border-top:1px solid var(--line)}
+  .plan-step .plan-fig{order:-1;aspect-ratio:4/3;padding:5%;margin-bottom:26px;border-radius:4px;background-color:#0e0e10;box-shadow:inset 0 0 0 1px var(--line)}
+  .book{transform:none;--mcol:58px;--gap:14px;--rule:38px}
+  .log li{grid-template-columns:var(--mcol) 1fr}
+  .log li b{grid-column:2}
+  .hw{font-size:24px}
+  .contact{border-left:0;padding-left:0;border-top:1px solid var(--line)}
+  .crew-photo{aspect-ratio:4/3}
+}
+@media (max-width:560px){
+  .nav .btn .label{display:none}
+  .nav .btn{padding-right:5px}
+  .brand small{display:none}
+  .hero-ctas .btn{width:100%}
+  .hero-ctas .btn .arrow{margin-left:auto}
+  .facts{gap:22px}
+  .facts div > span{font-size:13px}
+  .hud .long{display:none}
+  .hud{font-size:10px}
+  .hero-ctas .opt{display:none}
+  .cta-card .btn{width:100%}
+  .cta-card .ev .btn{justify-self:stretch}
+  .pil li{grid-template-columns:30px 1fr;column-gap:10px}
+  .pil b{font-size:clamp(24px,7vw,34px)}
+  .book-sign{justify-content:space-between;gap:12px}
+  .sig svg{width:112px;height:40px}
+  .stamp{font-size:14px;padding:7px 10px 6px;margin-left:4px}
+  .stamp small{font-size:7px;letter-spacing:.16em}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01s!important}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs><pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4" stroke="#d8ab45" stroke-width=".7" stroke-opacity=".55"/></pattern><pattern id="hatch2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#d8ab45" stroke-width=".5" stroke-opacity=".22"/></pattern></defs>
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.2.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+</svg>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#" class="brand" aria-label="L&A 365 inicio">
+      <img id="navLogo" src="assets/logo-la365.svg" alt="" width="40" height="44">
+      <strong class="wide">L&amp;A 365<small>Seguridad Privada S.R.L.</small></strong>
+    </a>
+    <nav class="nav-links">
+      <a href="#servicios">Servicios</a>
+      <a href="#metodo">Método</a>
+      <a href="#personal">Personal</a>
+      <a class="btn btn-primary btn-sm" data-wa href="#"><span class="chip"><svg><use href="#wa"/></svg></span><span class="label">WhatsApp</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <canvas id="stage" aria-hidden="true"></canvas>
+    <img class="hero-fallback" src="assets/logo-la365.svg" alt="" aria-hidden="true">
+    <div class="hud hero-hud" aria-hidden="true"><i></i><i></i><i></i><i></i>
+      <span class="tl">Cam 01<span class="long"> · Central L&amp;A 365</span></span>
+      <span class="tr"><span class="rec">Rec</span><span id="tc">00:00:00:00</span></span>
+      <span class="bl" id="camTime">--/--/---- --:--:--</span>
+      <span class="br">Señal estable</span>
+    </div>
+    <div class="boot mono" aria-hidden="true"><span id="bootTxt">Cam 01 · Conectando señal</span><b id="bootPct">000</b><small>Tocá para saltear</small></div>
+    <div class="wrap hero-copy">
+      <div>
+        <h1 class="wide"><span class="line"><span>La inseguridad</span></span><span class="line"><span>ya no es <em>su</em></span></span><span class="line"><span><em>problema.</em></span></span></h1>
+        <p class="lead h-fade">Vigilancia física, control de accesos y custodia para empresas, industrias, consorcios y comercios. Personal uniformado y capacitado, todos los días del año.</p>
+        <div class="hero-ctas h-fade">
+          <a class="btn btn-primary magnetic" data-wa href="#"><span class="chip"><svg><use href="#wa"/></svg></span>Pedir evaluación<span class="opt">&nbsp;por WhatsApp</span><svg class="arrow"><use href="#arrow"/></svg></a>
+          <a class="btn btn-ghost magnetic" href="tel:+541151182434"><span class="chip"><svg><use href="#phone"/></svg></span>Llamar ahora</a>
+        </div>
+        <div class="facts h-fade">
+          <div><b class="wide"><span data-count="24">24</span><small>h</small></b><span>Atención permanente</span></div>
+          <div><b class="wide" data-count="365">365</b><span>Días del año</span></div>
+          <div><b class="wide">1:1</b><span>Plan a medida por objetivo</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTORES: sala de monitoreo ===== -->
+  <section class="monitors" aria-labelledby="secTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="eyebrow mono rv">Central de operaciones</div><h2 class="wide split" id="secTitle">Un vigilador en cada puesto.</h2></div>
+        <p class="rv">Empresas, industrias, consorcios y eventos. Cada objetivo tiene personal propio en el lugar, y desde la central lo supervisamos las 24 horas.</p>
+      </div>
+      <ul class="wall" id="wall">
+      <li class="mon"><img src="assets/mon/empresas.webp" alt="Vigilador en el hall de acceso de un edificio corporativo" width="640" height="400" loading="lazy" decoding="async">
+        <span class="mon-cam mono">Puesto 02</span><span class="mon-rec mono">En servicio</span><h3>Empresas</h3><span class="mon-st mono">Reporte 21:58</span></li>
+      <li class="mon"><img src="assets/mon/industrias.webp" alt="Vigilador de L&amp;A 365 en el ingreso de una planta industrial" width="640" height="400" loading="lazy" decoding="async">
+        <span class="mon-cam mono">Puesto 03</span><span class="mon-rec mono">En servicio</span><h3>Industrias</h3><span class="mon-st mono">Reporte 22:01</span></li>
+      <li class="mon"><img src="assets/mon/comercios.webp" alt="Vigilador recorriendo el salón de un comercio" width="640" height="400" loading="lazy" decoding="async">
+        <span class="mon-cam mono">Puesto 04</span><span class="mon-rec mono">En servicio</span><h3>Comercios</h3><span class="mon-st mono">Reporte 21:47</span></li>
+      <li class="mon"><img src="assets/mon/consorcios.webp" alt="Vigilador en la puerta de acceso de un edificio" width="640" height="400" loading="lazy" decoding="async">
+        <span class="mon-cam mono">Puesto 05</span><span class="mon-rec mono">En servicio</span><h3>Consorcios</h3><span class="mon-st mono">Reporte 22:03</span></li>
+      <li class="mon"><img src="assets/mon/barrios.webp" alt="Garita de control en el ingreso de un barrio privado" width="640" height="400" loading="lazy" decoding="async">
+        <span class="mon-cam mono">Puesto 06</span><span class="mon-rec mono">En servicio</span><h3>Barrios privados</h3><span class="mon-st mono">Reporte 21:55</span></li>
+      <li class="mon"><img src="assets/mon/depositos.webp" alt="Vigilador controlando el portón de un depósito" width="640" height="400" loading="lazy" decoding="async">
+        <span class="mon-cam mono">Puesto 07</span><span class="mon-rec mono">En servicio</span><h3>Depósitos</h3><span class="mon-st mono">Reporte 22:04</span></li>
+      <li class="mon"><img src="assets/mon/educacion.webp" alt="Dos vigiladores coordinando en el ingreso de una institución" width="640" height="400" loading="lazy" decoding="async">
+        <span class="mon-cam mono">Puesto 08</span><span class="mon-rec mono">En servicio</span><h3>Instituciones educativas</h3><span class="mon-st mono">Reporte 21:52</span></li>
+      <li class="mon"><img src="assets/mon/eventos.webp" alt="Vigilador supervisando al público en un evento" width="640" height="400" loading="lazy" decoding="async">
+        <span class="mon-cam mono">Puesto 09</span><span class="mon-rec mono">En servicio</span><h3>Eventos</h3><span class="mon-st mono">Reporte 22:00</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== SERVICIOS: planos ===== -->
+  <section id="servicios">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="eyebrow mono rv">Servicios</div><h2 class="wide split">Protegemos lo que más importa.</h2></div>
+        <p class="rv">Cada lugar tiene riesgos distintos. Por eso cada servicio arranca con un análisis del objetivo y se planifica sobre el plano: personas, instalaciones, bienes y operaciones.</p>
+      </div>
+      <div class="plans" id="plans">
+        <div class="plan-list">
+        <article class="plan-step">
+          <span class="mono plan-num">01 / 06</span>
+          <h3 class="wide">Seguridad física</h3>
+          <p>Vigilancia presencial con funciones de prevención, control y protección, según los procedimientos definidos para cada objetivo.</p>
+          <ul class="chips"><li>Empresas</li><li>Comercios</li><li>Industrias</li><li>Depósitos</li><li>Instituciones</li><li>Establecimientos privados</li></ul>
+          <figure class="plan-fig" data-label="Plano 01 · Seguridad física"><svg viewBox="0 0 400 300" role="img" aria-label="Plano ilustrativo: seguridad física"><g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path class="f ax" d="M50 17 V294"/><circle class="f bub" cx="50" cy="10" r="6"/><text class="f t" x="50" y="12.3" text-anchor="middle">A</text><path class="f ax" d="M150 17 V294"/><circle class="f bub" cx="150" cy="10" r="6"/><text class="f t" x="150" y="12.3" text-anchor="middle">B</text><path class="f ax" d="M260 17 V294"/><circle class="f bub" cx="260" cy="10" r="6"/><text class="f t" x="260" y="12.3" text-anchor="middle">C</text><path class="f ax" d="M360 17 V294"/><circle class="f bub" cx="360" cy="10" r="6"/><text class="f t" x="360" y="12.3" text-anchor="middle">D</text><path class="f ax" d="M17 50 H394"/><circle class="f bub" cx="10" cy="50" r="6"/><text class="f t" x="10" y="52.3" text-anchor="middle">1</text><path class="f ax" d="M17 160 H394"/><circle class="f bub" cx="10" cy="160" r="6"/><text class="f t" x="10" y="162.3" text-anchor="middle">2</text><path class="f ax" d="M17 250 H394"/><circle class="f bub" cx="10" cy="250" r="6"/><text class="f t" x="10" y="252.3" text-anchor="middle">3</text><rect class="f hatch" style="--i:0" x="47" y="47" width="316" height="6"/><path class="d wl" pathLength="1" style="--i:0" d="M47 47 H363 M47 53 H363"/><rect class="f hatch" style="--i:0" x="47" y="247" width="133" height="6"/><path class="d wl" pathLength="1" style="--i:0" d="M47 247 H180 M47 253 H180 M180 247 V253"/><rect class="f hatch" style="--i:0" x="220" y="247" width="143" height="6"/><path class="d wl" pathLength="1" style="--i:0" d="M220 247 H363 M220 253 H363 M220 247 V253"/><rect class="f hatch" style="--i:0" x="47" y="47" width="6" height="206"/><path class="d wl" pathLength="1" style="--i:0" d="M47 47 V253 M53 47 V253"/><rect class="f hatch" style="--i:0" x="357" y="47" width="6" height="206"/><path class="d wl" pathLength="1" style="--i:0" d="M357 47 V253 M363 47 V253"/><rect class="f hatch" style="--i:1" x="148" y="48" width="4" height="62"/><path class="d wl" pathLength="1" style="--i:1" d="M148 48 V110 M152 48 V110 M148 110 H152"/><rect class="f hatch" style="--i:1" x="148" y="130" width="4" height="70"/><path class="d wl" pathLength="1" style="--i:1" d="M148 130 V200 M152 130 V200 M148 130 H152 M148 200 H152"/><rect class="f hatch" style="--i:1" x="148" y="220" width="4" height="32"/><path class="d wl" pathLength="1" style="--i:1" d="M148 220 V252 M152 220 V252 M148 220 H152"/><rect class="f hatch" style="--i:1" x="48" y="158" width="47" height="4"/><path class="d wl" pathLength="1" style="--i:1" d="M48 158 H95 M48 162 H95 M95 158 V162"/><rect class="f hatch" style="--i:1" x="115" y="158" width="37" height="4"/><path class="d wl" pathLength="1" style="--i:1" d="M115 158 H152 M115 162 H152 M115 158 V162"/><rect class="f hatch" style="--i:1" x="258" y="48" width="4" height="72"/><path class="d wl" pathLength="1" style="--i:1" d="M258 48 V120 M262 48 V120 M258 120 H262"/><rect class="f hatch" style="--i:1" x="258" y="140" width="4" height="112"/><path class="d wl" pathLength="1" style="--i:1" d="M258 140 V252 M262 140 V252 M258 140 H262"/><rect class="f hatch" style="--i:1" x="258" y="128" width="42" height="4"/><path class="d wl" pathLength="1" style="--i:1" d="M258 128 H300 M258 132 H300 M300 128 V132"/><rect class="f hatch" style="--i:1" x="320" y="128" width="42" height="4"/><path class="d wl" pathLength="1" style="--i:1" d="M320 128 H362 M320 132 H362 M320 128 V132"/><rect class="f cut" x="70" y="46.4" width="55" height="7.2"/><path class="f wn" d="M70 47 H125 M70 50 H125 M70 53 H125 M70 47 V53 M125 47 V53"/><rect class="f cut" x="178" y="46.4" width="54" height="7.2"/><path class="f wn" d="M178 47 H232 M178 50 H232 M178 53 H232 M178 47 V53 M232 47 V53"/><rect class="f cut" x="282" y="46.4" width="56" height="7.2"/><path class="f wn" d="M282 47 H338 M282 50 H338 M282 53 H338 M282 47 V53 M338 47 V53"/><rect class="f cut" x="46.4" y="185" width="7.2" height="45"/><path class="f wn" d="M47 185 V230 M50 185 V230 M53 185 V230 M47 185 H53 M47 230 H53"/><rect class="f cut" x="356.4" y="165" width="7.2" height="55"/><path class="f wn" d="M357 165 V220 M360 165 V220 M363 165 V220 M357 165 H363 M357 220 H363"/><path class="d leaf" pathLength="1" style="--i:3" d="M180 250 L180 230"/><path class="f sw" style="--i:3" d="M180 230 A20 20 0 0 1 200 250"/><path class="d leaf" pathLength="1" style="--i:3" d="M220 250 L220 230"/><path class="f sw" style="--i:3" d="M220 230 A20 20 0 0 0 200 250"/><path class="d leaf" pathLength="1" style="--i:3" d="M150 110 L170 110"/><path class="f sw" style="--i:3" d="M170 110 A20 20 0 0 1 150 130"/><path class="d leaf" pathLength="1" style="--i:3" d="M150 220 L170 220"/><path class="f sw" style="--i:3" d="M170 220 A20 20 0 0 0 150 200"/><path class="d leaf" pathLength="1" style="--i:3" d="M95 160 L95 140"/><path class="f sw" style="--i:3" d="M95 140 A20 20 0 0 1 115 160"/><path class="d leaf" pathLength="1" style="--i:3" d="M260 140 L240 140"/><path class="f sw" style="--i:3" d="M240 140 A20 20 0 0 1 260 120"/><path class="d leaf" pathLength="1" style="--i:3" d="M320 130 L320 150"/><path class="f sw" style="--i:3" d="M320 150 A20 20 0 0 1 300 130"/><rect class="d fur" pathLength="1" style="--i:4" x="64" y="66" width="30" height="13" rx="0"/><path class="d fur" pathLength="1" style="--i:4" d="M79 83 m-4 0 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0"/><rect class="d fur" pathLength="1" style="--i:4" x="102" y="66" width="30" height="13" rx="0"/><path class="d fur" pathLength="1" style="--i:4" d="M117 83 m-4 0 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0"/><rect class="d fur" pathLength="1" style="--i:4" x="64" y="100" width="30" height="13" rx="0"/><path class="d fur" pathLength="1" style="--i:4" d="M79 117 m-4 0 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0"/><rect class="d fur" pathLength="1" style="--i:4" x="102" y="100" width="30" height="13" rx="0"/><path class="d fur" pathLength="1" style="--i:4" d="M117 117 m-4 0 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0"/><rect class="d fur" pathLength="1" style="--i:4" x="72" y="182" width="56" height="34" rx="6"/><path class="d fur" pathLength="1" style="--i:4" d="M78.5 176 a3.5 3.5 0 1 0 7 0 a3.5 3.5 0 1 0 -7 0 M78.5 222 a3.5 3.5 0 1 0 7 0 a3.5 3.5 0 1 0 -7 0"/><path class="d fur" pathLength="1" style="--i:4" d="M96.5 176 a3.5 3.5 0 1 0 7 0 a3.5 3.5 0 1 0 -7 0 M96.5 222 a3.5 3.5 0 1 0 7 0 a3.5 3.5 0 1 0 -7 0"/><path class="d fur" pathLength="1" style="--i:4" d="M114.5 176 a3.5 3.5 0 1 0 7 0 a3.5 3.5 0 1 0 -7 0 M114.5 222 a3.5 3.5 0 1 0 7 0 a3.5 3.5 0 1 0 -7 0"/><rect class="d fur" pathLength="1" style="--i:4" x="275" y="66" width="30" height="13" rx="0"/><rect class="d fur" pathLength="1" style="--i:4" x="318" y="66" width="30" height="13" rx="0"/><rect class="d fur" pathLength="1" style="--i:4" x="270" y="146" width="10" height="90" rx="0"/><rect class="d fur" pathLength="1" style="--i:4" x="290" y="146" width="10" height="90" rx="0"/><path class="d fur" pathLength="1" style="--i:4" d="M168 182 H232 V192 H168 Z M168 182 V170"/><rect class="d fur dash" pathLength="1" style="--i:4" x="186" y="238" width="28" height="7" rx="0"/><circle class="f zone" style="--i:7" cx="200" cy="212" r="32"/><circle class="ping" cx="200" cy="212" r="32"/><circle class="f gr" style="--i:7" cx="200" cy="174" r="8"/><circle class="f gd" style="--i:7" cx="200" cy="174" r="4"/><text class="f tg" style="--i:8" x="200" y="160" text-anchor="middle">PUESTO 01 · 24 H</text><g class="camg" style="transform-origin:200px 174px;animation-delay:-2.0s"><path class="f fov" style="--i:7" d="M200 174 L123.4 109.7 A100 100 0 0 1 276.6 109.7 Z"/></g><circle class="f gr" style="--i:7" cx="200" cy="174" r="8"/><circle class="f gd" style="--i:7" cx="200" cy="174" r="4"/><path class="f sw" d="M100 205 V125 H310 V195 V125 H100 Z"/><g class="f"><g><circle class="gr" r="7"/><circle class="gd" r="3.5"/><animateMotion dur="16s" repeatCount="indefinite" path="M100 205 V125 H310 V195 V125 H100 Z"/></g></g><text class="f tg" style="--i:9" x="205" y="121" text-anchor="middle">RONDA INTERNA</text><text class="f rm" style="--i:9" x="100" y="136" text-anchor="middle">OFICINAS</text><text class="f t" style="--i:9" x="100" y="145" text-anchor="middle">48 m²</text><text class="f rm" style="--i:9" x="100" y="242" text-anchor="middle">REUNIONES</text><text class="f rm" style="--i:9" x="205" y="100" text-anchor="middle">HALL</text><text class="f t" style="--i:9" x="205" y="109" text-anchor="middle">62 m²</text><text class="f rm" style="--i:9" x="310" y="100" text-anchor="middle">ADMINISTRACIÓN</text><text class="f t" style="--i:9" x="310" y="109" text-anchor="middle">24 m²</text><text class="f rm" style="--i:9" x="330" y="194" text-anchor="middle">DEPÓSITO</text><path class="d dm" pathLength="1" style="--i:6" d="M50 47 V33 M150 47 V33 M50 36 H150 M47.5 38.5 l5 -5 M147.5 38.5 l5 -5"/><text class="f t" style="--i:6" x="100" y="33.5" text-anchor="middle">10.00</text><path class="d dm" pathLength="1" style="--i:6" d="M150 47 V33 M260 47 V33 M150 36 H260 M147.5 38.5 l5 -5 M257.5 38.5 l5 -5"/><text class="f t" style="--i:6" x="205" y="33.5" text-anchor="middle">11.00</text><path class="d dm" pathLength="1" style="--i:6" d="M260 47 V33 M360 47 V33 M260 36 H360 M257.5 38.5 l5 -5 M357.5 38.5 l5 -5"/><text class="f t" style="--i:6" x="310" y="33.5" text-anchor="middle">10.00</text><path class="d dm" pathLength="1" style="--i:6" d="M47 50 H33 M47 160 H33 M36 50 V160 M33.5 52.5 l5 -5 M33.5 162.5 l5 -5"/><text class="f t" style="--i:6" x="33.5" y="105" text-anchor="middle" transform="rotate(-90 33.5 105)">11.00</text><path class="d dm" pathLength="1" style="--i:6" d="M47 160 H33 M47 250 H33 M36 160 V250 M33.5 162.5 l5 -5 M33.5 252.5 l5 -5"/><text class="f t" style="--i:6" x="33.5" y="205" text-anchor="middle" transform="rotate(-90 33.5 205)">9.00</text><g class="f" style="--i:9"><circle class="bub" cx="380" cy="276" r="9"/><path class="northp" d="M380 269 L383.5 281 L380 278.5 L376.5 281 Z"/><text class="t" x="380" y="265" text-anchor="middle">N</text></g></g></svg></figure>
+        </article>
+        <article class="plan-step">
+          <span class="mono plan-num">02 / 06</span>
+          <h3 class="wide">Control de accesos</h3>
+          <p>Procedimientos para el ingreso y egreso de personas, vehículos, proveedores y visitantes. Un registro ordenado que reduce riesgos y fortalece el control de las instalaciones.</p>
+          <ul class="chips"><li>Personas</li><li>Vehículos</li><li>Proveedores</li><li>Visitantes</li><li>Recepción</li></ul>
+          <figure class="plan-fig" data-label="Plano 02 · Control de accesos"><svg viewBox="0 0 400 300" role="img" aria-label="Plano ilustrativo: control de accesos"><g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path class="d fur" pathLength="1" style="--i:0" d="M14 250 H392 M14 292 H392"/><path class="f sw" d="M14 271 H392" style="stroke-dasharray:10 8"/><text class="f rm" style="--i:9" x="44" y="275" text-anchor="middle">CALLE</text><text class="f t" style="--i:9" x="60" y="236" text-anchor="middle">VEREDA</text><path class="d wl thin" pathLength="1" style="--i:1" d="M14 200 H140 M300 200 H392"/><path class="f fur" d="M20 198 l4 4 M24 198 l-4 4 M36 198 l4 4 M40 198 l-4 4 M52 198 l4 4 M56 198 l-4 4 M68 198 l4 4 M72 198 l-4 4 M84 198 l4 4 M88 198 l-4 4 M100 198 l4 4 M104 198 l-4 4 M116 198 l4 4 M120 198 l-4 4 M132 198 l4 4 M136 198 l-4 4 M306 198 l4 4 M310 198 l-4 4 M322 198 l4 4 M326 198 l-4 4 M338 198 l4 4 M342 198 l-4 4 M354 198 l4 4 M358 198 l-4 4 M370 198 l4 4 M374 198 l-4 4 M386 198 l4 4 M390 198 l-4 4"/><rect class="f camb" x="137" y="197" width="6" height="6"/><rect class="f camb" x="297" y="197" width="6" height="6"/><path class="d fur" pathLength="1" style="--i:1" d="M24 40 H250 M24 40 V86 M46 40 V86 M68 40 V86 M90 40 V86 M112 40 V86 M134 40 V86 M156 40 V86 M178 40 V86 M200 40 V86 M222 40 V86 M244 40 V86"/><rect class="d fur" pathLength="1" style="--i:2" x="27.0" y="48.0" width="16" height="28" rx="3"/><path class="d fur" pathLength="1" style="--i:2" d="M29.0 56.0 H41.0 M29.0 70.0 H41.0"/><rect class="d fur" pathLength="1" style="--i:2" x="71.0" y="48.0" width="16" height="28" rx="3"/><path class="d fur" pathLength="1" style="--i:2" d="M73.0 56.0 H85.0 M73.0 70.0 H85.0"/><rect class="d fur" pathLength="1" style="--i:2" x="93.0" y="48.0" width="16" height="28" rx="3"/><path class="d fur" pathLength="1" style="--i:2" d="M95.0 56.0 H107.0 M95.0 70.0 H107.0"/><rect class="d fur" pathLength="1" style="--i:2" x="159.0" y="48.0" width="16" height="28" rx="3"/><path class="d fur" pathLength="1" style="--i:2" d="M161.0 56.0 H173.0 M161.0 70.0 H173.0"/><rect class="d fur" pathLength="1" style="--i:2" x="203.0" y="48.0" width="16" height="28" rx="3"/><path class="d fur" pathLength="1" style="--i:2" d="M205.0 56.0 H217.0 M205.0 70.0 H217.0"/><path class="d dm" pathLength="1" style="--i:6" d="M24 37 V27 M250 37 V27 M24 30 H250 M21.5 32.5 l5 -5 M247.5 32.5 l5 -5"/><text class="f t" style="--i:6" x="137" y="27.5" text-anchor="middle">22.60</text><path class="f sw" d="M197 186 V112 H40 M243 186 V112" style="stroke-dasharray:10 6"/><path class="f sw" d="M120 108 l-5 4 l5 4 M180 108 l5 4 l-5 4"/><text class="f t" style="--i:9" x="80" y="106" text-anchor="middle">CIRCULACIÓN INTERNA</text><rect class="f hatch2" x="184" y="140" width="72" height="6"/><rect class="d fur" pathLength="1" style="--i:4" x="184" y="140" width="72" height="6" rx="0"/><text class="f t" style="--i:9" x="276" y="145" text-anchor="start">REDUCTOR</text><path class="f sw" d="M159 190 V134"/><text class="f t" style="--i:9" x="159" y="132" text-anchor="middle">SENDA PEATONAL</text><circle class="d" pathLength="1" style="--i:3" cx="152" cy="200" r="5"/><path class="d fur" pathLength="1" style="--i:3" d="M152 200 l0 -5 M152 200 l4.3 2.5 M152 200 l-4.3 2.5"/><circle class="d" pathLength="1" style="--i:3" cx="166" cy="200" r="5"/><path class="d fur" pathLength="1" style="--i:3" d="M166 200 l0 -5 M166 200 l4.3 2.5 M166 200 l-4.3 2.5"/><path class="d fur" pathLength="1" style="--i:3" d="M176 186 V214"/><text class="f t" style="--i:9" x="159" y="216" text-anchor="middle">PEATONAL</text><rect class="d fur" pathLength="1" style="--i:3" x="216" y="150" width="8" height="84" rx="0"/><rect class="f hatch" x="216" y="150" width="8" height="84"/><path class="f sw" d="M197 246 V230 M193 234 L197 230 L201 234 M243 230 V246 M239 242 L243 246 L247 242"/><text class="f tg" style="--i:9" x="197" y="256" text-anchor="middle">IN</text><text class="f t" style="--i:9" x="243" y="256" text-anchor="middle">OUT</text><path class="d fur" pathLength="1" style="--i:4" d="M222 195 H262"/><circle class="f gd" cx="222" cy="195" r="2.5"/><g class="f"><path class="barrier" d="M218 205 H180"/><circle class="gd" cx="218" cy="205" r="3"/><animateTransform attributeName="transform" type="rotate" values="0 218 205;0 218 205;80 218 205;80 218 205;0 218 205;0 218 205" keyTimes="0;.32;.42;.78;.9;1" dur="6s" repeatCount="indefinite"/></g><rect class="f camb" x="170" y="218" width="5" height="9"/><path class="f dm" d="M170 222 H150"/><text class="f t" style="--i:9" x="132" y="225" text-anchor="middle">LECTOR</text><g class="f"><g><g class="carmove"><rect x="-8" y="-14" width="16" height="28" rx="3"/><path d="M-6 -6 H6 M-6 8 H6"/></g><animateMotion dur="6s" repeatCount="indefinite" path="M197 300 V110" keyPoints="0;.39;.39;1;1" keyTimes="0;.3;.45;.8;1" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.06;.74;.8;1" dur="6s" repeatCount="indefinite"/></g></g><rect class="f hatch" style="--i:1" x="265.5" y="157.5" width="35" height="5"/><path class="d wl" pathLength="1" style="--i:1" d="M265.5 157.5 H300.5 M265.5 162.5 H300.5"/><rect class="f hatch" style="--i:1" x="265.5" y="193.5" width="35" height="5"/><path class="d wl" pathLength="1" style="--i:1" d="M265.5 193.5 H300.5 M265.5 198.5 H300.5"/><rect class="f hatch" style="--i:1" x="265.5" y="157.5" width="5" height="41"/><path class="d wl" pathLength="1" style="--i:1" d="M265.5 157.5 V198.5 M270.5 157.5 V198.5"/><rect class="f hatch" style="--i:1" x="295.5" y="157.5" width="5" height="14.5"/><path class="d wl" pathLength="1" style="--i:1" d="M295.5 157.5 V172 M300.5 157.5 V172 M295.5 172 H300.5"/><rect class="f hatch" style="--i:1" x="295.5" y="188" width="5" height="10.5"/><path class="d wl" pathLength="1" style="--i:1" d="M295.5 188 V198.5 M300.5 188 V198.5 M295.5 188 H300.5"/><rect class="f cut" x="264.9" y="166" width="6.2" height="24"/><path class="f wn" d="M265.5 166 V190 M268 166 V190 M270.5 166 V190 M265.5 166 H270.5 M265.5 190 H270.5"/><path class="d fur" pathLength="1" style="--i:4" d="M272 168 V188"/><circle class="f gr" style="--i:7" cx="284" cy="178" r="8"/><circle class="f gd" style="--i:7" cx="284" cy="178" r="4"/><text class="f t" style="--i:9" x="283" y="214" text-anchor="middle">GARITA</text><g class="camg" style="transform-origin:284px 178px;animation-delay:-4.5s"><path class="f fov" style="--i:7" d="M284 178 L228.8 224.3 A72 72 0 0 1 228.8 131.7 Z"/></g><circle class="f gr" style="--i:7" cx="284" cy="178" r="8"/><circle class="f gd" style="--i:7" cx="284" cy="178" r="4"/><g class="camg" style="transform-origin:138px 184px;animation-delay:-1.9s"><path class="f fov" style="--i:7" d="M138 184 L179.7 164.6 A46 46 0 0 1 164.4 221.7 Z"/></g><circle class="f gr" style="--i:7" cx="138" cy="184" r="8"/><circle class="f gd" style="--i:7" cx="138" cy="184" r="4"/><text class="f tg" style="--i:9" x="116" y="172" text-anchor="middle">CONTROL PEATONAL</text><rect class="d fur" pathLength="1" style="--i:5" x="286" y="34" width="104" height="82" rx="3"/><text class="f tg" style="--i:6" x="292" y="47" text-anchor="start">REGISTRO DE ACCESOS</text><text class="f t" style="--i:7" x="292" y="62" text-anchor="start">08:02</text><text class="f t" style="--i:7" x="318" y="62" text-anchor="start">PROVEEDOR</text><text class="f tg" style="--i:7" x="383" y="62" text-anchor="end">✓</text><text class="f t" style="--i:7" x="292" y="76" text-anchor="start">08:14</text><text class="f t" style="--i:7" x="318" y="76" text-anchor="start">VISITA</text><text class="f tg" style="--i:7" x="383" y="76" text-anchor="end">✓</text><text class="f t" style="--i:7" x="292" y="90" text-anchor="start">08:31</text><text class="f t" style="--i:7" x="318" y="90" text-anchor="start">PERSONAL</text><text class="f tg" style="--i:7" x="383" y="90" text-anchor="end">✓</text><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.5;.52;.96;1" dur="6s" repeatCount="indefinite"/><text class="t" style="--i:7" x="292" y="104" text-anchor="start">08:47</text><text class="t" style="--i:7" x="318" y="104" text-anchor="start">VEHÍCULO</text><text class="tg" style="--i:7" x="383" y="104" text-anchor="end">✓</text></g></g></svg></figure>
+        </article>
+        <article class="plan-step">
+          <span class="mono plan-num">03 / 06</span>
+          <h3 class="wide">Consorcios y edificios</h3>
+          <p>Soluciones para edificios residenciales, comerciales y complejos habitacionales, con presencia y supervisión permanente.</p>
+          <ul class="chips"><li>Control de acceso</li><li>Recepción</li><li>Vigilancia</li><li>Control de proveedores</li><li>Recorridas preventivas</li></ul>
+          <figure class="plan-fig" data-label="Plano 03 · Consorcios y edificios"><svg viewBox="0 0 400 300" role="img" aria-label="Plano ilustrativo: consorcios y edificios"><g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path class="f ax" d="M60 17 V294"/><circle class="f bub" cx="60" cy="10" r="6"/><text class="f t" x="60" y="12.3" text-anchor="middle">A</text><path class="f ax" d="M150 17 V294"/><circle class="f bub" cx="150" cy="10" r="6"/><text class="f t" x="150" y="12.3" text-anchor="middle">B</text><path class="f ax" d="M250 17 V294"/><circle class="f bub" cx="250" cy="10" r="6"/><text class="f t" x="250" y="12.3" text-anchor="middle">C</text><path class="f ax" d="M340 17 V294"/><circle class="f bub" cx="340" cy="10" r="6"/><text class="f t" x="340" y="12.3" text-anchor="middle">D</text><path class="f ax" d="M17 40 H394"/><circle class="f bub" cx="10" cy="40" r="6"/><text class="f t" x="10" y="42.3" text-anchor="middle">1</text><path class="f ax" d="M17 120 H394"/><circle class="f bub" cx="10" cy="120" r="6"/><text class="f t" x="10" y="122.3" text-anchor="middle">2</text><path class="f ax" d="M17 250 H394"/><circle class="f bub" cx="10" cy="250" r="6"/><text class="f t" x="10" y="252.3" text-anchor="middle">3</text><rect class="f hatch" style="--i:0" x="57" y="37" width="286" height="6"/><path class="d wl" pathLength="1" style="--i:0" d="M57 37 H343 M57 43 H343"/><rect class="f hatch" style="--i:0" x="57" y="37" width="6" height="216"/><path class="d wl" pathLength="1" style="--i:0" d="M57 37 V253 M63 37 V253"/><rect class="f hatch" style="--i:0" x="337" y="37" width="6" height="216"/><path class="d wl" pathLength="1" style="--i:0" d="M337 37 V253 M343 37 V253"/><rect class="f hatch" style="--i:0" x="57" y="247" width="23" height="6"/><path class="d wl" pathLength="1" style="--i:0" d="M57 247 H80 M57 253 H80 M80 247 V253"/><rect class="f hatch" style="--i:0" x="130" y="247" width="55" height="6"/><path class="d wl" pathLength="1" style="--i:0" d="M130 247 H185 M130 253 H185 M130 247 V253 M185 247 V253"/><rect class="f hatch" style="--i:0" x="215" y="247" width="75" height="6"/><path class="d wl" pathLength="1" style="--i:0" d="M215 247 H290 M215 253 H290 M215 247 V253 M290 247 V253"/><rect class="f hatch" style="--i:0" x="315" y="247" width="28" height="6"/><path class="d wl" pathLength="1" style="--i:0" d="M315 247 H343 M315 253 H343 M315 247 V253"/><rect class="f hatch" style="--i:1" x="147.5" y="37.5" width="5" height="157.5"/><path class="d wl" pathLength="1" style="--i:1" d="M147.5 37.5 V195 M152.5 37.5 V195 M147.5 195 H152.5"/><rect class="f hatch" style="--i:1" x="147.5" y="222" width="5" height="30.5"/><path class="d wl" pathLength="1" style="--i:1" d="M147.5 222 V252.5 M152.5 222 V252.5 M147.5 222 H152.5"/><rect class="f hatch" style="--i:1" x="147.5" y="117.5" width="52.5" height="5"/><path class="d wl" pathLength="1" style="--i:1" d="M147.5 117.5 H200 M147.5 122.5 H200 M200 117.5 V122.5"/><rect class="f hatch" style="--i:1" x="220" y="117.5" width="60" height="5"/><path class="d wl" pathLength="1" style="--i:1" d="M220 117.5 H280 M220 122.5 H280 M220 117.5 V122.5 M280 117.5 V122.5"/><rect class="f hatch" style="--i:1" x="300" y="117.5" width="42.5" height="5"/><path class="d wl" pathLength="1" style="--i:1" d="M300 117.5 H342.5 M300 122.5 H342.5 M300 117.5 V122.5"/><rect class="f hatch" style="--i:1" x="247.5" y="37.5" width="5" height="85"/><path class="d wl" pathLength="1" style="--i:1" d="M247.5 37.5 V122.5 M252.5 37.5 V122.5"/><rect class="f hatch" style="--i:1" x="247.5" y="117.5" width="5" height="135"/><path class="d wl" pathLength="1" style="--i:1" d="M247.5 117.5 V252.5 M252.5 117.5 V252.5"/><rect class="f cut" x="260" y="36.4" width="70" height="7.2"/><path class="f wn" d="M260 37 H330 M260 40 H330 M260 43 H330 M260 37 V43 M330 37 V43"/><rect class="f cut" x="336.4" y="150" width="7.2" height="80"/><path class="f wn" d="M337 150 V230 M340 150 V230 M343 150 V230 M337 150 H343 M337 230 H343"/><rect class="f cut" x="160" y="36.4" width="80" height="7.2"/><path class="f wn" d="M160 37 H240 M160 40 H240 M160 43 H240 M160 37 V43 M240 37 V43"/><path class="d leaf" pathLength="1" style="--i:3" d="M185 250 L185 232"/><path class="f sw" style="--i:3" d="M185 232 A15 15 0 0 1 200 250"/><path class="d leaf" pathLength="1" style="--i:3" d="M215 250 L215 232"/><path class="f sw" style="--i:3" d="M215 232 A15 15 0 0 0 200 250"/><path class="d leaf" pathLength="1" style="--i:3" d="M150 222 L172 222"/><path class="f sw" style="--i:3" d="M172 222 A27 27 0 0 0 150 195"/><path class="d leaf" pathLength="1" style="--i:3" d="M200 120 L200 100"/><path class="f sw" style="--i:3" d="M200 100 A20 20 0 0 1 220 120"/><path class="d leaf" pathLength="1" style="--i:3" d="M300 120 L300 100"/><path class="f sw" style="--i:3" d="M300 100 A20 20 0 0 0 280 120"/><path class="d leaf" pathLength="1" style="--i:3" d="M290 250 L290 226"/><path class="f sw" style="--i:3" d="M290 226 A25 25 0 0 1 315 250"/><rect class="d fur" pathLength="1" style="--i:3" x="156" y="126" width="18" height="18" rx="0"/><path class="d fur" pathLength="1" style="--i:3" d="M156 126 l18 18 M174 126 l-18 18"/><rect class="d fur" pathLength="1" style="--i:3" x="178" y="126" width="18" height="18" rx="0"/><path class="d fur" pathLength="1" style="--i:3" d="M178 126 l18 18 M196 126 l-18 18"/><rect class="d fur" pathLength="1" style="--i:3" x="208" y="126" width="36" height="42" rx="0"/><path class="d fur" pathLength="1" style="--i:3" d="M208 131 H244 M208 136 H244 M208 141 H244 M208 146 H244 M208 151 H244 M208 156 H244 M208 161 H244 M208 166 H244"/><path class="f sw" d="M226 164 V132 M223 135 L226 132 L229 135"/><path class="d fur" pathLength="1" style="--i:3" d="M155 172 h5 M162 172 h5 M155 178 h5 M162 178 h5 M155 184 h5 M162 184 h5 M155 190 h5 M162 190 h5 M155 196 h5 M162 196 h5 M155 170 V202"/><path class="d fur" pathLength="1" style="--i:4" d="M222 168 H240 M222 168 V212 H232"/><circle class="f gr" style="--i:7" cx="238" cy="190" r="8"/><circle class="f gd" style="--i:7" cx="238" cy="190" r="4"/><rect class="d fur" pathLength="1" style="--i:2" x="72.0" y="54.0" width="16" height="28" rx="3"/><path class="d fur" pathLength="1" style="--i:2" d="M74.0 62.0 H86.0 M74.0 76.0 H86.0"/><rect class="d fur" pathLength="1" style="--i:2" x="97.0" y="54.0" width="16" height="28" rx="3"/><path class="d fur" pathLength="1" style="--i:2" d="M99.0 62.0 H111.0 M99.0 76.0 H111.0"/><rect class="d fur" pathLength="1" style="--i:2" x="122.0" y="54.0" width="16" height="28" rx="3"/><path class="d fur" pathLength="1" style="--i:2" d="M124.0 62.0 H136.0 M124.0 76.0 H136.0"/><rect class="d fur" pathLength="1" style="--i:2" x="68.0" y="132.0" width="28" height="16" rx="3"/><path class="d fur" pathLength="1" style="--i:2" d="M76.0 134.0 V146.0 M90.0 134.0 V146.0"/><rect class="d fur" pathLength="1" style="--i:2" x="68.0" y="160.0" width="28" height="16" rx="3"/><path class="d fur" pathLength="1" style="--i:2" d="M76.0 162.0 V174.0 M90.0 162.0 V174.0"/><rect class="d fur" pathLength="1" style="--i:2" x="68.0" y="188.0" width="28" height="16" rx="3"/><path class="d fur" pathLength="1" style="--i:2" d="M76.0 190.0 V202.0 M90.0 190.0 V202.0"/><path class="d fur" pathLength="1" style="--i:2" d="M66 126 H98 M66 154 H98 M66 182 H98 M66 210 H98"/><text class="f rm" style="--i:9" x="186" y="160" text-anchor="middle">HALL</text><path class="d fur" pathLength="1" style="--i:2" d="M68 90 H142 M92 50 V90 M117 50 V90"/><path class="f sw" d="M105 262 V236 M101 240 L105 236 L109 240"/><text class="f t" style="--i:9" x="105" y="274" text-anchor="middle">RAMPA</text><path class="d fur" pathLength="1" style="--i:0" d="M14 268 H392"/><text class="f t" style="--i:9" x="362" y="263" text-anchor="middle">VEREDA</text><g class="f"><g><circle class="walker" r="3.5"/><animateMotion dur="7s" repeatCount="indefinite" path="M200 300 L200 238 L214 192 L187 150" keyPoints="0;.69;.69;1;1" keyTimes="0;.35;.6;.8;1" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.05;.76;.82;1" dur="7s" repeatCount="indefinite"/></g></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.36;.38;.6;.62;1" dur="7s" repeatCount="indefinite"/><text class="tg" x="208" y="216" text-anchor="end">VISITA REGISTRADA</text></g><g class="camg" style="transform-origin:238px 190px;animation-delay:-3.2s"><path class="f fov" style="--i:7" d="M238 190 L258.4 252.8 A66 66 0 0 1 172.6 199.2 Z"/></g><circle class="f gr" style="--i:7" cx="238" cy="190" r="8"/><circle class="f gd" style="--i:7" cx="238" cy="190" r="4"/><text class="f tg" style="--i:9" x="238" y="222" text-anchor="middle">RECEPCIÓN 24 H</text><text class="f rm" style="--i:9" x="124" y="112" text-anchor="middle">COCHERAS</text><text class="f t" style="--i:9" x="124" y="121" text-anchor="middle">12 u.</text><text class="f rm" style="--i:9" x="200" y="86" text-anchor="middle">SALA DE MÁQUINAS</text><text class="f rm" style="--i:9" x="295" y="86" text-anchor="middle">SUM</text><text class="f t" style="--i:9" x="295" y="95" text-anchor="middle">40 m²</text><text class="f rm" style="--i:9" x="295" y="190" text-anchor="middle">LOCAL</text><text class="f t" style="--i:9" x="295" y="199" text-anchor="middle">52 m²</text><path class="d dm" pathLength="1" style="--i:6" d="M60 37 V23 M150 37 V23 M60 26 H150 M57.5 28.5 l5 -5 M147.5 28.5 l5 -5"/><text class="f t" style="--i:6" x="105" y="23.5" text-anchor="middle">9.00</text><path class="d dm" pathLength="1" style="--i:6" d="M150 37 V23 M250 37 V23 M150 26 H250 M147.5 28.5 l5 -5 M247.5 28.5 l5 -5"/><text class="f t" style="--i:6" x="200" y="23.5" text-anchor="middle">10.00</text><path class="d dm" pathLength="1" style="--i:6" d="M250 37 V23 M340 37 V23 M250 26 H340 M247.5 28.5 l5 -5 M337.5 28.5 l5 -5"/><text class="f t" style="--i:6" x="295" y="23.5" text-anchor="middle">9.00</text><path class="d dm" pathLength="1" style="--i:6" d="M57 40 H43 M57 120 H43 M46 40 V120 M43.5 42.5 l5 -5 M43.5 122.5 l5 -5"/><text class="f t" style="--i:6" x="43.5" y="80" text-anchor="middle" transform="rotate(-90 43.5 80)">8.00</text><path class="d dm" pathLength="1" style="--i:6" d="M57 120 H43 M57 250 H43 M46 120 V250 M43.5 122.5 l5 -5 M43.5 252.5 l5 -5"/><text class="f t" style="--i:6" x="43.5" y="185" text-anchor="middle" transform="rotate(-90 43.5 185)">13.00</text><g class="f" style="--i:9"><circle class="bub" cx="376" cy="284" r="9"/><path class="northp" d="M376 277 L379.5 289 L376 286.5 L372.5 289 Z"/><text class="t" x="376" y="273" text-anchor="middle">N</text></g></g></svg></figure>
+        </article>
+        <article class="plan-step">
+          <span class="mono plan-num">04 / 06</span>
+          <h3 class="wide">Plantas industriales y depósitos</h3>
+          <p>La planificación contempla los puntos críticos del establecimiento, incluida la custodia de mercaderías y bienes.</p>
+          <ul class="chips"><li>Accesos</li><li>Egresos</li><li>Perímetros</li><li>Circulación interna</li><li>Procedimientos específicos</li></ul>
+          <figure class="plan-fig" data-label="Plano 04 · Plantas industriales y depósitos"><svg viewBox="0 0 400 300" role="img" aria-label="Plano ilustrativo: plantas industriales y depósitos"><g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path class="d wl thin" pathLength="1" style="--i:0" d="M330 282 H24 V24 H384 V282 H370"/><path class="f fur" d="M30 280 l4 4 M34 280 l-4 4 M46 280 l4 4 M50 280 l-4 4 M62 280 l4 4 M66 280 l-4 4 M78 280 l4 4 M82 280 l-4 4 M94 280 l4 4 M98 280 l-4 4 M110 280 l4 4 M114 280 l-4 4 M126 280 l4 4 M130 280 l-4 4 M142 280 l4 4 M146 280 l-4 4 M158 280 l4 4 M162 280 l-4 4 M174 280 l4 4 M178 280 l-4 4 M190 280 l4 4 M194 280 l-4 4 M206 280 l4 4 M210 280 l-4 4 M222 280 l4 4 M226 280 l-4 4 M238 280 l4 4 M242 280 l-4 4 M254 280 l4 4 M258 280 l-4 4 M270 280 l4 4 M274 280 l-4 4 M286 280 l4 4 M290 280 l-4 4 M302 280 l4 4 M306 280 l-4 4 M318 280 l4 4 M322 280 l-4 4 M22 30 l4 4 M26 30 l-4 4 M22 46 l4 4 M26 46 l-4 4 M22 62 l4 4 M26 62 l-4 4 M22 78 l4 4 M26 78 l-4 4 M22 94 l4 4 M26 94 l-4 4 M22 110 l4 4 M26 110 l-4 4 M22 126 l4 4 M26 126 l-4 4 M22 142 l4 4 M26 142 l-4 4 M22 158 l4 4 M26 158 l-4 4 M22 174 l4 4 M26 174 l-4 4 M22 190 l4 4 M26 190 l-4 4 M22 206 l4 4 M26 206 l-4 4 M22 222 l4 4 M26 222 l-4 4 M22 238 l4 4 M26 238 l-4 4 M22 254 l4 4 M26 254 l-4 4 M22 270 l4 4 M26 270 l-4 4 M30 22 l4 4 M34 22 l-4 4 M46 22 l4 4 M50 22 l-4 4 M62 22 l4 4 M66 22 l-4 4 M78 22 l4 4 M82 22 l-4 4 M94 22 l4 4 M98 22 l-4 4 M110 22 l4 4 M114 22 l-4 4 M126 22 l4 4 M130 22 l-4 4 M142 22 l4 4 M146 22 l-4 4 M158 22 l4 4 M162 22 l-4 4 M174 22 l4 4 M178 22 l-4 4 M190 22 l4 4 M194 22 l-4 4 M206 22 l4 4 M210 22 l-4 4 M222 22 l4 4 M226 22 l-4 4 M238 22 l4 4 M242 22 l-4 4 M254 22 l4 4 M258 22 l-4 4 M270 22 l4 4 M274 22 l-4 4 M286 22 l4 4 M290 22 l-4 4 M302 22 l4 4 M306 22 l-4 4 M318 22 l4 4 M322 22 l-4 4 M334 22 l4 4 M338 22 l-4 4 M350 22 l4 4 M354 22 l-4 4 M366 22 l4 4 M370 22 l-4 4 M382 30 l4 4 M386 30 l-4 4 M382 46 l4 4 M386 46 l-4 4 M382 62 l4 4 M386 62 l-4 4 M382 78 l4 4 M386 78 l-4 4 M382 94 l4 4 M386 94 l-4 4 M382 110 l4 4 M386 110 l-4 4 M382 126 l4 4 M386 126 l-4 4 M382 142 l4 4 M386 142 l-4 4 M382 158 l4 4 M386 158 l-4 4 M382 174 l4 4 M386 174 l-4 4 M382 190 l4 4 M386 190 l-4 4 M382 206 l4 4 M386 206 l-4 4 M382 222 l4 4 M386 222 l-4 4 M382 238 l4 4 M386 238 l-4 4 M382 254 l4 4 M386 254 l-4 4 M382 270 l4 4 M386 270 l-4 4"/><path class="f flow" d="M36 36 H372 V270 H36 Z"/><rect class="f hatch" style="--i:1" x="67" y="57" width="226" height="6"/><path class="d wl" pathLength="1" style="--i:1" d="M67 57 H293 M67 63 H293"/><rect class="f hatch" style="--i:1" x="67" y="57" width="6" height="136"/><path class="d wl" pathLength="1" style="--i:1" d="M67 57 V193 M73 57 V193"/><rect class="f hatch" style="--i:1" x="287" y="57" width="6" height="23"/><path class="d wl" pathLength="1" style="--i:1" d="M287 57 V80 M293 57 V80 M287 80 H293"/><rect class="f hatch" style="--i:1" x="287" y="96" width="6" height="97"/><path class="d wl" pathLength="1" style="--i:1" d="M287 96 V193 M293 96 V193 M287 96 H293"/><rect class="f hatch" style="--i:1" x="67" y="187" width="29" height="6"/><path class="d wl" pathLength="1" style="--i:1" d="M67 187 H96 M67 193 H96 M96 187 V193"/><rect class="f hatch" style="--i:1" x="120" y="187" width="12" height="6"/><path class="d wl" pathLength="1" style="--i:1" d="M120 187 H132 M120 193 H132 M120 187 V193 M132 187 V193"/><rect class="f hatch" style="--i:1" x="156" y="187" width="12" height="6"/><path class="d wl" pathLength="1" style="--i:1" d="M156 187 H168 M156 193 H168 M156 187 V193 M168 187 V193"/><rect class="f hatch" style="--i:1" x="192" y="187" width="12" height="6"/><path class="d wl" pathLength="1" style="--i:1" d="M192 187 H204 M192 193 H204 M192 187 V193 M204 187 V193"/><rect class="f hatch" style="--i:1" x="228" y="187" width="65" height="6"/><path class="d wl" pathLength="1" style="--i:1" d="M228 187 H293 M228 193 H293 M228 187 V193"/><rect class="f hatch" style="--i:1" x="287.5" y="57.5" width="65" height="5"/><path class="d wl" pathLength="1" style="--i:1" d="M287.5 57.5 H352.5 M287.5 62.5 H352.5"/><rect class="f hatch" style="--i:1" x="347.5" y="57.5" width="5" height="65"/><path class="d wl" pathLength="1" style="--i:1" d="M347.5 57.5 V122.5 M352.5 57.5 V122.5"/><rect class="f hatch" style="--i:1" x="287.5" y="117.5" width="65" height="5"/><path class="d wl" pathLength="1" style="--i:1" d="M287.5 117.5 H352.5 M287.5 122.5 H352.5"/><path class="d leaf" pathLength="1" style="--i:3" d="M290 96 L306 96"/><path class="f sw" style="--i:3" d="M306 96 A16 16 0 0 0 290 80"/><rect class="d fur" pathLength="1" style="--i:2" x="86" y="70" width="188" height="8" rx="0"/><path class="d fur" pathLength="1" style="--i:2" d="M86 74 H274"/><rect class="d fur" pathLength="1" style="--i:2" x="86" y="80" width="188" height="8" rx="0"/><path class="d fur" pathLength="1" style="--i:2" d="M86 84 H274"/><rect class="d fur" pathLength="1" style="--i:2" x="86" y="114" width="188" height="8" rx="0"/><path class="d fur" pathLength="1" style="--i:2" d="M86 118 H274"/><rect class="d fur" pathLength="1" style="--i:2" x="86" y="124" width="188" height="8" rx="0"/><path class="d fur" pathLength="1" style="--i:2" d="M86 128 H274"/><rect class="d fur" pathLength="1" style="--i:2" x="86" y="156" width="188" height="8" rx="0"/><path class="d fur" pathLength="1" style="--i:2" d="M86 160 H274"/><rect class="d fur" pathLength="1" style="--i:2" x="86" y="166" width="188" height="8" rx="0"/><path class="d fur" pathLength="1" style="--i:2" d="M86 170 H274"/><g class="f"><rect class="camb" x="113" y="97" width="4" height="4"/><rect class="camb" x="113" y="138" width="4" height="4"/><rect class="camb" x="243" y="97" width="4" height="4"/><rect class="camb" x="243" y="138" width="4" height="4"/></g><rect class="d fur" pathLength="1" style="--i:4" x="98" y="198" width="20" height="46" rx="1"/><rect class="d fur" pathLength="1" style="--i:4" x="99" y="244" width="18" height="12" rx="2"/><rect class="d fur" pathLength="1" style="--i:4" x="170" y="198" width="20" height="46" rx="1"/><rect class="d fur" pathLength="1" style="--i:4" x="171" y="244" width="18" height="12" rx="2"/><circle class="d" pathLength="1" style="--i:4" cx="340" cy="172" r="15"/><circle class="d fur" pathLength="1" style="--i:4" cx="340" cy="172" r="10"/><text class="f t" style="--i:9" x="340" y="198" text-anchor="middle">TANQUE</text><rect class="f hatch" style="--i:2" x="338" y="244" width="30" height="4"/><path class="d wl" pathLength="1" style="--i:2" d="M338 244 H368 M338 248 H368"/><rect class="f hatch" style="--i:2" x="338" y="244" width="4" height="28"/><path class="d wl" pathLength="1" style="--i:2" d="M338 244 V272 M342 244 V272"/><rect class="f hatch" style="--i:2" x="364" y="244" width="4" height="28"/><path class="d wl" pathLength="1" style="--i:2" d="M364 244 V272 M368 244 V272"/><rect class="f hatch" style="--i:2" x="338" y="268" width="12" height="4"/><path class="d wl" pathLength="1" style="--i:2" d="M338 268 H350 M338 272 H350 M350 268 V272"/><circle class="f gr" style="--i:7" cx="353" cy="258" r="8"/><circle class="f gd" style="--i:7" cx="353" cy="258" r="4"/><path class="d fur" pathLength="1" style="--i:4" d="M330 282 H352"/><circle class="f gd" cx="330" cy="282" r="2.5"/><circle class="ping" cx="318" cy="268" r="13"/><circle class="f gd" cx="318" cy="268" r="5.5"/><text class="f pin" x="318" y="270.2" text-anchor="middle">1</text><circle class="ping" cx="162" cy="210" r="13"/><circle class="f gd" cx="162" cy="210" r="5.5"/><text class="f pin" x="162" y="212.2" text-anchor="middle">2</text><circle class="ping" cx="340" cy="150" r="13"/><circle class="f gd" cx="340" cy="150" r="5.5"/><text class="f pin" x="340" y="152.2" text-anchor="middle">3</text><circle class="ping" cx="48" cy="252" r="13"/><circle class="f gd" cx="48" cy="252" r="5.5"/><text class="f pin" x="48" y="254.2" text-anchor="middle">4</text><g class="camg" style="transform-origin:353px 258px;animation-delay:-1.6s"><path class="f fov" style="--i:7" d="M353 258 L275.7 278.7 A80 80 0 0 1 319.2 185.5 Z"/></g><circle class="f gr" style="--i:7" cx="353" cy="258" r="8"/><circle class="f gd" style="--i:7" cx="353" cy="258" r="4"/><g class="f"><g><circle class="gr" r="7"/><circle class="gd" r="3.5"/><animateMotion dur="26s" repeatCount="indefinite" path="M36 36 H372 V270 H36 Z"/></g></g><rect class="f cut" x="141" y="97" width="78" height="10"/><text class="f rm" style="--i:9" x="180" y="104" text-anchor="middle">NAVE PRINCIPAL</text><text class="f rm" style="--i:9" x="320" y="88" text-anchor="middle">OFICINAS</text><text class="f rm" style="--i:9" x="150" y="268" text-anchor="middle">PLAYA DE MANIOBRAS</text><text class="f tg" style="--i:9" x="350" y="296" text-anchor="middle">INGRESO</text><path class="d dm" pathLength="1" style="--i:6" d="M70 57 V45 M290 57 V45 M70 48 H290 M67.5 50.5 l5 -5 M287.5 50.5 l5 -5"/><text class="f t" style="--i:6" x="180" y="45.5" text-anchor="middle">44.00</text><path class="d dm" pathLength="1" style="--i:6" d="M67 60 H55 M67 190 H55 M58 60 V190 M55.5 62.5 l5 -5 M55.5 192.5 l5 -5"/><text class="f t" style="--i:6" x="55.5" y="125" text-anchor="middle" transform="rotate(-90 55.5 125)">26.00</text><g class="f" style="--i:9"><circle class="bub" cx="378" cy="228" r="9"/><path class="northp" d="M378 221 L381.5 233 L378 230.5 L374.5 233 Z"/><text class="t" x="378" y="217" text-anchor="middle">N</text></g></g></svg></figure>
+        </article>
+        <article class="plan-step">
+          <span class="mono plan-num">05 / 06</span>
+          <h3 class="wide">Eventos y servicios especiales</h3>
+          <p>Personal de seguridad para eventos públicos y privados, reuniones empresariales y cualquier situación que requiera cobertura adicional.</p>
+          <ul class="chips"><li>Eventos</li><li>Reuniones empresariales</li><li>Actividades privadas</li><li>Cobertura adicional</li></ul>
+          <figure class="plan-fig" data-label="Plano 05 · Eventos y servicios especiales"><svg viewBox="0 0 400 300" role="img" aria-label="Plano ilustrativo: eventos y servicios especiales"><g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><rect class="f hatch" style="--i:0" x="27" y="21" width="346" height="6"/><path class="d wl" pathLength="1" style="--i:0" d="M27 21 H373 M27 27 H373"/><rect class="f hatch" style="--i:0" x="27" y="21" width="6" height="109"/><path class="d wl" pathLength="1" style="--i:0" d="M27 21 V130 M33 21 V130 M27 130 H33"/><rect class="f hatch" style="--i:0" x="27" y="160" width="6" height="93"/><path class="d wl" pathLength="1" style="--i:0" d="M27 160 V253 M33 160 V253 M27 160 H33"/><rect class="f hatch" style="--i:0" x="367" y="21" width="6" height="109"/><path class="d wl" pathLength="1" style="--i:0" d="M367 21 V130 M373 21 V130 M367 130 H373"/><rect class="f hatch" style="--i:0" x="367" y="160" width="6" height="93"/><path class="d wl" pathLength="1" style="--i:0" d="M367 160 V253 M373 160 V253 M367 160 H373"/><rect class="f hatch" style="--i:0" x="27" y="247" width="133" height="6"/><path class="d wl" pathLength="1" style="--i:0" d="M27 247 H160 M27 253 H160 M160 247 V253"/><rect class="f hatch" style="--i:0" x="240" y="247" width="133" height="6"/><path class="d wl" pathLength="1" style="--i:0" d="M240 247 H373 M240 253 H373 M240 247 V253"/><rect class="f hatch2" x="120" y="30" width="160" height="46"/><rect class="d wl" pathLength="1" style="--i:1" x="120" y="30" width="160" height="46" rx="0"/><path class="d wl" pathLength="1" style="--i:1" d="M120 76 Q200 96 280 76"/><rect class="f cut" x="169" y="49" width="62" height="10"/><text class="f rm" style="--i:9" x="200" y="56" text-anchor="middle">ESCENARIO</text><rect class="d fur" pathLength="1" style="--i:2" x="102" y="34" width="12" height="24" rx="0"/><rect class="d fur" pathLength="1" style="--i:2" x="286" y="34" width="12" height="24" rx="0"/><path class="d wl" pathLength="1" style="--i:3" d="M108 100 H292"/><path class="f fur" d="M108 97 v6 M122 97 v6 M136 97 v6 M150 97 v6 M164 97 v6 M178 97 v6 M192 97 v6 M206 97 v6 M220 97 v6 M234 97 v6 M248 97 v6 M262 97 v6 M276 97 v6 M290 97 v6"/><circle class="f gr" style="--i:7" cx="140" cy="89" r="8"/><circle class="f gd" style="--i:7" cx="140" cy="89" r="4"/><circle class="f gr" style="--i:7" cx="200" cy="89" r="8"/><circle class="f gd" style="--i:7" cx="200" cy="89" r="4"/><circle class="f gr" style="--i:7" cx="260" cy="89" r="8"/><circle class="f gd" style="--i:7" cx="260" cy="89" r="4"/><g class="f crowd" style="--i:4"><circle cx="254" cy="226" r="1.5"/><circle cx="280" cy="146" r="1.5"/><circle cx="107" cy="159" r="1.5"/><circle cx="166" cy="180" r="1.5"/><circle cx="57" cy="206" r="1.5"/><circle cx="53" cy="166" r="1.5"/><circle cx="230" cy="146" r="1.5"/><circle cx="166" cy="203" r="1.5"/><circle cx="228" cy="137" r="1.5"/><circle cx="245" cy="216" r="1.5"/><circle cx="60" cy="129" r="1.5"/><circle cx="149" cy="178" r="1.5"/><circle cx="121" cy="210" r="1.5"/><circle cx="223" cy="233" r="1.5"/><circle cx="87" cy="207" r="1.5"/><circle cx="93" cy="111" r="1.5"/><circle cx="157" cy="174" r="1.5"/><circle cx="312" cy="206" r="1.5"/><circle cx="157" cy="230" r="1.5"/><circle cx="66" cy="166" r="1.5"/><circle cx="170" cy="131" r="1.5"/><circle cx="111" cy="226" r="1.5"/><circle cx="167" cy="141" r="1.5"/><circle cx="278" cy="205" r="1.5"/><circle cx="173" cy="194" r="1.5"/><circle cx="324" cy="128" r="1.5"/><circle cx="194" cy="236" r="1.5"/><circle cx="131" cy="129" r="1.5"/><circle cx="267" cy="132" r="1.5"/><circle cx="246" cy="195" r="1.5"/><circle cx="231" cy="169" r="1.5"/><circle cx="237" cy="226" r="1.5"/><circle cx="80" cy="169" r="1.5"/><circle cx="144" cy="236" r="1.5"/><circle cx="237" cy="136" r="1.5"/><circle cx="87" cy="193" r="1.5"/><circle cx="145" cy="153" r="1.5"/><circle cx="272" cy="220" r="1.5"/><circle cx="54" cy="177" r="1.5"/><circle cx="49" cy="234" r="1.5"/><circle cx="193" cy="193" r="1.5"/><circle cx="135" cy="224" r="1.5"/><circle cx="97" cy="137" r="1.5"/><circle cx="133" cy="156" r="1.5"/><circle cx="186" cy="137" r="1.5"/><circle cx="278" cy="164" r="1.5"/><circle cx="339" cy="211" r="1.5"/><circle cx="124" cy="153" r="1.5"/><circle cx="147" cy="206" r="1.5"/><circle cx="134" cy="176" r="1.5"/><circle cx="327" cy="158" r="1.5"/><circle cx="263" cy="228" r="1.5"/><circle cx="288" cy="218" r="1.5"/><circle cx="139" cy="184" r="1.5"/><circle cx="206" cy="222" r="1.5"/><circle cx="157" cy="150" r="1.5"/><circle cx="259" cy="142" r="1.5"/><circle cx="318" cy="195" r="1.5"/><circle cx="208" cy="234" r="1.5"/><circle cx="126" cy="137" r="1.5"/><circle cx="260" cy="164" r="1.5"/><circle cx="78" cy="144" r="1.5"/><circle cx="349" cy="137" r="1.5"/><circle cx="331" cy="148" r="1.5"/><circle cx="291" cy="149" r="1.5"/><circle cx="303" cy="154" r="1.5"/><circle cx="332" cy="121" r="1.5"/><circle cx="276" cy="117" r="1.5"/><circle cx="49" cy="193" r="1.5"/><circle cx="105" cy="195" r="1.5"/><circle cx="143" cy="199" r="1.5"/><circle cx="108" cy="143" r="1.5"/><circle cx="271" cy="181" r="1.5"/><circle cx="182" cy="210" r="1.5"/><circle cx="295" cy="175" r="1.5"/><circle cx="232" cy="178" r="1.5"/><circle cx="262" cy="116" r="1.5"/><circle cx="245" cy="230" r="1.5"/><circle cx="339" cy="180" r="1.5"/><circle cx="310" cy="125" r="1.5"/><circle cx="346" cy="189" r="1.5"/><circle cx="323" cy="229" r="1.5"/><circle cx="323" cy="171" r="1.5"/><circle cx="314" cy="165" r="1.5"/><circle cx="325" cy="209" r="1.5"/><circle cx="55" cy="151" r="1.5"/><circle cx="213" cy="118" r="1.5"/><circle cx="259" cy="220" r="1.5"/><circle cx="130" cy="208" r="1.5"/><circle cx="92" cy="232" r="1.5"/><circle cx="267" cy="236" r="1.5"/><circle cx="316" cy="183" r="1.5"/><circle cx="125" cy="118" r="1.5"/><circle cx="115" cy="118" r="1.5"/><circle cx="234" cy="204" r="1.5"/><circle cx="100" cy="183" r="1.5"/><circle cx="243" cy="127" r="1.5"/><circle cx="83" cy="124" r="1.5"/><circle cx="220" cy="211" r="1.5"/><circle cx="105" cy="171" r="1.5"/><circle cx="51" cy="221" r="1.5"/><circle cx="284" cy="179" r="1.5"/><circle cx="132" cy="191" r="1.5"/><circle cx="325" cy="141" r="1.5"/><circle cx="109" cy="134" r="1.5"/><circle cx="335" cy="136" r="1.5"/><circle cx="144" cy="215" r="1.5"/><circle cx="49" cy="137" r="1.5"/><circle cx="167" cy="118" r="1.5"/><circle cx="68" cy="221" r="1.5"/><circle cx="244" cy="112" r="1.5"/><circle cx="350" cy="122" r="1.5"/><circle cx="187" cy="148" r="1.5"/><circle cx="107" cy="115" r="1.5"/><circle cx="340" cy="163" r="1.5"/><circle cx="208" cy="154" r="1.5"/><circle cx="266" cy="189" r="1.5"/><circle cx="220" cy="190" r="1.5"/><circle cx="182" cy="221" r="1.5"/><circle cx="151" cy="120" r="1.5"/><circle cx="154" cy="132" r="1.5"/><circle cx="213" cy="141" r="1.5"/><circle cx="166" cy="221" r="1.5"/><circle cx="78" cy="220" r="1.5"/><circle cx="236" cy="186" r="1.5"/><circle cx="305" cy="181" r="1.5"/><circle cx="234" cy="115" r="1.5"/><circle cx="220" cy="128" r="1.5"/><circle cx="99" cy="207" r="1.5"/><circle cx="125" cy="187" r="1.5"/><circle cx="127" cy="227" r="1.5"/><circle cx="256" cy="192" r="1.5"/><circle cx="193" cy="162" r="1.5"/><circle cx="144" cy="162" r="1.5"/><circle cx="246" cy="156" r="1.5"/><circle cx="82" cy="155" r="1.5"/><circle cx="113" cy="235" r="1.5"/><circle cx="284" cy="227" r="1.5"/><circle cx="178" cy="113" r="1.5"/><circle cx="333" cy="235" r="1.5"/><circle cx="304" cy="222" r="1.5"/><circle cx="91" cy="217" r="1.5"/><circle cx="315" cy="111" r="1.5"/><circle cx="323" cy="218" r="1.5"/><circle cx="276" cy="133" r="1.5"/><circle cx="153" cy="162" r="1.5"/><circle cx="65" cy="234" r="1.5"/><circle cx="279" cy="214" r="1.5"/><circle cx="92" cy="129" r="1.5"/><circle cx="334" cy="189" r="1.5"/><circle cx="299" cy="204" r="1.5"/><circle cx="345" cy="225" r="1.5"/><circle cx="68" cy="156" r="1.5"/><circle cx="296" cy="140" r="1.5"/><circle cx="139" cy="128" r="1.5"/><circle cx="333" cy="220" r="1.5"/><circle cx="266" cy="175" r="1.5"/><circle cx="298" cy="116" r="1.5"/><circle cx="350" cy="200" r="1.5"/><circle cx="158" cy="188" r="1.5"/><circle cx="185" cy="158" r="1.5"/><circle cx="84" cy="138" r="1.5"/><circle cx="235" cy="158" r="1.5"/><circle cx="292" cy="131" r="1.5"/><circle cx="303" cy="134" r="1.5"/><circle cx="173" cy="159" r="1.5"/><circle cx="52" cy="115" r="1.5"/><circle cx="87" cy="176" r="1.5"/><circle cx="115" cy="181" r="1.5"/><circle cx="182" cy="183" r="1.5"/></g><path class="f sw" d="M200 104 V240"/><rect class="d fur" pathLength="1" style="--i:5" x="186" y="168" width="28" height="16" rx="0"/><text class="f t" style="--i:9" x="200" y="179" text-anchor="middle">FOH</text><rect class="f cut" x="87" y="113" width="46" height="10"/><text class="f rm" style="--i:9" x="110" y="120" text-anchor="middle">SECTOR A</text><rect class="f cut" x="267" y="113" width="46" height="10"/><text class="f rm" style="--i:9" x="290" y="120" text-anchor="middle">SECTOR B</text><path class="f exitp" d="M40 145 H16 M22 139 L16 145 L22 151"/><text class="f tg" style="--i:9" x="46" y="137" text-anchor="middle">SALIDA</text><path class="f exitp" d="M360 145 H384 M378 139 L384 145 L378 151"/><text class="f tg" style="--i:9" x="354" y="137" text-anchor="middle">SALIDA</text><path class="d fur" pathLength="1" style="--i:5" d="M160 250 V292 M240 250 V292 M180 256 V292 M200 256 V292 M220 256 V292"/><rect class="d fur" pathLength="1" style="--i:6" x="166" y="266" width="8" height="12" rx="0"/><rect class="d fur" pathLength="1" style="--i:6" x="186" y="266" width="8" height="12" rx="0"/><rect class="d fur" pathLength="1" style="--i:6" x="206" y="266" width="8" height="12" rx="0"/><rect class="d fur" pathLength="1" style="--i:6" x="226" y="266" width="8" height="12" rx="0"/><g class="f"><circle class="walker" r="2.6"><animateMotion dur="3.2s" begin="0.0s" repeatCount="indefinite" path="M170 300 L170 250 L120 210"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.8;1" dur="3.2s" begin="0.0s" repeatCount="indefinite"/></circle><circle class="walker" r="2.6"><animateMotion dur="3.2s" begin="0.8s" repeatCount="indefinite" path="M190 300 L190 250 L170 222"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.8;1" dur="3.2s" begin="0.8s" repeatCount="indefinite"/></circle><circle class="walker" r="2.6"><animateMotion dur="3.2s" begin="1.6s" repeatCount="indefinite" path="M210 300 L210 250 L236 214"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.8;1" dur="3.2s" begin="1.6s" repeatCount="indefinite"/></circle><circle class="walker" r="2.6"><animateMotion dur="3.2s" begin="2.4000000000000004s" repeatCount="indefinite" path="M230 300 L230 250 L300 206"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.8;1" dur="3.2s" begin="2.4000000000000004s" repeatCount="indefinite"/></circle></g><circle class="f gr" style="--i:7" cx="150" cy="272" r="8"/><circle class="f gd" style="--i:7" cx="150" cy="272" r="4"/><circle class="f gr" style="--i:7" cx="250" cy="272" r="8"/><circle class="f gd" style="--i:7" cx="250" cy="272" r="4"/><g class="camg" style="transform-origin:52px 176px;animation-delay:-5.6s"><path class="f fov" style="--i:7" d="M52 176 L92.2 118.7 A70 70 0 0 1 115.4 205.6 Z"/></g><circle class="f gr" style="--i:7" cx="52" cy="176" r="8"/><circle class="f gd" style="--i:7" cx="52" cy="176" r="4"/><g class="camg" style="transform-origin:348px 176px;animation-delay:-6.5s"><path class="f fov" style="--i:7" d="M348 176 L284.6 205.6 A70 70 0 0 1 307.8 118.7 Z"/></g><circle class="f gr" style="--i:7" cx="348" cy="176" r="8"/><circle class="f gd" style="--i:7" cx="348" cy="176" r="4"/><text class="f tg" style="--i:9" x="200" y="298" text-anchor="middle">INGRESO CONTROLADO · 4 CARRILES</text><path class="d dm" pathLength="1" style="--i:6" d="M30 21 V11 M370 21 V11 M30 14 H370 M27.5 16.5 l5 -5 M367.5 16.5 l5 -5"/><text class="f t" style="--i:6" x="200" y="11.5" text-anchor="middle">34.00</text></g></svg></figure>
+        </article>
+        <article class="plan-step">
+          <span class="mono plan-num">06 / 06</span>
+          <h3 class="wide">Rondas preventivas y supervisión</h3>
+          <p>Recorridas periódicas y supervisión permanente del personal en cada puesto, para que el servicio se cumpla como se planificó.</p>
+          <ul class="chips"><li>Recorridas</li><li>Supervisión de puestos</li><li>Respuesta ante incidentes</li></ul>
+          <figure class="plan-fig" data-label="Plano 06 · Rondas preventivas y supervisión"><svg viewBox="0 0 400 300" role="img" aria-label="Plano ilustrativo: rondas preventivas y supervisión"><g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path class="f ax" d="M30 17 V294"/><circle class="f bub" cx="30" cy="10" r="6"/><text class="f t" x="30" y="12.3" text-anchor="middle">A</text><path class="f ax" d="M150 17 V294"/><circle class="f bub" cx="150" cy="10" r="6"/><text class="f t" x="150" y="12.3" text-anchor="middle">B</text><path class="f ax" d="M250 17 V294"/><circle class="f bub" cx="250" cy="10" r="6"/><text class="f t" x="250" y="12.3" text-anchor="middle">C</text><path class="f ax" d="M370 17 V294"/><circle class="f bub" cx="370" cy="10" r="6"/><text class="f t" x="370" y="12.3" text-anchor="middle">D</text><path class="f ax" d="M17 30 H394"/><circle class="f bub" cx="10" cy="30" r="6"/><text class="f t" x="10" y="32.3" text-anchor="middle">1</text><path class="f ax" d="M17 180 H394"/><circle class="f bub" cx="10" cy="180" r="6"/><text class="f t" x="10" y="182.3" text-anchor="middle">2</text><path class="f ax" d="M17 255 H394"/><circle class="f bub" cx="10" cy="255" r="6"/><text class="f t" x="10" y="257.3" text-anchor="middle">3</text><rect class="f hatch" style="--i:0" x="27" y="27" width="346" height="6"/><path class="d wl" pathLength="1" style="--i:0" d="M27 27 H373 M27 33 H373"/><rect class="f hatch" style="--i:0" x="27" y="27" width="6" height="231"/><path class="d wl" pathLength="1" style="--i:0" d="M27 27 V258 M33 27 V258"/><rect class="f hatch" style="--i:0" x="367" y="27" width="6" height="231"/><path class="d wl" pathLength="1" style="--i:0" d="M367 27 V258 M373 27 V258"/><rect class="f hatch" style="--i:0" x="27" y="252" width="18" height="6"/><path class="d wl" pathLength="1" style="--i:0" d="M27 252 H45 M27 258 H45 M45 252 V258"/><rect class="f hatch" style="--i:0" x="75" y="252" width="298" height="6"/><path class="d wl" pathLength="1" style="--i:0" d="M75 252 H373 M75 258 H373 M75 252 V258"/><rect class="f hatch" style="--i:1" x="147.5" y="27.5" width="5" height="117.5"/><path class="d wl" pathLength="1" style="--i:1" d="M147.5 27.5 V145 M152.5 27.5 V145 M147.5 145 H152.5"/><rect class="f hatch" style="--i:1" x="147.5" y="170" width="5" height="87.5"/><path class="d wl" pathLength="1" style="--i:1" d="M147.5 170 V257.5 M152.5 170 V257.5 M147.5 170 H152.5"/><rect class="f hatch" style="--i:1" x="247.5" y="27.5" width="5" height="57.5"/><path class="d wl" pathLength="1" style="--i:1" d="M247.5 27.5 V85 M252.5 27.5 V85 M247.5 85 H252.5"/><rect class="f hatch" style="--i:1" x="247.5" y="110" width="5" height="72.5"/><path class="d wl" pathLength="1" style="--i:1" d="M247.5 110 V182.5 M252.5 110 V182.5 M247.5 110 H252.5"/><rect class="f hatch" style="--i:1" x="147.5" y="177.5" width="74.5" height="5"/><path class="d wl" pathLength="1" style="--i:1" d="M147.5 177.5 H222 M147.5 182.5 H222 M222 177.5 V182.5"/><rect class="f cut" x="70" y="26.4" width="50" height="7.2"/><path class="f wn" d="M70 27 H120 M70 30 H120 M70 33 H120 M70 27 V33 M120 27 V33"/><rect class="f cut" x="280" y="26.4" width="60" height="7.2"/><path class="f wn" d="M280 27 H340 M280 30 H340 M280 33 H340 M280 27 V33 M340 27 V33"/><rect class="f cut" x="366.4" y="120" width="7.2" height="50"/><path class="f wn" d="M367 120 V170 M370 120 V170 M373 120 V170 M367 120 H373 M367 170 H373"/><path class="d leaf" pathLength="1" style="--i:3" d="M45 255 L45 228"/><path class="f sw" style="--i:3" d="M45 228 A30 30 0 0 1 75 255"/><path class="d leaf" pathLength="1" style="--i:3" d="M150 170 L125 170"/><path class="f sw" style="--i:3" d="M125 170 A25 25 0 0 1 150 145"/><path class="d leaf" pathLength="1" style="--i:3" d="M250 85 L272 85"/><path class="f sw" style="--i:3" d="M272 85 A25 25 0 0 1 250 110"/><rect class="d fur" pathLength="1" style="--i:4" x="170" y="40" width="60" height="14" rx="0"/><path class="d fur" pathLength="1" style="--i:4" d="M178 40 V54 M190 40 V54 M202 40 V54 M214 40 V54"/><rect class="d fur" pathLength="1" style="--i:4" x="268" y="120" width="28" height="12" rx="0"/><rect class="d fur" pathLength="1" style="--i:4" x="310" y="120" width="28" height="12" rx="0"/><rect class="d fur" pathLength="1" style="--i:4" x="160" y="200" width="14" height="46" rx="0"/><rect class="d fur" pathLength="1" style="--i:4" x="178" y="200" width="14" height="46" rx="0"/><rect class="d fur" pathLength="1" style="--i:4" x="196" y="200" width="14" height="46" rx="0"/><path class="f sw" d="M60 245 V60 H120 V160 H200 V100 H330 V240 H250"/><path class="f trail" pathLength="1" d="M60 245 V60 H120 V160 H200 V100 H330 V240 H250"><animate attributeName="stroke-dashoffset" values="1;0" dur="8s" repeatCount="indefinite"/></path><path class="d" pathLength="1" style="--i:6" d="M60 53 L67 60 L60 67 L53 60 Z"/><text class="f tg" x="60" y="62.3" text-anchor="middle">1</text><path class="chk" d="M57 60 l2.5 2.5 l5 -6"/><g class="stamp" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.21;0.22;.97;1" dur="8s" repeatCount="indefinite"/><circle class="gd" cx="60" cy="60" r="7"/><path class="chkon" d="M56.5 60 l2.5 2.5 l5 -6"/><text class="tg" x="71" y="54">22:02</text></g><path class="d" pathLength="1" style="--i:6" d="M120 153 L127 160 L120 167 L113 160 Z"/><text class="f tg" x="120" y="162.3" text-anchor="middle">2</text><path class="chk" d="M117 160 l2.5 2.5 l5 -6"/><g class="stamp" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.39;0.40;.97;1" dur="8s" repeatCount="indefinite"/><circle class="gd" cx="120" cy="160" r="7"/><path class="chkon" d="M116.5 160 l2.5 2.5 l5 -6"/><text class="tg" x="131" y="154">22:05</text></g><path class="d" pathLength="1" style="--i:6" d="M200 93 L207 100 L200 107 L193 100 Z"/><text class="f tg" x="200" y="102.3" text-anchor="middle">3</text><path class="chk" d="M197 100 l2.5 2.5 l5 -6"/><g class="stamp" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.55;0.56;.97;1" dur="8s" repeatCount="indefinite"/><circle class="gd" cx="200" cy="100" r="7"/><path class="chkon" d="M196.5 100 l2.5 2.5 l5 -6"/><text class="tg" x="211" y="94">22:07</text></g><path class="d" pathLength="1" style="--i:6" d="M330 93 L337 100 L330 107 L323 100 Z"/><text class="f tg" x="330" y="102.3" text-anchor="middle">4</text><path class="chk" d="M327 100 l2.5 2.5 l5 -6"/><g class="stamp" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.7;0.71;.97;1" dur="8s" repeatCount="indefinite"/><circle class="gd" cx="330" cy="100" r="7"/><path class="chkon" d="M326.5 100 l2.5 2.5 l5 -6"/><text class="tg" x="341" y="94">22:10</text></g><path class="d" pathLength="1" style="--i:6" d="M330 233 L337 240 L330 247 L323 240 Z"/><text class="f tg" x="330" y="242.3" text-anchor="middle">5</text><path class="chk" d="M327 240 l2.5 2.5 l5 -6"/><g class="stamp" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.85;0.86;.97;1" dur="8s" repeatCount="indefinite"/><circle class="gd" cx="330" cy="240" r="7"/><path class="chkon" d="M326.5 240 l2.5 2.5 l5 -6"/><text class="tg" x="341" y="234">22:13</text></g><g class="f"><circle class="gd" r="5"/><circle class="gr" r="9"/><animateMotion dur="8s" repeatCount="indefinite" path="M60 245 V60 H120 V160 H200 V100 H330 V240 H250"/></g><circle class="d" pathLength="1" style="--i:5" cx="60" cy="245" r="6"/><text class="f tg" style="--i:9" x="74" y="248" text-anchor="start">INICIO</text><text class="f rm" style="--i:9" x="95" y="200" text-anchor="middle">PRODUCCIÓN</text><text class="f t" style="--i:9" x="95" y="209" text-anchor="middle">86 m²</text><text class="f rm" style="--i:9" x="200" y="72" text-anchor="middle">SALA TÉCNICA</text><text class="f rm" style="--i:9" x="310" y="70" text-anchor="middle">OFICINAS</text><text class="f t" style="--i:9" x="310" y="79" text-anchor="middle">38 m²</text><text class="f rm" style="--i:9" x="285" y="205" text-anchor="middle">DEPÓSITO</text><path class="d dm" pathLength="1" style="--i:6" d="M30 27 V13 M150 27 V13 M30 16 H150 M27.5 18.5 l5 -5 M147.5 18.5 l5 -5"/><text class="f t" style="--i:6" x="90" y="13.5" text-anchor="middle">12.00</text><path class="d dm" pathLength="1" style="--i:6" d="M150 27 V13 M250 27 V13 M150 16 H250 M147.5 18.5 l5 -5 M247.5 18.5 l5 -5"/><text class="f t" style="--i:6" x="200" y="13.5" text-anchor="middle">10.00</text><path class="d dm" pathLength="1" style="--i:6" d="M250 27 V13 M370 27 V13 M250 16 H370 M247.5 18.5 l5 -5 M367.5 18.5 l5 -5"/><text class="f t" style="--i:6" x="310" y="13.5" text-anchor="middle">12.00</text><path class="d dm" pathLength="1" style="--i:6" d="M27 30 H13 M27 255 H13 M16 30 V255 M13.5 32.5 l5 -5 M13.5 257.5 l5 -5"/><text class="f t" style="--i:6" x="13.5" y="142.5" text-anchor="middle" transform="rotate(-90 13.5 142.5)">22.50</text><text class="f tg" style="--i:9" x="30" y="290" text-anchor="start">RONDA 22:00 · 5 PUNTOS DE CONTROL</text></g></svg></figure>
+        </article>
+        </div>
+        <div class="plan-stage" aria-hidden="true">
+          <div class="plan-bar mono"><span id="planLabel">Plano 01 · Seguridad física</span><span>Esc. 1:100</span></div>
+          <div class="plan-canvas"></div>
+          <div class="plan-foot mono"><span class="scale"><i></i>10 m</span><span>L&amp;A 365 · Planificación</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MÉTODO: libro de novedades ===== -->
+  <section id="metodo" class="method">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="eyebrow mono rv">Método de trabajo</div><h2 class="wide split">La seguridad es un proceso, no un puesto.</h2></div>
+        <p class="rv">Trabajamos en cinco etapas que se repiten, y todo queda asentado en el libro de novedades del puesto.</p>
+      </div>
+      <article class="book" id="book" aria-label="Libro de novedades con las cinco etapas de trabajo">
+        <div class="book-head mono"><span>Libro de novedades</span><span>Objetivo: su edificio o empresa</span><span>Folio 001</span></div>
+        <ol class="log">
+          <!--HAND-->
+          <li><time class="hw">Día 01</time><p class="hw">Relevamiento del objetivo: accesos, horarios y puntos débiles.</p><b class="mono">01 · Análisis</b></li>
+          <li><time class="hw">Día 03</time><p class="hw">Plan de puestos, turnos y procedimientos de ingreso.</p><b class="mono">02 · Planificación</b></li>
+          <li><time class="hw">Día 07</time><p class="hw">Toma de servicio: vigilador uniformado e identificado en su puesto.</p><b class="mono">03 · Implementación</b></li>
+          <li><time class="hw">Día 08</time><p class="hw">03:40 h. Ronda del supervisor. Puesto controlado, sin novedad.</p><b class="mono">04 · Supervisión</b></li>
+          <li><time class="hw">Día 30</time><p class="hw">Reunión con el cliente: ajustamos el plan según lo ocurrido.</p><b class="mono">05 · Mejora continua</b></li>
+          <!--/HAND-->
+        </ol>
+        <div class="book-sign" aria-hidden="true">
+          <div class="stamp wide">CONTROLADO<small>L&amp;A 365 · Supervisión</small></div>
+          <div class="sig">
+            <svg viewBox="0 0 170 58"><path pathLength="1" d="M6 40c8-2 14-20 22-30 5-6 9-3 6 6-4 12-10 26-6 27 6 1 12-20 20-21 5 0 1 13 6 13 6 0 9-12 15-12 5 0 3 10 8 10 7 0 10-16 18-16 6 0 2 14 8 14 8 0 16-9 24-12 8-3 14-1 20 1"/><path pathLength="1" d="M30 50c30-4 70-6 116-5"/></svg>
+            <small class="mono">Firma · Supervisor</small>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== PERSONAL + PILARES ===== -->
+  <section id="personal">
+    <div class="wrap crew">
+      <figure class="crew-photo" id="crewPhoto"><img src="assets/personal-dorso.webp" alt="Vigilador con uniforme negro e identificación de seguridad" width="1006" height="1280" loading="lazy" decoding="async"><figcaption class="mono">Personal identificado</figcaption></figure>
+      <div>
+        <div class="eyebrow mono rv">¿Por qué elegirnos?</div>
+        <h2 class="h2 wide split">Seguridad basada en confianza y compromiso.</h2>
+        <p class="rv" style="color:#cfc8b9;max-width:52ch">Somos una empresa joven, con personal de amplia experiencia en el rubro. Buscamos relaciones comerciales duraderas, no contratos de paso.</p>
+        <div class="mono pil-k rv">Nuestros cinco pilares</div>
+        <ol class="pil" id="pillars">
+          <li><span class="mono">01</span><b class="wide">Profesionalismo</b><p>Personal uniformado, capacitado e identificado.</p></li>
+          <li><span class="mono">02</span><b class="wide">Prevención</b><p>Un plan de seguridad a medida de cada lugar, para anticiparnos al riesgo.</p></li>
+          <li><span class="mono">03</span><b class="wide">Confianza</b><p>Confidencialidad y responsabilidad con cada cliente.</p></li>
+          <li><span class="mono">04</span><b class="wide">Respuesta</b><p>Atención las 24 horas, los 365 días, y reacción rápida ante incidentes.</p></li>
+          <li><span class="mono">05</span><b class="wide">Compromiso</b><p>Cada puesto cubierto, todos los días del año.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA TERMINAL ===== -->
+  <section id="contacto" class="final">
+    <div class="wrap">
+      <div class="cta-card rv">
+        <img class="wm" src="assets/logo-la365.svg" alt="">
+        <div>
+          <div class="eyebrow mono">Contacto</div>
+          <h2 class="h2 wide">Pida una evaluación de seguridad.</h2>
+          <p>Marque tres datos y le dejamos el mensaje listo. Le respondemos con una propuesta personalizada.</p>
+          <form class="ev" id="ev" autocomplete="off">
+            <fieldset><legend class="mono"><i>1</i>¿Qué necesita proteger?</legend>
+              <div class="chips">
+                <label><input type="radio" name="lugar" value="un edificio o consorcio"><span>Edificio o consorcio</span></label>
+                <label><input type="radio" name="lugar" value="una empresa u oficina"><span>Empresa u oficina</span></label>
+                <label><input type="radio" name="lugar" value="una planta industrial o depósito"><span>Planta o depósito</span></label>
+                <label><input type="radio" name="lugar" value="una obra en construcción"><span>Obra</span></label>
+                <label><input type="radio" name="lugar" value="un barrio privado"><span>Barrio privado</span></label>
+                <label><input type="radio" name="lugar" value="un evento"><span>Evento</span></label>
+              </div>
+            </fieldset>
+            <fieldset><legend class="mono"><i>2</i>¿En qué horario?</legend>
+              <div class="chips">
+                <label><input type="radio" name="horario" value="con cobertura las 24 horas"><span>Las 24 h</span></label>
+                <label><input type="radio" name="horario" value="solo de noche"><span>Solo de noche</span></label>
+                <label><input type="radio" name="horario" value="los fines de semana"><span>Fines de semana</span></label>
+                <label><input type="radio" name="horario" value="con horario a definir"><span>A definir</span></label>
+              </div>
+            </fieldset>
+            <fieldset><legend class="mono"><i>3</i><label for="evZona">¿Dónde?</label></legend>
+              <input type="text" id="evZona" name="zona" maxlength="60" placeholder="Barrio o localidad (ej.: Palermo)" enterkeyhint="send">
+            </fieldset>
+            <div class="ev-out" aria-live="polite"><span class="mono">Su mensaje</span><p id="evMsg">Hola, quiero pedir una evaluación de seguridad.</p></div>
+            <a class="btn btn-primary magnetic" id="evGo" href="#" target="_blank" rel="noopener"><span class="chip"><svg><use href="#wa"/></svg></span>Enviar por WhatsApp<svg class="arrow"><use href="#arrow"/></svg></a>
+          </form>
+        </div>
+        <div class="contact">
+          <a href="tel:+541151182434"><span class="mono">Teléfono / WhatsApp</span><b>11 5118-2434</b></a>
+          <a href="tel:+541128931692"><span class="mono">Teléfono / WhatsApp</span><b>11 2893-1692</b></a>
+          <a href="mailto:lyaseguridadventas@gmail.com"><span class="mono">Email comercial</span><b>lyaseguridadventas@gmail.com</b></a>
+          <a href="https://www.instagram.com/seguridadprivada_lya/" target="_blank" rel="noopener"><span class="mono">Instagram</span><b>@seguridadprivada_lya</b></a>
+          <p class="hab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.6-4.6 1.4 1.4-6 6Z"/></svg><span>Empresa habilitada por el Gobierno de la Ciudad · Registro de Seguridad Privada</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> L&amp;A 365 S.R.L. · CUIT 30-71904442-1 · Ciudad de Buenos Aires</span>
+    <span>Empresa habilitada por la Dirección General de Seguridad Privada (GCBA) · Disp. 223/DGSPCB/26</span>
+    <span class="mono" style="font-size:11px">Tu seguridad, nuestra misión</span>
+  </div>
+</footer>
+
+<a class="wa-float" data-wa href="#" aria-label="Escribir por WhatsApp"><svg><use href="#wa"/></svg></a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(() => {
+  // ---------- WhatsApp: número y mensaje en un solo lugar ----------
+  const WA_NUMBER = '5491151182434';
+  const WA_TEXT = 'Hola, quiero pedir una evaluación de seguridad para mi ';
+  const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(WA_TEXT)}`;
+  document.querySelectorAll('[data-wa]').forEach(a => { a.href = waUrl; a.target = '_blank'; a.rel = 'noopener'; });
+
+  // ---------- Contacto: el mensaje se arma con lo que marca el visitante ----------
+  const ev = document.getElementById('ev'), evMsg = document.getElementById('evMsg'), evGo = document.getElementById('evGo'), evOut = evMsg.parentNode;
+  const compose = ({ lugar, horario, zona }) => {
+    let m = 'Hola, quiero pedir una evaluación de seguridad';
+    if (lugar) m += ` para ${lugar}`;
+    if (zona) m += ` en ${zona}`;
+    if (horario) m += `, ${horario}`;
+    return m + '.';
+  };
+  const evUpdate = flash => {
+    const d = new FormData(ev);
+    const msg = compose({ lugar: d.get('lugar'), horario: d.get('horario'), zona: (d.get('zona') || '').trim().replace(/\s+/g, ' ') });
+    evMsg.textContent = msg;
+    evGo.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+    if (flash) { evOut.classList.add('pulse'); setTimeout(() => evOut.classList.remove('pulse'), 120); }
+  };
+  ev.addEventListener('change', () => evUpdate(true));
+  ev.addEventListener('input', () => evUpdate(false));
+  ev.addEventListener('submit', e => { e.preventDefault(); evUpdate(false); open(evGo.href, '_blank', 'noopener'); });
+  evUpdate(false);
+
+  // ---------- Relojes (hora de Buenos Aires) ----------
+  const TZ = 'America/Argentina/Buenos_Aires';
+  const full = new Intl.DateTimeFormat('es-AR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23', timeZone: TZ });
+  const camTime = document.getElementById('camTime');
+  let heroAwake = true;
+  new IntersectionObserver(([e]) => { heroAwake = e.isIntersecting; }).observe(document.querySelector('.hero'));
+  const tick = () => { if (!heroAwake || document.hidden) return; camTime.textContent = full.format(new Date()).replace(',', ''); };
+  tick(); setInterval(tick, 1000);
+  // Contador de grabación tipo videocámara (hh:mm:ss:cuadros, a 30 cuadros por segundo)
+  const tc = document.getElementById('tc'), t0 = performance.now(), p2 = n => String(n).padStart(2, '0');
+  setInterval(() => { if (!heroAwake || document.hidden) return; const ms = performance.now() - t0, s = Math.floor(ms / 1000);
+    tc.textContent = `${p2(Math.floor(s / 3600))}:${p2(Math.floor(s / 60) % 60)}:${p2(s % 60)}:${p2(Math.floor(ms % 1000 * .03))}`; }, 1000 / 30);
+
+  // Ruido de estática para los monitores (una textura chica, generada una sola vez)
+  const nz = document.createElement('canvas'); nz.width = nz.height = 96;
+  const nctx = nz.getContext('2d'), nimg = nctx.createImageData(96, 96);
+  for (let i = 0; i < nimg.data.length; i += 4) { const v = Math.random() * 255; nimg.data.set([v, v, v, 255], i); }
+  nctx.putImageData(nimg, 0, 0);
+  document.documentElement.style.setProperty('--noise', `url(${nz.toDataURL()})`);
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // ---------- Servicios: planos (panel fijo en escritorio, intercalados en celular) ----------
+  const plans = document.getElementById('plans');
+  const pSteps = [...plans.querySelectorAll('.plan-step')];
+  const pFigs = pSteps.map(st => st.querySelector('.plan-fig'));
+  const pCanvas = plans.querySelector('.plan-canvas'), pLabel = document.getElementById('planLabel');
+  const desk = matchMedia('(min-width: 961px)');
+  let pActive = -1, onPlan = null;
+  const setPlan = i => {
+    if (i === pActive) return; pActive = i;
+    pSteps.forEach((st, j) => st.classList.toggle('on', j === i));
+    pFigs.forEach((f, j) => f.classList.toggle('on', j === i));
+    pLabel.textContent = pFigs[i].dataset.label;
+    onPlan && onPlan();
+  };
+  const arrange = () => {
+    pActive = -1; pSteps.forEach(st => st.classList.remove('on')); pFigs.forEach(f => f.classList.remove('on'));
+    if (desk.matches) { pFigs.forEach(f => pCanvas.append(f)); setPlan(0); }
+    else pSteps.forEach((st, j) => st.append(pFigs[j]));
+    onPlan && onPlan();
+  };
+  arrange(); desk.addEventListener('change', arrange);
+  // escritorio: el servicio que cruza el centro de la pantalla manda el plano
+  const stepIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && desk.matches) setPlan(pSteps.indexOf(e.target)); }), { rootMargin: '-48% 0px -48% 0px' });
+  pSteps.forEach(st => stepIO.observe(st));
+  // celular: cada plano se dibuja al entrar en pantalla
+  const figIO = new IntersectionObserver(es => es.forEach(e => { if (!desk.matches && e.isIntersecting) e.target.classList.add('on'); }), { threshold: .35 });
+  pFigs.forEach(f => figIO.observe(f));
+
+  // ---------- Ahorro: lo que no se ve no se anima ----------
+  // Secciones fuera de pantalla y planos inactivos pausan sus animaciones CSS y SMIL.
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const smil = (el, on) => { if (!calm) el.querySelectorAll('svg').forEach(sv => sv.pauseAnimations && (on ? sv.unpauseAnimations() : sv.pauseAnimations())); };
+  const nap = (el, on) => { el.classList.toggle('zz', !on); smil(el, on); };
+  const napIO = new IntersectionObserver(es => es.forEach(e => nap(e.target, e.isIntersecting)), { rootMargin: '150px 0px' });
+  document.querySelectorAll('.monitors, .cta-card').forEach(el => napIO.observe(el));
+  // Planos: despierto = está en pantalla y (en escritorio) es el que se muestra
+  const figSeen = new Set();
+  const wakePlans = () => pFigs.forEach(f => nap(f, figSeen.has(f) && (!desk.matches || f.classList.contains('on'))));
+  const planIO = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? figSeen.add(e.target) : figSeen.delete(e.target)); wakePlans(); }, { rootMargin: '100px 0px' });
+  pFigs.forEach(f => planIO.observe(f));
+  onPlan = wakePlans; wakePlans();
+
+  // ---------- Header + WhatsApp flotante ----------
+  const header = document.getElementById('top'), fab = document.querySelector('.wa-float');
+  const onScroll = () => { header.classList.toggle('solid', scrollY > 40); fab.classList.toggle('show', scrollY > innerHeight * .7); };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // ---------- Pilares que se encienden ----------
+  const lit = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('lit', e.isIntersecting || e.boundingClientRect.top < 0)), { rootMargin: '0px 0px -45% 0px' });
+  document.querySelectorAll('#pillars li').forEach(li => lit.observe(li));
+
+  // ---------- Puente con la escena 3D (script module de abajo) ----------
+  const html = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const LA = window.LA = { reduce, intro: html.classList.contains('intro'), started: false, fellBack: false, heroDone: false };
+
+  // El hero entra cuando termina la intro (o enseguida si no hay intro)
+  LA.heroIn = () => {
+    if (LA.heroDone) return; LA.heroDone = true;
+    if (!window.gsap || reduce) { html.classList.remove('intro'); return; }
+    const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+    tl.fromTo('.hero h1 .line > span', { yPercent: 110 }, { yPercent: 0, duration: 1.1, stagger: .09 })
+      .fromTo('.h-fade', { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: .9, stagger: .08 }, '-=.8')
+      .fromTo('#top', { y: -24, opacity: 0 }, { y: 0, opacity: 1, duration: .9 }, .1)
+      .fromTo('.hero-hud > *', { opacity: 0 }, { opacity: 1, duration: .25, stagger: .06 }, .3);
+    document.querySelectorAll('[data-count]').forEach(el => {
+      const end = +el.dataset.count, o = { v: 0 };
+      tl.to(o, { v: end, duration: 1.6, ease: 'power2.out', onUpdate: () => { el.textContent = Math.round(o.v); } }, .5);
+    });
+    html.classList.remove('intro');
+  };
+
+  // Si el 3D no carga (sin WebGL, red lenta, error): logo estático y la página sigue.
+  LA.fallback = force => {
+    if (LA.fellBack || (LA.started && !force)) return;
+    LA.fellBack = true; html.classList.add('no3d'); LA.heroIn();
+  };
+  setTimeout(() => LA.fallback(), 6000);
+
+  // Sin GSAP o con movimiento reducido: todo queda visible y quieto.
+  if (!window.gsap || reduce) {
+    document.querySelectorAll('.mon, .log li').forEach(s => s.classList.add('on'));
+    document.getElementById('book').classList.add('signed', 'stamped');
+    if (reduce) document.querySelectorAll('.plan-fig svg').forEach(sv => sv.pauseAnimations && sv.pauseAnimations());
+    LA.heroIn(); return;
+  }
+  gsap.registerPlugin(ScrollTrigger);
+
+  // ---------- Botones magnéticos (solo mouse) ----------
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    document.querySelectorAll('.magnetic').forEach(el => {
+      const xTo = gsap.quickTo(el, 'x', { duration: .5, ease: 'power3' }), yTo = gsap.quickTo(el, 'y', { duration: .5, ease: 'power3' });
+      el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); xTo((e.clientX - r.left - r.width / 2) * .18); yTo((e.clientY - r.top - r.height / 2) * .3); });
+      el.addEventListener('pointerleave', () => { xTo(0); yTo(0); });
+    });
+  }
+
+  // ---------- Títulos: palabras que suben desde una línea de máscara ----------
+  document.querySelectorAll('.split').forEach(h => {
+    const words = h.textContent.trim().split(/\s+/);
+    h.textContent = '';
+    words.forEach((w, i) => {
+      const mask = document.createElement('span'), inner = document.createElement('span');
+      mask.className = 'line'; mask.style.cssText = 'display:inline-block;vertical-align:top';
+      inner.textContent = w; mask.append(inner); h.append(mask);
+      if (i < words.length - 1) h.append(' ');
+    });
+    gsap.from(h.querySelectorAll('.line > span'), { yPercent: 110, duration: 1, ease: 'power4.out', stagger: .06, scrollTrigger: { trigger: h, start: 'top 85%' } });
+  });
+  gsap.utils.toArray('.rv').forEach(el => gsap.from(el, { y: 34, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%' } }));
+
+  // ---------- Monitores: se encienden uno por uno (línea de tubo → estática → imagen) ----------
+  const mons = gsap.utils.toArray('.mon');
+  gsap.set(mons, { clipPath: 'inset(50% 0% 50% 0%)' });
+  const powerOn = m => {
+    m.classList.add('boot');
+    gsap.timeline()
+      .fromTo(m, { clipPath: 'inset(49.6% 0% 49.6% 0%)', filter: 'brightness(4)' }, { clipPath: 'inset(49.6% 0% 49.6% 0%)', duration: .08 })
+      .to(m, { clipPath: 'inset(0% 0% 0% 0%)', filter: 'brightness(1)', duration: .45, ease: 'expo.out' })
+      .add(() => { m.classList.remove('boot'); m.classList.add('on'); }, '+=.25');
+  };
+  ScrollTrigger.batch(mons, { start: 'top 88%', once: true, onEnter: batch => batch.forEach((m, i) => gsap.delayedCall(i * .14, powerOn, [m])) });
+
+  // ---------- Método: el libro de novedades se escribe solo, entrada por entrada ----------
+  // Cada renglón aparece palabra por palabra cuando entra en pantalla. Las entradas se encolan:
+  // si el visitante baja rápido, se escriben en orden y más ligero, sin frenar el scroll.
+  const book = document.getElementById('book'), entries = gsap.utils.toArray('.log li');
+  entries.forEach(li => {
+    const p = li.querySelector('p'), words = p.textContent.trim().split(/\s+/);
+    p.textContent = '';
+    words.forEach((w, i) => { const sp = document.createElement('span'); sp.className = 'w'; sp.textContent = w; p.append(sp); if (i < words.length - 1) p.append(' '); });
+  });
+  gsap.set('.log time, .log .w, .log b', { opacity: 0 });
+  let pen = Promise.resolve(), queued = 0;
+  const write = li => {
+    queued++;
+    pen = pen.then(() => {
+      li.classList.add('on');
+      const tl = gsap.timeline({ onComplete: () => queued-- })
+        .to(li.querySelector('time'), { opacity: 1, duration: .3 })
+        .fromTo(li.querySelectorAll('.w'), { opacity: 0, x: -4 }, { opacity: 1, x: 0, duration: .22, stagger: .055, ease: 'power1.out' }, '-=.1')
+        .to(li.querySelector('b'), { opacity: 1, duration: .4 }, '-=.15');
+      tl.timeScale(queued > 1 ? 2.4 : 1);
+      return tl.then();
+    });
+    if (li === entries[entries.length - 1]) pen = pen.then(() => { book.classList.add('signed'); setTimeout(() => book.classList.add('stamped'), 1200); });
+  };
+  entries.forEach(li => ScrollTrigger.create({ trigger: li, start: 'top 84%', once: true, onEnter: () => write(li) }));
+  gsap.from(book, { y: 60, opacity: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: book, start: 'top 90%' } });
+
+  // ---------- Foto del personal: se abre como una persiana + paralaje ----------
+  gsap.fromTo('#crewPhoto', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'power4.inOut', scrollTrigger: { trigger: '#crewPhoto', start: 'top 80%' } });
+  gsap.to('#crewPhoto img', { yPercent: -7, ease: 'none', scrollTrigger: { trigger: '#crewPhoto', start: 'top bottom', end: 'bottom top', scrub: true } });
+
+  // Sin intro: el hero entra enseguida (el 3D aparece cuando carga)
+  if (!LA.intro) LA.heroIn();
+})();
+</script>
+<script type="module">
+/* ============================================================
+   Escudo 3D: se arma con partículas, gira de fondo en el hero
+   y se ve a través de una cámara de vigilancia (glitch, scanlines).
+   ============================================================ */
+import * as THREE from 'three';
+import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const LA = window.LA, G = window.gsap;
+const html = document.documentElement;
+const hero = document.querySelector('.hero');
+const canvas = document.getElementById('stage');
+const hud = document.querySelector('.hero-hud');
+const still = !LA || LA.reduce || !G;   // sin movimiento: se dibuja quieto
+const CX = 370, CY = 372, LOGO_H = 752;  // centro y alto del escudo, en unidades del SVG
+const RIVETS = [[372, 36], [74, 140], [668, 140], [76, 318], [667, 318], [168, 540], [575, 540], [372, 713]];
+const lerp = (a, b, t) => a + (b - a) * t;
+
+async function main() {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
+  if (!renderer.capabilities.isWebGL2) throw new Error('Sin WebGL2');
+  renderer.setClearColor(0x0b0b0c, 1);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.1;
+
+  const [data, svgText] = await Promise.all([
+    fetch('assets/logo-3d.json').then(r => r.json()),
+    fetch('assets/logo-la365.svg').then(r => r.text())
+  ]);
+
+  // ---------- Escena, luz y reflejos de metal ----------
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
+  scene.environmentIntensity = .85;
+  const key = new THREE.DirectionalLight(0xfff0d0, 2.4); key.position.set(-3, 4, 6); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xffc56a, 3.2); rim.position.set(5, -1, -5); scene.add(rim);
+  const camera = new THREE.PerspectiveCamera(30, 1, .1, 100); camera.position.z = 7;
+
+  // ---------- Geometría: cada capa del logo, extruida desde los trazos del SVG ----------
+  const loader = new SVGLoader();
+  const shapesOf = (d, evenodd) => loader.parse(`<svg xmlns="http://www.w3.org/2000/svg"><path d="${d}"${evenodd ? ' fill-rule="evenodd"' : ''}/></svg>`).paths.flatMap(p => SVGLoader.createShapes(p));
+  // Devuelve la pieza centrada, con Y hacia arriba y el frente mirando a cámara (z de 0 a su espesor)
+  const solid = (shapes, { depth, bevel = 0, ring = 1, dy = 0, curve = 10 }) => {
+    const g = new THREE.ExtrudeGeometry(shapes, { depth, bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 4, curveSegments: curve });
+    g.translate(-CX, -CY, 0); g.scale(ring, ring, 1); g.translate(0, dy, 0);
+    g.scale(1, -1, -1);                 // SVG va con Y hacia abajo: giro de 180° sobre X (no espeja)
+    g.translate(0, 0, depth + bevel);
+    return g;
+  };
+
+  const gold = new THREE.MeshStandardMaterial({ color: 0xd2a040, metalness: 1, roughness: .3 });
+  const goldHi = new THREE.MeshStandardMaterial({ color: 0xf0c665, metalness: 1, roughness: .2 });
+  const groove = new THREE.MeshStandardMaterial({ color: 0x3a2506, metalness: .8, roughness: .45 });
+  const enamel = new THREE.MeshStandardMaterial({ color: 0x110b04, metalness: .35, roughness: .3 });
+  // El águila se desvanece en la punta de las plumas, igual que en el logo plano
+  const eagleMat = enamel.clone(); eagleMat.transparent = true;
+  eagleMat.onBeforeCompile = s => {
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying float vLy;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvLy = position.y;');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vLy;').replace('#include <alphatest_fragment>', 'diffuseColor.a *= smoothstep(-208., -156., vLy);\n#include <alphatest_fragment>');
+  };
+
+  const shield = shapesOf(data.shield);
+  const logo = new THREE.Group();          // todo en unidades del SVG; se escala al ubicarlo
+  const solidG = new THREE.Group(); logo.add(solidG);
+  const body = new THREE.Mesh(solid(shield, { depth: 28, bevel: 7, curve: 18 }), gold);
+  body.position.z = -21; solidG.add(body);
+  const face = new THREE.Group();
+  const put = (geo, mat, z) => { const m = new THREE.Mesh(geo, mat); m.position.z = z; face.add(m); };
+  put(solid(shield, { depth: 1, ring: .875, dy: 10, curve: 18 }), groove, 21);
+  put(solid(shield, { depth: 3, bevel: 3, ring: .84, dy: 14, curve: 18 }), goldHi, 21);
+  put(solid(shapesOf(data.eagle, true), { depth: 2.5, curve: 4 }), eagleMat, 30);
+  put(solid(shapesOf(data.la), { depth: 2.5, curve: 6 }), enamel, 30);
+  put(solid(shapesOf(data.sp), { depth: 1.6, curve: 5 }), enamel, 30);
+  put(solid(shapesOf(data.plate), { depth: 4, bevel: 2, curve: 8 }), goldHi, 30);
+  put(solid(shapesOf(data.n365), { depth: 2, curve: 6 }), enamel, 38);
+  const rv = new THREE.SphereGeometry(10, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2); rv.rotateX(Math.PI / 2); rv.scale(1, 1, .6);
+  RIVETS.forEach(([x, y]) => { const m = new THREE.Mesh(rv, goldHi); m.position.set(x - CX, -(y - CY), 21); face.add(m); });
+  solidG.add(face);
+  const back = face.clone(); back.rotation.y = Math.PI; solidG.add(back);   // el dorso también lleva el logo
+  scene.add(logo);
+
+  // ---------- Partículas: se muestrean del logo plano, con su color ----------
+  const svgSized = svgText.replace('<svg ', '<svg width="692" height="752" ');
+  const img = new Image(); img.src = URL.createObjectURL(new Blob([svgSized], { type: 'image/svg+xml' }));
+  await img.decode();
+  const SW = 346, SH = 376, cv = document.createElement('canvas'); cv.width = SW; cv.height = SH;
+  const ctx = cv.getContext('2d', { willReadFrequently: true }); ctx.drawImage(img, 0, 0, SW, SH);
+  const px = ctx.getImageData(0, 0, SW, SH).data, cand = [];
+  for (let y = 0; y < SH; y++) for (let x = 0; x < SW; x++) {
+    const i = (y * SW + x) * 4; if (px[i + 3] < 200) continue;
+    if (.3 * px[i] + .59 * px[i + 1] + .11 * px[i + 2] < 40) continue;     // lo negro (águila, letras) queda como hueco
+    cand.push(i);
+  }
+  const N = Math.min(cand.length, innerWidth < 700 ? 7000 : 13000);
+  const pos = new Float32Array(N * 3), start = new Float32Array(N * 3), col = new Float32Array(N * 3), delay = new Float32Array(N), rnd = new Float32Array(N);
+  const c = new THREE.Color();
+  for (let n = 0; n < N; n++) {
+    const j = n + Math.floor(Math.random() * (cand.length - n)); [cand[n], cand[j]] = [cand[j], cand[n]];
+    const i = cand[n], x = (i / 4) % SW, y = Math.floor(i / 4 / SW);
+    const vx = 24 + (x + Math.random()) / SW * 692, vy = -6 + (y + Math.random()) / SH * 752;
+    pos.set([vx - CX, -(vy - CY), 34], n * 3);
+    start.set([(Math.random() * 2 - 1) * 1700, (Math.random() * 2 - 1) * 1000, -700 + Math.random() * 1500], n * 3);
+    c.setRGB(px[i] / 255, px[i + 1] / 255, px[i + 2] / 255, THREE.SRGBColorSpace);
+    col.set([c.r, c.g, c.b], n * 3);
+    delay[n] = Math.min(1, Math.hypot(vx - CX, vy - CY) / 420 * .65 + Math.random() * .35);
+    rnd[n] = Math.random();
+  }
+  const pg = new THREE.BufferGeometry();
+  pg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  pg.setAttribute('aStart', new THREE.BufferAttribute(start, 3));
+  pg.setAttribute('aColor', new THREE.BufferAttribute(col, 3));
+  pg.setAttribute('aDelay', new THREE.BufferAttribute(delay, 1));
+  pg.setAttribute('aRand', new THREE.BufferAttribute(rnd, 1));
+  const pu = { uP: { value: 0 }, uTime: { value: 0 }, uPx: { value: 1 }, uSize: { value: 7 } };
+  const points = new THREE.Points(pg, new THREE.ShaderMaterial({
+    uniforms: pu, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: `
+      uniform float uP, uTime, uPx, uSize;
+      attribute vec3 aStart, aColor; attribute float aDelay, aRand;
+      varying vec3 vColor; varying float vA;
+      void main(){
+        float t = clamp((uP - aDelay * .45) / .55, 0., 1.);
+        float e = t < .5 ? 4. * t * t * t : 1. - pow(-2. * t + 2., 3.) / 2.;
+        float w = 1. - e;
+        vec3 p = mix(aStart, position, e);
+        float a = w * (2. + aRand * 3.);
+        p.xy = mat2(cos(a), -sin(a), sin(a), cos(a)) * p.xy;
+        p += w * 40. * vec3(sin(uTime * 1.7 + aRand * 40.), cos(uTime * 1.3 + aRand * 25.), sin(uTime + aRand * 9.));
+        vec4 mv = modelViewMatrix * vec4(p, 1.);
+        gl_Position = projectionMatrix * mv;
+        float worldSize = uSize * length(modelMatrix[0].xyz);
+        gl_PointSize = worldSize * uPx * (1. + w * 1.8) / -mv.z;
+        vColor = aColor; vA = mix(.35, 1., e);
+      }`,
+    fragmentShader: `
+      varying vec3 vColor; varying float vA;
+      void main(){
+        float d = length(gl_PointCoord - .5);
+        float a = smoothstep(.5, .05, d) * vA;
+        gl_FragColor = vec4(vColor * a * 1.6, a);
+      }`
+  }));
+  points.frustumCulled = false;
+  logo.add(points);
+
+  // ---------- Post-proceso: la imagen pasa por una "cámara de seguridad" ----------
+  const rt = new THREE.WebGLRenderTarget(2, 2, { type: THREE.HalfFloatType, samples: 4 });
+  const post = new THREE.ShaderMaterial({
+    uniforms: { tDiffuse: { value: rt.texture }, uTime: { value: 0 }, uGlitch: { value: 0 }, uRes: { value: new THREE.Vector2(1, 1) } },
+    depthTest: false, depthWrite: false,
+    vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }`,
+    fragmentShader: `
+      uniform sampler2D tDiffuse; uniform float uTime, uGlitch; uniform vec2 uRes; varying vec2 vUv;
+      float h(float n){ return fract(sin(n) * 43758.5453); }
+      float h2(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+      void main(){
+        vec2 c = vUv - .5, uv = .5 + c * (1. + .04 * dot(c, c));                 // lente levemente curva
+        float band = floor(uv.y * 26. + floor(uTime * 16.) * 3.), r = h(band);
+        uv.x += (r - .5) * .14 * uGlitch * step(.55, r);                          // cortes horizontales
+        uv.x += step(.996, h(floor(uv.y * 220.) + floor(uTime * 5.))) * .004;     // línea suelta, siempre
+        float ca = .0012 + uGlitch * .014;                                        // aberración cromática
+        vec3 col = vec3(texture2D(tDiffuse, uv + vec2(ca, 0.)).r, texture2D(tDiffuse, uv).g, texture2D(tDiffuse, uv - vec2(ca, 0.)).b);
+        col = mix(col, vec3(h2(floor(vUv * vec2(48., 28.)) + floor(uTime * 24.))) * .25, uGlitch * .5 * step(.8, h(band + 7.)));
+        col *= .9 + .1 * sin(vUv.y * uRes.y * 1.5708);                            // scanlines
+        float roll = fract(vUv.y * .6 - uTime * .06);
+        col += smoothstep(0., .12, roll) * (1. - smoothstep(.12, .2, roll)) * .02; // barra que baja
+        col += (h2(vUv * uRes + fract(uTime * 7.) * 91.) - .5) * .05;             // grano
+        col *= mix(.3, 1., smoothstep(.9, .3, length(c) * 1.2));                  // viñeta
+        gl_FragColor = vec4(max(col, 0.), 1.);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`
+  });
+  const postScene = new THREE.Scene(), postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), post); quad.frustumCulled = false; postScene.add(quad);
+
+  // ---------- Tamaño y ubicación del escudo (intro al centro, hero a la derecha) ----------
+  let W = 1, H = 1;
+  const place = mode => {
+    const visH = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)), wpp = visH / H, vh = innerHeight;
+    let cx, cy, hp;
+    if (mode === 'intro') { cx = W / 2; cy = Math.min(H, vh) / 2; hp = Math.min(vh * .5, W * .6); }
+    else if (W > 960) { cx = W * .76; cy = Math.min(H, vh) * .54; hp = Math.min(vh * .68, W * .33); }
+    else { cx = W / 2; cy = 92 + vh * .14; hp = Math.min(vh * .3, W * .7); }
+    return { x: (cx - W / 2) * wpp, y: (H / 2 - cy) * wpp, s: hp * wpp / LOGO_H, visH };
+  };
+  const resize = () => {
+    const r = hero.getBoundingClientRect(); W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
+    const dpr = Math.min(devicePixelRatio || 1, W < 700 ? 1.5 : 1.75);
+    renderer.setPixelRatio(dpr); renderer.setSize(W, H, false);
+    rt.setSize(Math.round(W * dpr), Math.round(H * dpr)); post.uniforms.uRes.value.set(W * dpr, H * dpr);
+    camera.aspect = W / H; camera.updateProjectionMatrix();
+    pu.uPx.value = H * dpr / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
+    if (still) render(0);
+  };
+
+  // ---------- Estado y cuadro a cuadro ----------
+  const view = { k: 1 };            // 0 = posición de intro, 1 = posición de hero
+  const motion = { spin: still ? 0 : .5 };
+  let spin = still ? -.45 : 0, time = 0, scrollP = 0, tx = 0, ty = 0, mx = 0, my = 0;
+  function render(dt) {
+    time += dt;
+    const a = place('intro'), b = place('hero'), k = view.k;
+    spin += dt * motion.spin;
+    mx += (tx - mx) * Math.min(1, dt * 3); my += (ty - my) * Math.min(1, dt * 3);
+    logo.position.set(lerp(a.x, b.x, k), lerp(a.y, b.y, k) - scrollP * b.visH * .3, 0);
+    logo.scale.setScalar(lerp(a.s, b.s, k));
+    logo.rotation.set(my * .18 + (still ? 0 : Math.sin(time * .7) * .05), spin + mx * .3, 0);
+    pu.uTime.value = time; post.uniforms.uTime.value = time;
+    renderer.setRenderTarget(rt); renderer.render(scene, camera);
+    renderer.setRenderTarget(null); renderer.render(postScene, postCam);
+  }
+  new ResizeObserver(resize).observe(hero);
+  resize();
+
+  // Solo se dibuja mientras el hero está en pantalla
+  const clock = new THREE.Clock();
+  let visible = true, running = false;
+  const loop = () => {
+    if (!visible || document.hidden) { running = false; return; }
+    render(Math.min(clock.getDelta(), .05)); requestAnimationFrame(loop);
+  };
+  const wake = () => { if (still || running || !visible || document.hidden) return; running = true; clock.getDelta(); requestAnimationFrame(loop); };
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; wake(); }).observe(hero);
+  document.addEventListener('visibilitychange', wake);
+
+  if (!still) {
+    addEventListener('pointermove', e => { tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+    G.registerPlugin(ScrollTrigger);
+    ScrollTrigger.create({ trigger: hero, start: 'top top', end: 'bottom top', onUpdate: s => { scrollP = s.progress; } });
+  }
+
+  // Falla de señal: cortes, color corrido y el HUD que tiembla
+  const burst = (amt, rest = .25) => {
+    if (still) return;
+    const u = post.uniforms.uGlitch;
+    G.timeline().to(u, { value: amt, duration: .04 }).to(u, { value: amt * .25, duration: .07 }).to(u, { value: amt * .8, duration: .04 }).to(u, { value: 0, duration: rest });
+    hud.classList.add('glitch'); setTimeout(() => hud.classList.remove('glitch'), 170);
+  };
+  const scheduleBursts = () => setTimeout(() => { if (visible) burst(G.utils.random(.3, .75)); scheduleBursts(); }, G.utils.random(3500, 7500));
+
+  LA.started = true;
+
+  // ---------- Intro: partículas → escudo sólido → se corre al fondo del hero ----------
+  if (LA.intro && !LA.fellBack && !still) {
+    view.k = 0; motion.spin = 0; solidG.visible = false;
+    canvas.style.transition = 'none'; canvas.classList.add('on');
+    const pct = document.getElementById('bootPct'), txt = document.getElementById('bootTxt'), o = { v: 0 };
+    const tl = G.timeline();
+    tl.to(pu.uP, { value: 1, duration: 2.6, ease: 'none' }, 0)
+      .to(o, { v: 100, duration: 2.6, ease: 'power1.inOut', onUpdate: () => { pct.textContent = String(Math.round(o.v)).padStart(3, '0'); } }, 0)
+      .to(post.uniforms.uGlitch, { value: .14, duration: .4 }, 0)
+      .add(() => burst(1, .5), 2.5)
+      .add(() => { points.visible = false; solidG.visible = true; txt.textContent = 'Cam 01 · Señal estable'; }, 2.58)
+      .to(motion, { spin: .5, duration: 2, ease: 'power2.in' }, 2.7)
+      .to('.boot', { opacity: 0, duration: .4 }, 3.1)
+      .to(view, { k: 1, duration: 1.8, ease: 'expo.inOut' }, 3.1)
+      .add(() => LA.heroIn(), 3.3)
+      .add(() => { logo.remove(points); pg.dispose(); scheduleBursts(); }, 5);
+    // saltear: cualquier gesto acelera la intro (nunca bloquea el scroll)
+    const skip = () => tl.timeScale(5);
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(ev => addEventListener(ev, skip, { once: true, passive: true }));
+  } else {
+    logo.remove(points); pg.dispose();
+    html.classList.remove('no3d');
+    canvas.classList.add('on');
+    LA.heroIn();
+    if (!still) scheduleBursts();
+  }
+  if (still) render(0); else wake();
+}
+
+main().catch(err => { console.warn('Escudo 3D no disponible:', err); window.LA && LA.fallback(true); });
+</script>
+</body>
+</html>

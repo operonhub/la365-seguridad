@@ -1,0 +1,83 @@
+# L&A 365 Seguridad Privada · sitio web
+
+Landing de una sola página para **L&A 365 S.R.L.**, empresa de seguridad privada con vigiladores en la Ciudad de Buenos Aires. Es HTML estático, sin framework. Three.js y GSAP se cargan desde CDN.
+
+## Estructura
+
+| Ruta | Qué es |
+|---|---|
+| `src/index.src.html` | **Fuente única.** Todo el HTML, CSS y JS se edita acá. |
+| `build.py` | Arma `index.html` y `dist/` (ver abajo). |
+| `src/og.html`, `src/icon.html` | Plantillas de la imagen para redes (1200×630) y del ícono. |
+| `assets/` | Logo (SVG y datos del 3D), fotos en WebP, `og.jpg` e íconos. Los JPG originales quedan como respaldo y no se publican. |
+| `dist/` | **Lo que se publica.** Lo genera `build.py`, va commiteado y no se edita a mano. |
+| `vercel.json` | Configuración de Vercel (la genera `build.py`). |
+
+## Build
+
+```powershell
+python build.py         # arma index.html y dist/
+python build.py --og    # además regenera og.jpg e íconos (necesita Edge o Chrome; ruta en la variable CHROME si no lo encuentra)
+```
+
+`build.py` hace lo siguiente:
+- inserta el logo SVG;
+- pide a Google Fonts solo las letras que usa la fuente manuscrita;
+- genera la metadata (Open Graph y datos estructurados `LocalBusiness`);
+- copia a `dist/` solo los assets que usa la página;
+- escribe en `dist/` el `_headers` (Netlify), el `robots.txt` y, en producción, el `sitemap.xml`;
+- escribe `vercel.json` en la raíz: Vercel publica `dist/` tal cual, sin instalar ni compilar nada.
+
+**Después de cualquier cambio en `src/` hay que correr `python build.py` y commitear también `dist/`.**
+
+## Vista previa → producción
+
+Mientras `SITE_URL` esté vacío en `build.py`, el sitio es una **vista previa**:
+- lleva `noindex` en la página y en la cabecera `X-Robots-Tag`;
+- no tiene canonical ni sitemap.
+
+Para pasar a producción, cuando el cliente confirme el dominio oficial:
+1. Completar `SITE_URL = "https://dominio-oficial"` en `build.py`.
+2. Correr `python build.py`. Eso activa `index,follow`, la canonical, el `@id` del negocio y el `sitemap.xml`.
+3. Commitear y pushear. Después, en el proyecto de Vercel, agregar el dominio y configurar el DNS.
+4. Verificar el dominio en Google Search Console y enviar `https://dominio-oficial/sitemap.xml`.
+
+## Publicar
+
+**Hosting final: Vercel** (proyecto `la365-seguridad`).
+
+```powershell
+python build.py
+git add -A; git commit -m "..."; git push
+vercel deploy --prod      # desde esta carpeta, si el push no dispara el deploy solo
+```
+
+**Vista previa vieja en Netlify** (solo para comparar):
+- ⚠️ La carpeta sigue vinculada al sitio de la demo vieja (`.netlify/state.json` → la365-seguridad-demo). Esa demo se conserva para que el cliente compare la versión anterior con la nueva, así que **nunca** hay que usar `netlify deploy` sin `--site`.
+- Para actualizar https://la365-seguridad-v3.netlify.app:
+
+```powershell
+netlify deploy --site 46d87738-9f69-441b-9132-8b6619bd8ba5 --dir dist --prod --no-build
+```
+
+## Datos verificados (2026-12-03)
+
+| Dato | Valor | Fuente |
+|---|---|---|
+| Razón social / CUIT | L&A 365 S.R.L. · 30-71904442-1 | Boletín Oficial CABA, Disp. 223/DGSPCB/26 |
+| Habilitación | Seguridad privada **sin armas**, Ley 5688 art. 450 punto 2, incisos a, b y c. Por 2 años desde el 14/07/2026. | Ídem |
+| Vigencia en el registro | Hasta el 13/07/2028 | Listado "Empresas Habilitadas" de la Dirección General de Seguridad Privada (GCBA) |
+| Domicilio legal | Juan Agustín García 1496, CABA | Ídem Disposición. **No se publica** en la web hasta que el cliente lo confirme. |
+
+La habilitación **no** incluye servicios con armas. La página no debe ofrecerlos.
+
+## Pendiente del cliente
+
+- [ ] **Dominio oficial.** Hasta tenerlo, el sitio sigue en vista previa con noindex.
+- [ ] **Email correcto.** Hay dos: `lyaseguridadventas@` y `seguridadprivadalya@`. La página usa el primero.
+- [ ] **WhatsApp principal.** Hay tres números; la página usa 11 5118-2434.
+- [ ] **Zona de cobertura.** Va a la FAQ y a `areaServed`.
+- [ ] **Publicación de datos legales.** Confirmar que quiere mostrar en el footer el CUIT y la disposición de habilitación.
+- [ ] **Fotos.** Las de los monitores son de Unsplash, que permite uso comercial. `personal-dorso` y `guardia-planta` son del cliente (generadas con IA). Si hay fotos reales del personal, conviene reemplazarlas.
+- [ ] **Google Business Profile.** Crear o reclamar la ficha con el mismo nombre, teléfono y zona que la web. Lo hace el cliente, o alguien con su autorización.
+- [ ] **Netlify.** Sacar el cartel "Powered by Netlify" de la vista previa desde el panel del sitio.

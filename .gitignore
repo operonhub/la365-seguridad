@@ -1,0 +1,6 @@
+.netlify/
+.vercel/
+__pycache__/
+src/_shot.png
+# copia local generada por build.py (la que se publica es dist/index.html)
+/index.html
