@@ -20,9 +20,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&display=swap&text=__HAND__" rel="stylesheet">
 <script>
-/* La intro se ve una vez por pestaña; ?nointro la saltea. Se decide antes de pintar para que no parpadee. */
-(function(){var d=document.documentElement,seen=false;try{seen=!!sessionStorage.getItem('la365-intro');sessionStorage.setItem('la365-intro','1')}catch(e){}
-if(!seen&&!/nointro/.test(location.search)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('intro');})();
+/* La intro se ve en cada carga. ?nointro o "reducir movimiento" la saltean. Se decide antes de pintar para que no parpadee. */
+if(!/nointro/.test(location.search)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro');
 </script>
 <style>
 :root{
