@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit de marca · L&amp;A 365 Seguridad Privada</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="logos/logo-color.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b0b0c; --panel:#131315; --line:#272522;
+  --text:#ece6d8; --muted:#958f84;
+  --gold:#d8ab45; --gold-hi:#f3d47e; --gold-lo:#9a6c1c;
+  --mono:"IBM Plex Mono",ui-monospace,monospace; --sans:"Archivo",system-ui,sans-serif;
+  --gutter:clamp(18px,4vw,56px); --max:1180px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.wide{font-stretch:125%;font-variation-settings:"wdth" 125}
+.k{color:var(--gold);display:flex;gap:12px;align-items:center}
+.k::before{content:"";width:28px;height:1px;background:currentColor}
+::selection{background:var(--gold);color:#111}
+
+/* Encabezado */
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:72px;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800}
+.brand img{width:34px}
+.top nav{display:flex;gap:22px}
+.top nav a{text-decoration:none;color:var(--muted);transition:color .3s}
+.top nav a:hover{color:var(--text)}
+
+/* Portada */
+.cover{padding:clamp(70px,10vw,130px) var(--gutter) clamp(60px,8vw,100px);display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:center}
+.cover h1{font-size:clamp(46px,7.4vw,104px);line-height:.94;font-weight:900;letter-spacing:-.025em;margin:22px 0 26px}
+.cover p{color:#cfc8b9;max-width:46ch;font-size:19px}
+.cover-logo{justify-self:center;width:min(100%,330px);filter:drop-shadow(0 40px 60px rgba(0,0,0,.7))}
+.btn{display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 24px;margin-top:34px;border-radius:4px;font-weight:700;text-decoration:none;color:#140f05;background:linear-gradient(180deg,#f6dc8c,#d3a23c 55%,#b8862a);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 28px rgba(0,0,0,.5);transition:transform .3s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:18px;height:18px}
+.meta{margin-top:22px;color:var(--muted);font-size:11px}
+
+/* Secciones */
+section{padding:clamp(70px,9vw,120px) 0;border-top:1px solid var(--line)}
+.head{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:end;margin-bottom:48px}
+.head h2{font-size:clamp(34px,4.6vw,60px);line-height:.98;font-weight:800;letter-spacing:-.02em;margin-top:16px}
+.head p{color:var(--muted);max-width:46ch;justify-self:end}
+h3{font-size:20px;font-weight:700;line-height:1.25}
+.sub{margin:64px 0 22px;color:var(--muted)}
+
+/* Logos */
+.logos{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tile{border-radius:6px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column}
+.tile .stage{aspect-ratio:1;display:grid;place-items:center;padding:16%}
+.tile .stage img{max-height:100%}
+.tile .info{padding:18px 18px 20px;background:var(--panel);flex:1;display:flex;flex-direction:column;gap:8px}
+.tile .info p{color:var(--muted);font-size:14.5px;line-height:1.5;flex:1}
+.dl{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.dl a{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-decoration:none;padding:8px 12px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(236,230,216,.2);transition:box-shadow .3s,color .3s}
+.dl a:hover{color:var(--gold-hi);box-shadow:inset 0 0 0 1px var(--gold)}
+.on-dark{background:var(--ink)} .on-light{background:#ece6d8} .on-photo{background:center/cover url(aplicaciones/foto-fondo.jpg) #2a2722}
+.lockups{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lockups .stage{aspect-ratio:auto;height:190px;padding:0 8%}
+.lockups .stage img{max-height:none;width:100%}
+
+/* Reglas del logo */
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rule{background:var(--panel);border-radius:6px;padding:28px;box-shadow:inset 0 0 0 1px var(--line);display:grid;grid-template-columns:150px 1fr;gap:26px;align-items:center}
+.rule p{color:var(--muted);font-size:15px;margin-top:8px}
+.safe{position:relative;padding:24px;border:1.5px dashed rgba(216,171,69,.6)}
+.safe::before,.safe::after{content:"x";position:absolute;font-family:var(--mono);font-size:11px;color:var(--gold)}
+.safe::before{top:4px;left:50%;transform:translateX(-50%)}
+.safe::after{left:7px;top:50%;transform:translateY(-50%)}
+.mins{display:flex;align-items:flex-end;gap:18px}
+.mins figure{display:grid;gap:6px;justify-items:center}
+.mins figcaption{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.1em}
+.donts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+.dont{background:var(--panel);border-radius:6px;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.dont .stage{height:170px;display:grid;place-items:center;position:relative;overflow:hidden}
+.dont .stage img{height:120px}
+.dont .stage::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 1px),rgba(229,72,77,.75) 50%,transparent calc(50% + 1px))}
+.dont p{padding:14px 16px 16px;font-size:14px;color:var(--muted)}
+.dont b{color:var(--text);display:block;font-size:15px;margin-bottom:2px}
+
+/* Colores */
+.ratio{display:flex;height:16px;border-radius:999px;overflow:hidden;margin-bottom:30px;box-shadow:inset 0 0 0 1px var(--line)}
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.sw{border-radius:6px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;text-align:left;font:inherit;color:inherit;background:var(--panel);border:0;display:flex;flex-direction:column;transition:transform .3s}
+.sw:hover{transform:translateY(-3px)}
+.sw:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+.chip{height:200px;position:relative}
+.chip small{position:absolute;right:12px;top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;opacity:0;transition:opacity .3s}
+.sw:hover .chip small,.sw.copied .chip small{opacity:.8}
+.sw .info{padding:16px 16px 18px;display:grid;gap:4px}
+.sw .info code{font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:.02em}
+.sw .info p{font-size:14px;color:#cfc8b9;margin-top:6px;line-height:1.45}
+.sw.small .chip{height:84px}
+.sw.metal{grid-column:span 2}
+.note{margin-top:18px;color:var(--muted);font-size:13.5px}
+
+/* Tipografía */
+.fonts{display:grid;gap:14px}
+.font{display:grid;grid-template-columns:260px 1fr;gap:34px;padding:32px;background:var(--panel);border-radius:6px;box-shadow:inset 0 0 0 1px var(--line);align-items:center}
+.font .who p{color:var(--muted);font-size:14.5px;margin-top:8px}
+.font .who .mono{color:var(--gold);font-size:10.5px;display:block;margin-top:14px}
+.spec-a{font-size:clamp(36px,5.4vw,72px);font-weight:900;line-height:1;letter-spacing:-.02em}
+.spec-a small{display:block;font-size:20px;font-weight:400;letter-spacing:0;font-stretch:100%;font-variation-settings:"wdth" 100;color:#cfc8b9;margin-top:16px;line-height:1.5}
+.spec-b{font-family:var(--mono);font-size:22px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.spec-b small{display:block;font-size:15px;letter-spacing:.04em;text-transform:none;color:#cfc8b9;margin-top:12px}
+.spec-c{font-family:"Caveat",cursive;font-size:44px;color:#a9b6ec;line-height:1.1}
+
+/* Voz */
+.voice{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.col{background:var(--panel);border-radius:6px;padding:30px;box-shadow:inset 0 0 0 1px var(--line)}
+.col ul{list-style:none;margin-top:18px}
+.col li{padding:14px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:15.5px}
+.col li i{font-style:normal;color:var(--gold);font-family:var(--mono)}
+.col.no .k{color:#e98a8d}
+.col.no li i{color:#e5484d}
+.col li span{color:var(--muted);display:block;font-size:14px}
+.slogan{margin-top:14px;padding:36px;border-radius:6px;background:radial-gradient(120% 160% at 0% 0%,#211c12,var(--panel) 60%);box-shadow:inset 0 0 0 1px var(--line);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.slogan q{font-size:clamp(26px,3.6vw,44px);font-weight:800;letter-spacing:-.01em;line-height:1.1}
+.examples{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.ex{background:var(--panel);border-radius:6px;padding:26px;box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:14px;align-content:start}
+.bubble{background:#1c2a21;border-radius:12px 12px 12px 3px;padding:16px 18px;font-size:15px;line-height:1.5;max-width:48ch}
+
+/* Aplicaciones */
+.apps{display:grid;grid-template-columns:.8fr 1.4fr;gap:14px}
+.app{background:var(--panel);border-radius:6px;padding:28px;box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:18px;align-content:start}
+.app p{color:var(--muted);font-size:14.5px;margin-top:6px}
+.avatar{width:150px;height:150px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 4px #1f1f22}
+.og{grid-column:1/-1;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}
+.og img{border-radius:8px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.sigform{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sigform label{display:grid;gap:6px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.sigform input{height:42px;padding:0 12px;border:0;border-radius:4px;background:rgba(0,0,0,.3);box-shadow:inset 0 0 0 1px rgba(236,230,216,.16);color:var(--text);font:400 15px var(--sans);letter-spacing:0;text-transform:none}
+.sigform input:focus{outline:0;box-shadow:inset 0 0 0 1px var(--gold)}
+.paper{background:#fff;border-radius:6px;padding:22px;overflow-x:auto}
+.copy{justify-self:start;height:44px;padding:0 18px;border-radius:999px;border:0;cursor:pointer;font:600 14px var(--sans);color:var(--text);background:none;box-shadow:inset 0 0 0 1px rgba(236,230,216,.25);transition:box-shadow .3s,color .3s}
+.copy:hover{color:var(--gold-hi);box-shadow:inset 0 0 0 1px var(--gold)}
+
+/* Cierre */
+.end .wrap{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.end h2{font-size:clamp(30px,4vw,48px);font-weight:800;line-height:1.02;letter-spacing:-.02em;max-width:18ch}
+.end .btn{margin-top:0}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);opacity:0;background:var(--text);color:var(--ink);padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px;transition:.35s;pointer-events:none;z-index:9}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:960px){
+  .top nav{display:none}
+  .cover,.head,.rules,.voice,.examples,.apps,.og,.font{grid-template-columns:1fr}
+  .head p{justify-self:start}
+  .cover-logo{width:200px;justify-self:start;order:-1}
+  .logos,.donts,.swatches{grid-template-columns:1fr 1fr}
+  .lockups{grid-template-columns:1fr}
+  .rule{grid-template-columns:1fr}
+  .safe{width:170px}
+}
+@media (max-width:520px){
+  .sigform{grid-template-columns:1fr}
+  .lockups .stage{height:120px}
+  .dont .stage{height:130px}.dont .stage img{height:90px}
+  .sw.metal{grid-column:1/-1}
+  .chip{height:120px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+@media print{
+  .top nav,.btn,.copy,.toast,.dl,.end{display:none}
+  section{break-inside:avoid-page}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand wide" href="#"><img src="logos/logo-color.svg" alt="">L&amp;A 365</a>
+    <nav class="mono" aria-label="Secciones">
+      <a href="#logo">Logo</a><a href="#colores">Colores</a><a href="#tipografia">Tipografía</a><a href="#voz">Voz</a><a href="#aplicaciones">Aplicaciones</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="cover" style="max-width:var(--max);margin:0 auto">
+    <div>
+      <div class="k mono">Kit de marca · L&amp;A 365 Seguridad Privada</div>
+      <h1 class="wide">La marca, en una sola página.</h1>
+      <p>Cómo usar el logo, los colores y las letras de L&amp;A 365 para que la web, las redes, los uniformes y los papeles se vean de la misma empresa.</p>
+      <a class="btn" href="kit-de-marca-la365.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>Descargar todo el kit (.zip)</a>
+      <div class="meta mono">Versión 1 · diciembre 2026</div>
+    </div>
+    <img class="cover-logo" src="logos/logo-color.svg" alt="Escudo de L&amp;A 365 Seguridad Privada">
+  </div>
+
+  <!-- ===== LOGO ===== -->
+  <section id="logo">
+    <div class="wrap">
+      <div class="head">
+        <div><div class="k mono">01 · Logo</div><h2 class="wide">Un escudo, cuatro versiones.</h2></div>
+        <p>El escudo dorado es el logo principal. Las versiones de un solo color son para cuando no se pueden usar degradés: un sello, un bordado o una fotocopia.</p>
+      </div>
+      <div class="logos">
+        <article class="tile"><div class="stage on-dark"><img src="logos/logo-color.svg" alt="Logo a color"></div>
+          <div class="info"><h3>Color</h3><p>La versión principal. Web, redes e impresiones a color.</p>
+          <div class="dl"><a href="logos/logo-color.svg" download>SVG</a><a href="logos/logo-color.png" download>PNG</a></div></div></article>
+        <article class="tile"><div class="stage on-light"><img src="logos/logo-negro.svg" alt="Logo en negro"></div>
+          <div class="info"><h3>Negro</h3><p>Sobre fondos claros: documentos, presupuestos, sellos y fotocopias.</p>
+          <div class="dl"><a href="logos/logo-negro.svg" download>SVG</a><a href="logos/logo-negro.png" download>PNG</a></div></div></article>
+        <article class="tile"><div class="stage on-photo"><img src="logos/logo-blanco.svg" alt="Logo en blanco sobre foto"></div>
+          <div class="info"><h3>Blanco</h3><p>Sobre fotos o fondos oscuros, cuando el dorado no se lee bien.</p>
+          <div class="dl"><a href="logos/logo-blanco.svg" download>SVG</a><a href="logos/logo-blanco.png" download>PNG</a></div></div></article>
+        <article class="tile"><div class="stage on-dark"><img src="logos/logo-dorado.svg" alt="Logo dorado de un color"></div>
+          <div class="info"><h3>Dorado plano</h3><p>Bordado en uniformes, grabados, vinilos y carteles en un color.</p>
+          <div class="dl"><a href="logos/logo-dorado.svg" download>SVG</a><a href="logos/logo-dorado.png" download>PNG</a></div></div></article>
+      </div>
+
+      <div class="sub mono">Versión horizontal · escudo + nombre</div>
+      <div class="lockups">
+        <article class="tile"><div class="stage on-dark"><img src="logos/logo-horizontal-fondo-oscuro.png" alt="Logo horizontal para fondo oscuro"></div>
+          <div class="info"><h3>Para fondo oscuro</h3><p>Encabezados, banners y portadas de Facebook o LinkedIn.</p>
+          <div class="dl"><a href="logos/logo-horizontal-fondo-oscuro.png" download>PNG</a></div></div></article>
+        <article class="tile"><div class="stage on-light"><img src="logos/logo-horizontal-fondo-claro.png" alt="Logo horizontal para fondo claro"></div>
+          <div class="info"><h3>Para fondo claro</h3><p>Hojas membretadas, presupuestos y facturas.</p>
+          <div class="dl"><a href="logos/logo-horizontal-fondo-claro.png" download>PNG</a></div></div></article>
+      </div>
+
+      <div class="sub mono">Cómo usarlo</div>
+      <div class="rules">
+        <div class="rule">
+          <div class="safe"><img src="logos/logo-color.svg" alt=""></div>
+          <div><h3>Área de respeto</h3><p>Dejar alrededor del escudo un espacio libre igual al alto de la placa “365” (la <b>x</b> del dibujo). Nada de textos ni bordes dentro de ese margen.</p></div>
+        </div>
+        <div class="rule">
+          <div class="mins">
+            <figure><img src="logos/logo-color.svg" alt="" style="height:64px"><figcaption>OK</figcaption></figure>
+            <figure><img src="logos/logo-color.svg" alt="" style="height:40px"><figcaption>MÍNIMO</figcaption></figure>
+          </div>
+          <div><h3>Tamaño mínimo</h3><p>40 px de alto en pantalla y 15 mm impreso. Más chico, las letras de adentro no se leen: ahí conviene la versión horizontal, que lleva el nombre al lado.</p></div>
+        </div>
+      </div>
+
+      <div class="donts">
+        <div class="dont"><div class="stage on-dark"><img src="logos/logo-color.svg" alt="" style="transform:scaleX(1.5)"></div><p><b>No estirarlo</b>Siempre se agranda o achica parejo.</p></div>
+        <div class="dont"><div class="stage on-dark"><img src="logos/logo-color.svg" alt="" style="filter:hue-rotate(170deg) saturate(1.6)"></div><p><b>No cambiarle el color</b>Solo dorado, negro, blanco o dorado plano.</p></div>
+        <div class="dont"><div class="stage on-dark"><img src="logos/logo-color.svg" alt="" style="filter:drop-shadow(0 0 14px #49f) drop-shadow(6px 6px 0 #e5484d);transform:rotate(-12deg)"></div><p><b>No sumarle efectos</b>Nada de brillos, sombras de color ni giros.</p></div>
+        <div class="dont"><div class="stage" style="background:#b8913c"><img src="logos/logo-dorado.svg" alt=""></div><p><b>No usarlo sin contraste</b>Dorado sobre dorado o negro sobre oscuro se pierde.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== COLORES ===== -->
+  <section id="colores">
+    <div class="wrap">
+      <div class="head">
+        <div><div class="k mono">02 · Colores</div><h2 class="wide">Negro de noche, dorado de placa.</h2></div>
+        <p>Mucho negro, texto claro y el dorado solo donde hay que mirar: botones, el escudo y detalles. Tocá un color para copiar su código.</p>
+      </div>
+      <div class="ratio" role="img" aria-label="Proporción de uso: 65% negro, 15% grafito, 12% hueso, 8% dorado"><span style="flex:65;background:#0b0b0c"></span><span style="flex:15;background:#1d1d20"></span><span style="flex:12;background:#ece6d8"></span><span style="flex:8;background:#d8ab45"></span></div>
+      <div class="swatches">
+        <button class="sw" type="button" data-hex="#0B0B0C" data-cmyk="60 40 40 100"><span class="chip" style="display:block;background:#0b0b0c"><small>COPIAR</small></span><span class="info"><h3>Negro operativo</h3><code class="spec"></code><p>Fondo principal de la web, las redes y los uniformes.</p></span></button>
+        <button class="sw" type="button" data-hex="#131315" data-cmyk="0 0 0 92"><span class="chip" style="display:block;background:#131315"><small>COPIAR</small></span><span class="info"><h3>Grafito</h3><code class="spec"></code><p>Paneles y tarjetas sobre el negro.</p></span></button>
+        <button class="sw" type="button" data-hex="#ECE6D8"><span class="chip" style="display:block;background:#ece6d8"><small style="color:#111">COPIAR</small></span><span class="info"><h3>Hueso</h3><code class="spec"></code><p>Textos sobre fondo oscuro y fondos claros de papelería.</p></span></button>
+        <button class="sw" type="button" data-hex="#D8AB45"><span class="chip" style="display:block;background:#d8ab45"><small style="color:#111">COPIAR</small></span><span class="info"><h3>Dorado</h3><code class="spec"></code><p>El acento: botones, el escudo y detalles. Nunca para textos largos.</p></span></button>
+        <button class="sw small metal" type="button" data-hex="#F3D47E"><span class="chip" style="display:block;background:linear-gradient(90deg,#9a6c1c,#d8ab45 45%,#f3d47e)"><small style="color:#111">COPIAR</small></span><span class="info"><h3>Dorado claro y dorado oscuro</h3><code>#F3D47E · #9A6C1C</code><p>Solo para el brillo metálico, en degradé con el dorado.</p></span></button>
+        <button class="sw small" type="button" data-hex="#958F84"><span class="chip" style="display:block;background:#958f84"><small style="color:#111">COPIAR</small></span><span class="info"><h3>Gris piedra</h3><code class="spec"></code><p>Textos secundarios y aclaraciones.</p></span></button>
+        <button class="sw small" type="button" data-hex="#C9A14A"><span class="chip" style="display:block;background:#c9a14a"><small style="color:#111">COPIAR</small></span><span class="info"><h3>Dorado plano</h3><code class="spec"></code><p>Bordados e impresiones en un solo color.</p></span></button>
+      </div>
+      <p class="note">Los valores CMYK son aproximados. Para uniformes, carteles o papelería, pedir a la imprenta o al bordador una prueba de color antes de producir.</p>
+    </div>
+  </section>
+
+  <!-- ===== TIPOGRAFÍA ===== -->
+  <section id="tipografia">
+    <div class="wrap">
+      <div class="head">
+        <div><div class="k mono">03 · Tipografía</div><h2 class="wide">Dos letras para todo. Una para firmar.</h2></div>
+        <p>Las tres son gratuitas en Google Fonts. Si una aplicación no las tiene: Arial Black para títulos y Courier o Consolas para etiquetas.</p>
+      </div>
+      <div class="fonts">
+        <div class="font">
+          <div class="who"><h3>Archivo</h3><p>Títulos y textos. En títulos, la versión ancha (Expanded) y muy gruesa (800–900).</p><span class="mono">Títulos · textos</span></div>
+          <div class="spec-a wide">Un vigilador en cada puesto.<small>Los textos van en Archivo normal: claros, cortos y de usted. Atención las 24 horas, los 365 días.</small></div>
+        </div>
+        <div class="font">
+          <div class="who"><h3>IBM Plex Mono</h3><p>Etiquetas, datos y detalles técnicos. Siempre en mayúsculas y con las letras separadas.</p><span class="mono">Etiquetas · datos</span></div>
+          <div class="spec-b">Puesto 03 · En servicio<small>Teléfono / WhatsApp · Folio 001 · 03:40 h</small></div>
+        </div>
+        <div class="font">
+          <div class="who"><h3>Caveat</h3><p>Solo para notas escritas a mano, como el libro de novedades de la web. Nunca para títulos ni textos largos.</p><span class="mono">Solo detalles manuscritos</span></div>
+          <div class="spec-c">Ronda del supervisor. Puesto controlado, sin novedad.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VOZ ===== -->
+  <section id="voz">
+    <div class="wrap">
+      <div class="head">
+        <div><div class="k mono">04 · Cómo hablamos</div><h2 class="wide">Personas que cuidan, no cámaras que miran.</h2></div>
+        <p>L&amp;A 365 es una empresa de vigiladores. Siempre al frente, la persona en el puesto: profesional, presente y de trato serio.</p>
+      </div>
+      <div class="voice">
+        <div class="col">
+          <div class="k mono">Decimos</div>
+          <ul>
+            <li><i>✓</i><div>Vigiladores, puestos, rondas, supervisión<span>Las palabras del oficio, las que usa el cliente que sabe.</span></div></li>
+            <li><i>✓</i><div>“Pida una evaluación”, “le armamos una propuesta”<span>Trato de usted, cordial y directo.</span></div></li>
+            <li><i>✓</i><div>Datos concretos: 24 h, 365 días, personal identificado<span>Mejor un hecho que un adjetivo.</span></div></li>
+            <li><i>✓</i><div>Empresa habilitada por el Gobierno de la Ciudad<span>Es verificable y da confianza: hay que usarlo.</span></div></li>
+          </ul>
+        </div>
+        <div class="col no">
+          <div class="k mono">Evitamos</div>
+          <ul>
+            <li><i>✕</i><div>Presentarnos como empresa de cámaras o monitoreo<span>No es lo que vendemos. Las cámaras, solo como ambiente.</span></div></li>
+            <li><i>✕</i><div>Ofrecer servicios con armas<span>La habilitación es para servicios sin armas.</span></div></li>
+            <li><i>✕</i><div>Promesas absolutas: “riesgo cero”, “100 % seguro”<span>Nadie las cree y comprometen a la empresa.</span></div></li>
+            <li><i>✕</i><div>Imágenes de violencia o tono de alarma<span>Transmitimos calma y control, no miedo.</span></div></li>
+          </ul>
+        </div>
+      </div>
+      <div class="slogan"><q>Tu seguridad, nuestra misión.</q><span class="mono" style="color:var(--muted)">Slogan</span></div>
+      <div class="examples">
+        <div class="ex"><div class="k mono">Respuesta por WhatsApp</div>
+          <div class="bubble">Buenas tardes, gracias por escribirnos. Para armarle una propuesta necesitamos saber la dirección del lugar y en qué horarios necesita cobertura. Si le queda cómodo, coordinamos una visita para relevar el lugar.</div></div>
+        <div class="ex"><div class="k mono">Publicación en redes</div>
+          <div class="bubble" style="background:#22201c">03:40 h. Ronda del supervisor. Puesto controlado, sin novedad. Así trabajamos cada noche en los lugares que cuidamos. ¿Necesita vigiladores para su consorcio o empresa? Escríbanos.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== APLICACIONES ===== -->
+  <section id="aplicaciones">
+    <div class="wrap">
+      <div class="head">
+        <div><div class="k mono">05 · Aplicaciones</div><h2 class="wide">Listo para usar hoy.</h2></div>
+        <p>Foto de perfil para WhatsApp e Instagram, firma de email y la imagen que aparece al compartir la web.</p>
+      </div>
+      <div class="apps">
+        <div class="app">
+          <div class="avatar"><img src="aplicaciones/foto-perfil-1080.png" alt="Foto de perfil con el escudo sobre negro"></div>
+          <div><h3>Foto de perfil</h3><p>1080 × 1080 px. WhatsApp Business, Instagram y Facebook la recortan en círculo: el escudo ya está centrado con margen.</p></div>
+          <div class="dl"><a href="aplicaciones/foto-perfil-1080.png" download>PNG</a></div>
+        </div>
+        <div class="app">
+          <div><h3>Firma de email</h3><p>Completá los datos, tocá “Copiar firma” y pegala en Gmail, en Configuración → Firma.</p></div>
+          <form class="sigform" id="sigForm" autocomplete="off">
+            <label>Nombre<input name="nombre" value="Nombre Apellido"></label>
+            <label>Cargo<input name="cargo" value="Atención comercial"></label>
+            <label>Teléfono<input name="tel" value="11 5118-2434"></label>
+            <label>Email<input name="mail" value="lyaseguridadventas@gmail.com"></label>
+          </form>
+          <div class="paper" id="sig"></div>
+          <button class="copy" type="button" id="copySig">Copiar firma</button>
+        </div>
+        <div class="app og">
+          <img src="aplicaciones/imagen-para-compartir.jpg" alt="Imagen que aparece al compartir la web" width="1200" height="630">
+          <div><h3>Imagen para compartir</h3><p>Es la vista previa que aparece cuando se manda el link de la web por WhatsApp, Facebook o LinkedIn. También sirve como portada o como primera publicación.</p>
+          <div class="dl" style="margin-top:16px"><a href="aplicaciones/imagen-para-compartir.jpg" download>JPG 1200 × 630</a></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="end">
+    <div class="wrap">
+      <h2 class="wide">Todo el kit, en un solo archivo.</h2>
+      <a class="btn" href="kit-de-marca-la365.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>Descargar el kit (.zip)</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>L&amp;A 365 S.R.L. · Ciudad de Buenos Aires</span>
+    <span class="mono" style="font-size:10.5px">Kit de marca preparado por Operon · v1 · 12/2026</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const toast = document.getElementById('toast');
+  const say = t => { toast.textContent = t; toast.classList.add('show'); clearTimeout(say.t); say.t = setTimeout(() => toast.classList.remove('show'), 1600); };
+
+  // ---------- Colores: HEX, RGB y CMYK aproximado; al tocar se copia el HEX ----------
+  const cmyk = (r, g, b) => {
+    const k = 1 - Math.max(r, g, b) / 255;
+    if (k >= 1) return [0, 0, 0, 100];
+    return [(1 - r / 255 - k) / (1 - k), (1 - g / 255 - k) / (1 - k), (1 - b / 255 - k) / (1 - k), k].map(v => Math.round(v * 100));
+  };
+  document.querySelectorAll('.sw').forEach(sw => {
+    const hex = sw.dataset.hex, n = parseInt(hex.slice(1), 16), r = n >> 16, g = n >> 8 & 255, b = n & 255;
+    const spec = sw.querySelector('.spec');
+    // Los negros llevan CMYK fijo (negro rico): la fórmula da un gris lavado en imprenta.
+    if (spec) spec.textContent = `${hex} · RGB ${r} ${g} ${b} · CMYK ${sw.dataset.cmyk || cmyk(r, g, b).join(' ')}`;
+    sw.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(hex); say(`Copiado ${hex}`); } catch { say(hex); }
+      sw.classList.add('copied'); setTimeout(() => sw.classList.remove('copied'), 1200);
+    });
+  });
+
+  // ---------- Firma de email: se arma con los datos del formulario ----------
+  // La firma es HTML con estilos en línea (lo único que respetan Gmail y Outlook).
+  // Los datos se escapan antes de armarla y se convierte en nodos con DOMParser.
+  const LOGO = 'https://la365-seguridad.vercel.app/assets/icon-180.png'; // cambiar al dominio oficial cuando esté
+  const WEB = 'la365-seguridad.vercel.app';
+  const form = document.getElementById('sigForm'), box = document.getElementById('sig');
+  const esc = s => String(s).trim().replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const build = () => {
+    const d = Object.fromEntries(new FormData(form)), wa = d.tel.replace(/\D/g, '').replace(/^0/, '');
+    return `<table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,Helvetica,sans-serif;color:#0b0b0c;font-size:13px;line-height:1.45">
+<tr><td style="padding-right:14px;vertical-align:top"><img src="${LOGO}" width="64" height="64" alt="L&amp;A 365" style="display:block;border-radius:8px"></td>
+<td style="border-left:2px solid #d8ab45;padding-left:14px;vertical-align:top">
+<div style="font-size:15px;font-weight:bold">${esc(d.nombre)}</div>
+<div style="color:#6d665a">${esc(d.cargo)} · L&amp;A 365 Seguridad Privada</div>
+<div style="margin-top:6px">Tel./WhatsApp: <a href="https://wa.me/549${wa}" style="color:#0b0b0c;text-decoration:none">${esc(d.tel)}</a></div>
+<div><a href="mailto:${esc(d.mail)}" style="color:#0b0b0c;text-decoration:none">${esc(d.mail)}</a> · <a href="https://${WEB}" style="color:#9a6c1c;text-decoration:none">${WEB}</a></div>
+<div style="margin-top:6px;font-size:11px;color:#958f84">Empresa habilitada · Gobierno de la Ciudad de Buenos Aires</div>
+</td></tr></table>`;
+  };
+  const render = () => box.replaceChildren(...new DOMParser().parseFromString(build(), 'text/html').body.childNodes);
+  form.addEventListener('input', render); render();
+  document.getElementById('copySig').addEventListener('click', async () => {
+    const html = build();
+    try {
+      await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([box.innerText], { type: 'text/plain' }) })]);
+      say('Firma copiada: pegala en Gmail');
+    } catch {
+      const r = document.createRange(); r.selectNodeContents(box); const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      document.execCommand('copy'); s.removeAllRanges(); say('Firma copiada');
+    }
+  });
+})();
+</script>
+</body>
+</html>

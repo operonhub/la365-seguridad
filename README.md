@@ -12,6 +12,7 @@ Landing de una sola página para **L&A 365 S.R.L.**, empresa de seguridad privad
 | `assets/` | Logo (SVG y datos del 3D), fotos en WebP, `og.jpg` e íconos. Los JPG originales quedan como respaldo y no se publican. |
 | `dist/` | **Lo que se publica.** Lo genera `build.py`, va commiteado y no se edita a mano. |
 | `vercel.json` | Configuración de Vercel (la genera `build.py`). |
+| `brand/` | **Kit de marca** para el cliente: `index.html` (guía de uso), `logos/`, `aplicaciones/` y el zip descargable. No se publica con el sitio. |
 
 ## Build
 
@@ -63,6 +64,18 @@ vercel deploy --prod
 ```powershell
 netlify deploy --site 46d87738-9f69-441b-9132-8b6619bd8ba5 --dir dist --prod --no-build
 ```
+
+## Kit de marca
+
+`brand/index.html` es una guía de una página: logo y sus 4 versiones, colores (con HEX, RGB y CMYK), tipografías, tono de voz, foto de perfil, firma de email y la imagen para compartir.
+
+```powershell
+python -I brand/make_logos.py   # regenera logos, aplicaciones y kit-de-marca-la365.zip (necesita Edge o Chrome)
+```
+
+- Las versiones en un color salen del SVG del logo con una máscara: si cambia el logo, se corre el script de nuevo.
+- La firma de email toma el ícono desde `la365-seguridad.vercel.app`: cuando haya dominio oficial, cambiar `LOGO` y `WEB` en el script de `brand/index.html` y regenerar el zip.
+- Si se edita `brand/index.html` a mano, regenerar el zip con el script para que no quede desactualizado.
 
 ## Datos verificados (2026-12-03)
 
