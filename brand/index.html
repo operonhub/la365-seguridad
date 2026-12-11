@@ -417,8 +417,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   // ---------- Firma de email: se arma con los datos del formulario ----------
   // La firma es HTML con estilos en línea (lo único que respetan Gmail y Outlook).
   // Los datos se escapan antes de armarla y se convierte en nodos con DOMParser.
-  const LOGO = 'https://la365-seguridad.vercel.app/assets/icon-180.png'; // cambiar al dominio oficial cuando esté
-  const WEB = 'la365-seguridad.vercel.app';
+  const LOGO = 'https://la365seguridad.com/assets/icon-180.png';
+  const WEB = 'la365seguridad.com';
   const form = document.getElementById('sigForm'), box = document.getElementById('sig');
   const esc = s => String(s).trim().replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const build = () => {

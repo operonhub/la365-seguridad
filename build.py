@@ -15,7 +15,7 @@ Uso:
 MODO VISTA PREVIA vs PRODUCCIÓN
     Mientras SITE_URL esté vacío, el sitio es una vista previa: lleva noindex (Google no lo indexa)
     y no tiene canonical ni sitemap. Cuando el cliente confirme el dominio oficial, se completa
-    SITE_URL (ej. "https://www.la365seguridad.com.ar"), se vuelve a correr build.py y queda indexable.
+    SITE_URL (ej. "https://la365seguridad.com"), se vuelve a correr build.py y queda indexable.
 """
 from pathlib import Path
 from datetime import date
@@ -23,7 +23,7 @@ import re, shutil, html, json, sys, os, subprocess
 from urllib.parse import quote
 
 # ---------------- Configuración ----------------
-SITE_URL = ""  # dominio oficial confirmado por el cliente. Vacío = vista previa (noindex).
+SITE_URL = "https://la365seguridad.com"  # dominio oficial (comprado en Vercel el 2026-12-11). Vacío = vista previa (noindex).
 PREVIEW_URL = "https://la365-seguridad.vercel.app"  # URL de vista previa (Vercel): base de las imágenes para redes
 
 # Datos del negocio: una sola fuente para los datos estructurados. Todo lo que figura acá
@@ -177,7 +177,13 @@ asset_cache = "public, max-age=604800, stale-while-revalidate=86400"
     {"source": "/(.*)", "headers": [{"key": k, "value": v} for k, v in security.items()]},
     {"source": "/", "headers": [{"key": "Cache-Control", "value": html_cache}]},
     {"source": "/assets/(.*)", "headers": [{"key": "Cache-Control", "value": asset_cache}]},
-]}, indent=2), encoding="utf-8")
+    ],
+    # Una sola dirección: www y la URL de vista previa de Vercel redirigen (308) al dominio oficial.
+    "redirects": [
+        {"source": "/(.*)", "has": [{"type": "host", "value": h}], "destination": f"{SITE_URL.rstrip('/')}/$1", "permanent": True}
+        for h in (f"www.{SITE_URL.split('//')[1].rstrip('/')}", PREVIEW_URL.split("//")[1].rstrip("/"))
+    ] if SITE_URL else [],
+}, indent=2), encoding="utf-8")
 
 # robots.txt deja pasar a los buscadores: así ven el noindex de la vista previa.
 # Sitemap solo cuando hay dominio oficial.

@@ -23,10 +23,6 @@
         {
           "key": "Permissions-Policy",
           "value": "camera=(), microphone=(), geolocation=()"
-        },
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
         }
       ]
     },
@@ -47,6 +43,30 @@
           "value": "public, max-age=604800, stale-while-revalidate=86400"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.la365seguridad.com"
+        }
+      ],
+      "destination": "https://la365seguridad.com/$1",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "la365-seguridad.vercel.app"
+        }
+      ],
+      "destination": "https://la365seguridad.com/$1",
+      "permanent": true
     }
   ]
 }

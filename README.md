@@ -45,7 +45,7 @@ Para pasar a producción, cuando el cliente confirme el dominio oficial:
 
 ## Publicar
 
-**Hosting final: Vercel.** El proyecto es `la365-seguridad`, en el equipo "Santiago's projects", y responde en https://la365-seguridad.vercel.app.
+**Hosting final: Vercel.** El proyecto es `la365-seguridad`, en el equipo "Santiago's projects", y responde en **https://la365seguridad.com**. `www.la365seguridad.com` y https://la365-seguridad.vercel.app redirigen ahí.
 
 El repo (`operonhub/la365-seguridad`) es **privado y de una organización**. El plan Hobby de Vercel no permite conectar ese tipo de repo, así que **el push no publica solo**: el deploy se hace a mano desde esta carpeta.
 
@@ -74,7 +74,7 @@ python -I brand/make_logos.py   # regenera logos, aplicaciones y kit-de-marca-la
 ```
 
 - Las versiones en un color salen del SVG del logo con una máscara: si cambia el logo, se corre el script de nuevo.
-- La firma de email toma el ícono desde `la365-seguridad.vercel.app`: cuando haya dominio oficial, cambiar `LOGO` y `WEB` en el script de `brand/index.html` y regenerar el zip.
+- La firma de email toma el ícono desde `la365seguridad.com/assets/icon-180.png`. Si cambia el dominio, actualizar `LOGO` y `WEB` en el script de `brand/index.html` y regenerar el zip.
 - Si se edita `brand/index.html` a mano, regenerar el zip con el script para que no quede desactualizado.
 
 ## Datos verificados (2026-12-03)
@@ -99,7 +99,7 @@ Confirmado por el cliente el 2026-12-11:
 - [x] **Google Maps:** todavía no tiene local. La ficha se arma cuando lo tenga.
 
 Falta:
-- [ ] **Dominio `la365seguridad.com`:** acordado, falta comprarlo. Después, completar `SITE_URL`, conectarlo en Vercel, cambiar `LOGO` y `WEB` en la firma del kit de marca y regenerar el zip.
+- [x] **Dominio `la365seguridad.com`:** comprado en Vercel el 2026-12-11 (a nombre de Santiago, renovación automática anual). `www` y `la365-seguridad.vercel.app` redirigen al dominio. `SITE_URL` ya está completo: el sitio es indexable.
 - [ ] **Confirmar que 11 2846-4110 tiene WhatsApp.** Todos los botones de WhatsApp apuntan a ese número.
 - [ ] **Fotos.** Las de los monitores son de Unsplash, que permite uso comercial. `personal-dorso` y `guardia-planta` son del cliente (generadas con IA). Si hay fotos reales del personal, conviene reemplazarlas.
 - [ ] **Netlify.** Sacar el cartel "Powered by Netlify" de la vista previa desde el panel del sitio.
