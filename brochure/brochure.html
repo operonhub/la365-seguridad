@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>L&amp;A 365 Seguridad Privada · Brochure</title>
+<!-- Plantilla del brochure. No se abre directo: make_brochure.py reemplaza {{QR_WEB}} y {{QR_WA}} y la imprime a PDF. -->
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@500&display=block" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}
+:root{
+  --ink:#0b0b0c; --panel:#131315; --line:#272522;
+  --text:#ece6d8; --soft:#cfc8b9; --muted:#958f84;
+  --gold:#d8ab45; --gold-hi:#f3d47e; --gold-lo:#9a6c1c;
+  --mono:"IBM Plex Mono",monospace; --sans:"Archivo",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:#000;font-family:var(--sans);color:var(--text);font-size:11pt;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block}
+
+.page{position:relative;width:210mm;height:297mm;overflow:hidden;background:var(--ink);padding:16mm 17mm 14mm;display:flex;flex-direction:column;break-after:page}
+.page:last-child{break-after:auto}
+.wide{font-stretch:125%;font-variation-settings:"wdth" 125}
+.mono{font-family:var(--mono);font-size:7.5pt;letter-spacing:.16em;text-transform:uppercase}
+.k{color:var(--gold);display:flex;gap:10px;align-items:center}
+.k::before{content:"";width:22px;height:1px;background:currentColor}
+h2{font-size:30pt;line-height:1;font-weight:800;letter-spacing:-.02em;margin-top:5mm}
+h2 em,h1 em{font-style:normal;color:var(--gold)}
+.lead{color:var(--soft);font-size:11.5pt;max-width:118mm;margin-top:5mm}
+
+/* Cabecera y pie de cada página interior */
+.top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);padding-bottom:5mm;border-bottom:1px solid var(--line);margin-bottom:10mm}
+.top .brand{display:flex;align-items:center;gap:8px;color:var(--text)}
+.top .brand img{width:7mm}
+.foot{margin-top:auto;display:flex;justify-content:space-between;color:var(--muted);padding-top:5mm;border-top:1px solid var(--line)}
+.foot b{color:var(--gold);font-weight:500}
+
+/* ---------- 1 · Tapa ---------- */
+.cover{padding:0}
+.cover .bg{position:absolute;inset:0;background:
+  radial-gradient(60% 42% at 50% 36%,rgba(216,171,69,.22),transparent 70%),
+  repeating-linear-gradient(180deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px),var(--ink)}
+.cover .hud{position:absolute;left:14mm;right:14mm;top:12mm;display:flex;justify-content:space-between;color:var(--muted)}
+.cover .hud .rec{color:#e5484d}
+.cover .hud .rec::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:7px;vertical-align:1px}
+.corner{position:absolute;width:9mm;height:9mm;border-color:rgba(236,230,216,.35);border-style:solid}
+.c1{left:10mm;top:9mm;border-width:1px 0 0 1px}.c2{right:10mm;top:9mm;border-width:1px 1px 0 0}
+.c3{left:10mm;bottom:9mm;border-width:0 0 1px 1px}.c4{right:10mm;bottom:9mm;border-width:0 1px 1px 0}
+.cover .shield{position:absolute;left:50%;top:27mm;width:96mm;transform:translateX(-50%);filter:drop-shadow(0 18mm 16mm rgba(0,0,0,.75))}
+.cover .txt{position:absolute;left:17mm;right:17mm;bottom:22mm}
+.cover h1{font-size:44pt;line-height:.95;font-weight:900;letter-spacing:-.025em;margin-top:5mm}
+.cover .lead{max-width:150mm}
+.facts{display:flex;gap:12mm;margin-top:8mm;padding-top:6mm;border-top:1px solid var(--line)}
+.facts b{display:block;font-size:22pt;font-weight:800;line-height:1}
+.facts span{color:var(--muted);font-size:9pt}
+
+/* ---------- 2 · Quiénes somos ---------- */
+.about{display:grid;grid-template-columns:1fr 64mm;gap:10mm;margin-top:8mm}
+.about p{color:var(--soft);margin-bottom:4mm}
+.photo{position:relative;border-radius:3px;overflow:hidden;background:#222}
+.photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08) brightness(.9)}
+.photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:8mm 4mm 3mm;background:linear-gradient(transparent,rgba(0,0,0,.8));color:var(--soft)}
+.about .photo{height:82mm}
+.goal{margin-top:7mm;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.goal div{padding:5mm 4mm 0 0}
+.goal i{font-style:normal;color:var(--gold)}
+.goal b{display:block;font-size:12pt;margin-top:2mm}
+.goal span{color:var(--muted);font-size:9pt;line-height:1.4;display:block;margin-top:1mm}
+.who{margin-top:7mm}
+.who ul{list-style:none;display:flex;flex-wrap:wrap;gap:2.5mm;margin-top:4mm}
+.who li{padding:1.3mm 3.4mm;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(236,230,216,.2);font-size:9pt;color:var(--soft)}
+.hab{margin-top:auto;margin-bottom:6mm;flex:none;display:flex;gap:5mm;align-items:center;padding:5mm 6mm;border-radius:4px;background:linear-gradient(90deg,rgba(216,171,69,.12),rgba(216,171,69,.03));box-shadow:inset 0 0 0 1px rgba(216,171,69,.35)}
+.hab svg{width:10mm;height:10mm;flex:none;fill:var(--gold)}
+.hab b{display:block;font-size:11pt}
+.hab span{color:var(--soft);font-size:9pt}
+
+/* ---------- 3 · Servicios ---------- */
+.svc{list-style:none;margin-top:8mm;border-top:1px solid var(--line)}
+.svc li{display:grid;grid-template-columns:16mm 1fr;gap:0 4mm;padding:4.2mm 0;border-bottom:1px solid var(--line)}
+.svc .n{color:var(--gold);padding-top:1.4mm}
+.svc h3{font-size:14pt;font-weight:800;line-height:1.15}
+.svc p{color:var(--soft);font-size:9.8pt;margin-top:1.2mm;max-width:150mm}
+.svc .tags{grid-column:2;margin-top:2mm;color:var(--muted);font-size:7pt}
+.svc .tags span+span::before{content:" · ";color:var(--gold-lo)}
+
+/* ---------- 4 · Método (libro de novedades) ---------- */
+.book{--ink2:#25367c;--rule:13.4mm;position:relative;margin-top:9mm;background:#ebe4d3;color:#2a2722;border-radius:2px 5px 5px 2px;padding:9mm 10mm 8mm 14mm;box-shadow:0 16mm 22mm -10mm rgba(0,0,0,.9)}
+.book::before{content:"";position:absolute;inset:0 auto 0 0;width:12mm;background:linear-gradient(90deg,rgba(60,45,20,.22),transparent)}
+.book-head{display:flex;justify-content:space-between;color:#6d665a;font-size:6.8pt;padding-bottom:4mm;border-bottom:2px solid #2a2722}
+.log{list-style:none;position:relative}
+.log::before{content:"";position:absolute;top:0;bottom:0;left:24.5mm;width:3px;border-inline:1px solid rgba(176,58,52,.45)}
+.log li{display:grid;grid-template-columns:22mm 1fr 34mm;column-gap:5mm;align-items:baseline;padding:3.2mm 0 2.8mm;border-bottom:1px solid rgba(37,54,124,.25)}
+.hw{font-family:"Caveat",cursive;font-weight:500;font-size:16.5pt;color:var(--ink2);line-height:1.15}
+.log p{line-height:1.12}
+.log b{font-family:var(--mono);font-size:6.5pt;font-weight:500;letter-spacing:.12em;color:#2a2722;text-align:right;white-space:nowrap}
+.book-sign{display:flex;justify-content:flex-end;align-items:flex-end;gap:12mm;margin-top:7mm}
+.stamp{color:var(--ink2);border:3px double currentColor;border-radius:4px;padding:2.6mm 4mm 2.2mm;text-align:center;font-weight:900;font-size:15pt;letter-spacing:.06em;line-height:1;opacity:.82;transform:rotate(-9deg)}
+.stamp small{display:block;font-family:var(--mono);font-weight:500;font-size:6pt;letter-spacing:.22em;margin-top:1.6mm}
+.sig svg{display:block;width:46mm;height:16mm;overflow:visible}
+.sig path{fill:none;stroke:var(--ink2);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sig small{display:block;border-top:1px solid #2a2722;padding-top:1.6mm;margin-top:1mm;color:#6d665a;font-size:6.5pt}
+.note{margin-top:8mm;color:var(--muted);font-size:9.5pt;max-width:140mm}
+
+/* ---------- 5 · Por qué elegirnos ---------- */
+.pil{list-style:none;margin-top:7mm;border-top:1px solid var(--line)}
+.pil li{display:grid;grid-template-columns:12mm 54mm 1fr;align-items:baseline;padding:3.4mm 0;border-bottom:1px solid var(--line)}
+.pil span{color:var(--gold)}
+.pil b{font-size:13pt;font-weight:800}
+.pil p{color:var(--soft);font-size:10pt}
+.sectors-k{margin-top:9mm}
+.mons{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin-top:4mm}
+.mon{position:relative;height:47mm;border-radius:3px;overflow:hidden;background:#222}
+.mon img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1) brightness(.8)}
+.mon::after{content:"";position:absolute;inset:0;z-index:0;background:repeating-linear-gradient(180deg,rgba(0,0,0,.12) 0 1px,transparent 1px 3px),linear-gradient(transparent 45%,rgba(0,0,0,.85))}
+.mon .cam{position:absolute;left:2.5mm;top:2.2mm;z-index:1;color:rgba(236,230,216,.85);font-size:6pt}
+.mon .rec{position:absolute;right:2.5mm;top:2.2mm;z-index:1;color:#e5484d;font-size:6pt}
+.mon h3{position:absolute;left:2.5mm;bottom:2.2mm;z-index:1;font-size:10.5pt;font-weight:700}
+
+/* ---------- 6 · Contacto ---------- */
+.contact .wm{position:absolute;right:-28mm;bottom:-18mm;width:150mm;opacity:.07;filter:grayscale(1)}
+.tel{margin-top:10mm}
+.tel a{display:block;font-size:40pt;font-weight:900;line-height:1;letter-spacing:-.01em}
+.tel span{color:var(--gold);display:block;margin-top:3mm}
+.lines{margin-top:8mm;display:grid;grid-template-columns:auto 1fr;gap:3mm 8mm;align-items:baseline;max-width:150mm}
+.lines .mono{color:var(--muted)}
+.lines a{font-size:13pt;font-weight:600}
+.qrs{display:flex;gap:8mm;margin-top:11mm;position:relative;z-index:1}
+.qr{display:flex;gap:5mm;align-items:center;padding:4mm;border-radius:4px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);width:78mm}
+.qr .code{width:30mm;height:30mm;padding:2.2mm;background:#ece6d8;border-radius:2px;flex:none}
+.qr .code svg{width:100%;height:100%;display:block}
+.qr b{display:block;font-size:11.5pt;line-height:1.2}
+.qr span{color:var(--muted);font-size:8.5pt;display:block;margin-top:1.5mm}
+.slogan{margin-top:auto;margin-bottom:6mm;position:relative;z-index:1}
+.slogan q{font-size:20pt;font-weight:800;letter-spacing:-.01em}
+.slogan p{color:var(--muted);font-size:8.5pt;margin-top:3mm;max-width:150mm}
+</style>
+</head>
+<body>
+
+<!-- ===================== 1 · TAPA ===================== -->
+<section class="page cover">
+  <div class="bg"></div>
+  <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
+  <div class="hud mono"><span>Cam 01 · Central L&amp;A 365</span><span class="rec">Rec · 24 h</span></div>
+  <img class="shield" src="../assets/logo-la365.svg" alt="Escudo de L&amp;A 365 Seguridad Privada">
+  <div class="txt">
+    <div class="k mono">L&amp;A 365 · Seguridad privada · Ciudad de Buenos Aires</div>
+    <h1 class="wide">La inseguridad<br>ya no es <em>su<br>problema.</em></h1>
+    <p class="lead">Vigilancia física, control de accesos y custodia para empresas, industrias, consorcios y comercios. Personal uniformado y capacitado, todos los días del año.</p>
+    <div class="facts">
+      <div><b class="wide">24 h</b><span>Atención permanente</span></div>
+      <div><b class="wide">365</b><span>Días del año</span></div>
+      <div><b class="wide">1:1</b><span>Plan a medida por objetivo</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 2 · QUIÉNES SOMOS ===================== -->
+<section class="page">
+  <div class="top mono"><span class="brand"><img src="../assets/logo-la365.svg" alt="">L&amp;A 365</span><span>02 / 06</span></div>
+  <div class="k mono">Quiénes somos</div>
+  <h2 class="wide">Seguridad basada en confianza y <em>compromiso.</em></h2>
+  <div class="about">
+    <div>
+      <p>L&amp;A 365 es una empresa de seguridad privada de la Ciudad de Buenos Aires. Somos una empresa joven, con personal de amplia experiencia en el rubro, y brindamos soluciones de seguridad eficientes y a medida.</p>
+      <p>Entendemos que cada lugar tiene necesidades diferentes. Por eso cada servicio parte del análisis de riesgos, la prevención y el control permanente.</p>
+      <p>Trabajamos con una visión profesional y responsable: buscamos relaciones comerciales duraderas, no contratos de paso.</p>
+    </div>
+    <figure class="photo"><img src="../assets/personal-dorso.jpg" alt="Vigilador con uniforme negro e identificación de seguridad"><figcaption class="mono">Personal identificado</figcaption></figure>
+  </div>
+  <div class="goal">
+    <div><i class="mono">01</i><b>Prevenir</b><span>Anticiparnos al riesgo con un plan para cada lugar.</span></div>
+    <div><i class="mono">02</i><b>Proteger</b><span>Personas, instalaciones, bienes y operaciones.</span></div>
+    <div><i class="mono">03</i><b>Controlar</b><span>Supervisión permanente de cada puesto.</span></div>
+    <div><i class="mono">04</i><b>Dar tranquilidad</b><span>Que el cliente se ocupe de lo suyo.</span></div>
+  </div>
+  <div class="who">
+    <div class="k mono">Trabajamos para</div>
+    <ul><li>Empresas</li><li>Comercios</li><li>Industrias</li><li>Depósitos</li><li>Consorcios</li><li>Instituciones</li><li>Particulares</li></ul>
+  </div>
+  <div class="hab">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.6-4.6 1.4 1.4-6 6Z"/></svg>
+    <div><b>Empresa habilitada por el Gobierno de la Ciudad de Buenos Aires</b><span>Dirección General de Seguridad Privada · Disp. 223/DGSPCB/26 · CUIT 30-71904442-1</span></div>
+  </div>
+  <div class="foot mono"><span>la365seguridad.com</span><span><b>11 2846-4110</b> · 24 h</span></div>
+</section>
+
+<!-- ===================== 3 · SERVICIOS ===================== -->
+<section class="page">
+  <div class="top mono"><span class="brand"><img src="../assets/logo-la365.svg" alt="">L&amp;A 365</span><span>03 / 06</span></div>
+  <div class="k mono">Servicios</div>
+  <h2 class="wide">Protegemos lo que más <em>importa.</em></h2>
+  <ol class="svc">
+    <li><span class="n mono">01</span><div><h3 class="wide">Seguridad física</h3><p>Vigilancia presencial con funciones de prevención, control y protección, según los procedimientos definidos para cada objetivo.</p></div>
+      <div class="tags mono"><span>Empresas</span><span>Comercios</span><span>Industrias</span><span>Depósitos</span><span>Instituciones</span></div></li>
+    <li><span class="n mono">02</span><div><h3 class="wide">Control de accesos</h3><p>Procedimientos para el ingreso y egreso de personas, vehículos, proveedores y visitantes. Un registro ordenado que reduce riesgos.</p></div>
+      <div class="tags mono"><span>Personas</span><span>Vehículos</span><span>Proveedores</span><span>Visitantes</span><span>Recepción</span></div></li>
+    <li><span class="n mono">03</span><div><h3 class="wide">Consorcios y edificios</h3><p>Soluciones para edificios residenciales, comerciales y complejos habitacionales, con presencia y supervisión permanente.</p></div>
+      <div class="tags mono"><span>Control de acceso</span><span>Recepción</span><span>Control de proveedores</span><span>Recorridas</span></div></li>
+    <li><span class="n mono">04</span><div><h3 class="wide">Plantas industriales y depósitos</h3><p>La planificación contempla los puntos críticos del establecimiento, incluida la custodia de mercaderías y bienes.</p></div>
+      <div class="tags mono"><span>Accesos</span><span>Egresos</span><span>Perímetros</span><span>Circulación interna</span></div></li>
+    <li><span class="n mono">05</span><div><h3 class="wide">Eventos y servicios especiales</h3><p>Personal de seguridad para eventos públicos y privados, reuniones empresariales y situaciones que requieran cobertura adicional.</p></div>
+      <div class="tags mono"><span>Eventos</span><span>Reuniones empresariales</span><span>Actividades privadas</span></div></li>
+    <li><span class="n mono">06</span><div><h3 class="wide">Rondas preventivas y supervisión</h3><p>Recorridas periódicas y supervisión permanente del personal en cada puesto, para que el servicio se cumpla como se planificó.</p></div>
+      <div class="tags mono"><span>Recorridas</span><span>Supervisión de puestos</span><span>Respuesta ante incidentes</span></div></li>
+  </ol>
+  <div class="foot mono"><span>la365seguridad.com</span><span><b>11 2846-4110</b> · 24 h</span></div>
+</section>
+
+<!-- ===================== 4 · MÉTODO ===================== -->
+<section class="page">
+  <div class="top mono"><span class="brand"><img src="../assets/logo-la365.svg" alt="">L&amp;A 365</span><span>04 / 06</span></div>
+  <div class="k mono">Método de trabajo</div>
+  <h2 class="wide">La seguridad es un proceso, <em>no un puesto.</em></h2>
+  <p class="lead">Trabajamos en cinco etapas que se repiten, y todo queda asentado en el libro de novedades del puesto.</p>
+  <article class="book">
+    <div class="book-head mono"><span>Libro de novedades</span><span>Objetivo: su edificio o empresa</span><span>Folio 001</span></div>
+    <ol class="log">
+      <li><time class="hw">Día 01</time><p class="hw">Relevamiento del objetivo: accesos, horarios y puntos débiles.</p><b>01 · Análisis</b></li>
+      <li><time class="hw">Día 03</time><p class="hw">Plan de puestos, turnos y procedimientos de ingreso.</p><b>02 · Planificación</b></li>
+      <li><time class="hw">Día 07</time><p class="hw">Toma de servicio: vigilador uniformado e identificado en su puesto.</p><b>03 · Implementación</b></li>
+      <li><time class="hw">Día 08</time><p class="hw">03:40 h. Ronda del supervisor. Puesto controlado, sin novedad.</p><b>04 · Supervisión</b></li>
+      <li><time class="hw">Día 30</time><p class="hw">Reunión con el cliente: ajustamos el plan según lo ocurrido.</p><b>05 · Mejora continua</b></li>
+    </ol>
+    <div class="book-sign">
+      <div class="stamp wide">CONTROLADO<small>L&amp;A 365 · Supervisión</small></div>
+      <div class="sig">
+        <svg viewBox="0 0 170 58"><path d="M6 40c8-2 14-20 22-30 5-6 9-3 6 6-4 12-10 26-6 27 6 1 12-20 20-21 5 0 1 13 6 13 6 0 9-12 15-12 5 0 3 10 8 10 7 0 10-16 18-16 6 0 2 14 8 14 8 0 16-9 24-12 8-3 14-1 20 1"/><path d="M30 50c30-4 70-6 116-5"/></svg>
+        <small class="mono">Firma · Supervisor</small>
+      </div>
+    </div>
+  </article>
+  <p class="note">Cada etapa queda registrada. El cliente sabe en todo momento qué se hizo, quién lo hizo y cuándo.</p>
+  <div class="foot mono"><span>la365seguridad.com</span><span><b>11 2846-4110</b> · 24 h</span></div>
+</section>
+
+<!-- ===================== 5 · POR QUÉ ELEGIRNOS ===================== -->
+<section class="page">
+  <div class="top mono"><span class="brand"><img src="../assets/logo-la365.svg" alt="">L&amp;A 365</span><span>05 / 06</span></div>
+  <div class="k mono">¿Por qué elegirnos?</div>
+  <h2 class="wide">Cinco pilares, <em>todos los días.</em></h2>
+  <ol class="pil">
+    <li><span class="mono">01</span><b class="wide">Profesionalismo</b><p>Personal uniformado, capacitado e identificado.</p></li>
+    <li><span class="mono">02</span><b class="wide">Prevención</b><p>Un plan de seguridad a medida de cada lugar, para anticiparnos al riesgo.</p></li>
+    <li><span class="mono">03</span><b class="wide">Confianza</b><p>Confidencialidad y responsabilidad con cada cliente.</p></li>
+    <li><span class="mono">04</span><b class="wide">Respuesta</b><p>Atención las 24 horas, los 365 días, y reacción rápida ante incidentes.</p></li>
+    <li><span class="mono">05</span><b class="wide">Compromiso</b><p>Cada puesto cubierto, todos los días del año.</p></li>
+  </ol>
+  <div class="k mono sectors-k">Central de operaciones · Un vigilador en cada puesto</div>
+  <div class="mons">
+    <div class="mon"><img src="../assets/mon/empresas.webp" alt=""><span class="cam mono">Puesto 02</span><span class="rec mono">● En servicio</span><h3>Empresas</h3></div>
+    <div class="mon"><img src="../assets/mon/industrias.webp" alt=""><span class="cam mono">Puesto 03</span><span class="rec mono">● En servicio</span><h3>Industrias</h3></div>
+    <div class="mon"><img src="../assets/mon/comercios.webp" alt=""><span class="cam mono">Puesto 04</span><span class="rec mono">● En servicio</span><h3>Comercios</h3></div>
+    <div class="mon"><img src="../assets/mon/consorcios.webp" alt=""><span class="cam mono">Puesto 05</span><span class="rec mono">● En servicio</span><h3>Consorcios</h3></div>
+    <div class="mon"><img src="../assets/mon/depositos.webp" alt=""><span class="cam mono">Puesto 07</span><span class="rec mono">● En servicio</span><h3>Depósitos</h3></div>
+    <div class="mon"><img src="../assets/mon/eventos.webp" alt=""><span class="cam mono">Puesto 09</span><span class="rec mono">● En servicio</span><h3>Eventos</h3></div>
+  </div>
+  <div class="foot mono"><span>la365seguridad.com</span><span><b>11 2846-4110</b> · 24 h</span></div>
+</section>
+
+<!-- ===================== 6 · CONTACTO ===================== -->
+<section class="page contact">
+  <img class="wm" src="../assets/logo-la365.svg" alt="">
+  <div class="top mono"><span class="brand"><img src="../assets/logo-la365.svg" alt="">L&amp;A 365</span><span>06 / 06</span></div>
+  <div class="k mono">Contacto</div>
+  <h2 class="wide">Pida una evaluación <em>de seguridad.</em></h2>
+  <p class="lead">Relevamos su edificio o empresa y le armamos una propuesta personalizada.</p>
+  <div class="tel">
+    <a class="wide" href="tel:+541128464110">11 2846-4110</a>
+    <span class="mono">Teléfono y WhatsApp · las 24 h, los 365 días</span>
+  </div>
+  <div class="lines">
+    <span class="mono">Email</span><a href="mailto:lyaseguridadventas@gmail.com">lyaseguridadventas@gmail.com</a>
+    <span class="mono">Web</span><a href="https://la365seguridad.com">la365seguridad.com</a>
+    <span class="mono">Instagram</span><a href="https://www.instagram.com/seguridadprivada_lya/">@seguridadprivada_lya</a>
+  </div>
+  <div class="qrs">
+    <a class="qr" href="{{WA_URL}}"><div class="code">{{QR_WA}}</div><div><b>Escríbanos por WhatsApp</b><span>Escanee el código con la cámara del celular.</span></div></a>
+    <a class="qr" href="https://la365seguridad.com"><div class="code">{{QR_WEB}}</div><div><b>Visite la web</b><span>la365seguridad.com</span></div></a>
+  </div>
+  <div class="slogan">
+    <q class="wide">Tu seguridad, nuestra misión.</q>
+    <p>L&amp;A 365 S.R.L. · CUIT 30-71904442-1 · Empresa habilitada por la Dirección General de Seguridad Privada (GCBA), Disp. 223/DGSPCB/26 · Servicio en la Ciudad de Buenos Aires.</p>
+  </div>
+  <div class="foot mono"><span>la365seguridad.com</span><span><b>11 2846-4110</b> · 24 h</span></div>
+</section>
+
+</body>
+</html>

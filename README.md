@@ -13,6 +13,7 @@ Landing de una sola página para **L&A 365 S.R.L.**, empresa de seguridad privad
 | `dist/` | **Lo que se publica.** Lo genera `build.py`, va commiteado y no se edita a mano. |
 | `vercel.json` | Configuración de Vercel (la genera `build.py`). |
 | `brand/` | **Kit de marca** para el cliente: `index.html` (guía de uso), `logos/`, `aplicaciones/` y el zip descargable. No se publica con el sitio. |
+| `brochure/` | **Brochure en PDF** (A4, 6 páginas) con el estilo de la web: `brochure.html` es la plantilla y `make_brochure.py` la imprime. Reemplaza a los dos brochures viejos del cliente. |
 
 ## Build
 
@@ -76,6 +77,19 @@ python -I brand/make_logos.py   # regenera logos, aplicaciones y kit-de-marca-la
 - Las versiones en un color salen del SVG del logo con una máscara: si cambia el logo, se corre el script de nuevo.
 - La firma de email toma el ícono desde `la365seguridad.com/assets/icon-180.png`. Si cambia el dominio, actualizar `LOGO` y `WEB` en el script de `brand/index.html` y regenerar el zip.
 - Si se edita `brand/index.html` a mano, regenerar el zip con el script para que no quede desactualizado.
+
+## Brochure
+
+`brochure/brochure-la365.pdf` es para mandar por WhatsApp o mail: tapa, quiénes somos, servicios, método, por qué elegirnos y contacto con QR a WhatsApp y a la web. Los enlaces del PDF (teléfono, mail, web, QR) se pueden tocar.
+
+```powershell
+python brochure/make_brochure.py            # regenera el PDF (necesita Edge o Chrome y pip install segno)
+python brochure/make_brochure.py --preview  # además, una imagen por página en brochure/preview/ (pymupdf)
+```
+
+- Los textos y datos se editan en `brochure/brochure.html`; el número y el mensaje del QR de WhatsApp, en `make_brochure.py`.
+- Es fondo negro a página completa, pensado para pantalla. Si se va a imprimir, conviene una versión con fondo claro.
+- Las fotos son las mismas de la web (generadas con IA y de Unsplash). Cuando haya fotos reales, se cambian en la plantilla.
 
 ## Datos verificados (2026-12-03)
 

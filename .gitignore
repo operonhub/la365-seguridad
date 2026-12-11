@@ -7,3 +7,7 @@ src/_shot.png
 
 .vercel
 .env*
+
+# brochure: vistas previas y página temporal de render
+brochure/preview/
+brochure/_render.html
