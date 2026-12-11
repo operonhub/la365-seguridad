@@ -591,7 +591,7 @@ footer .wrap > span:nth-child(2){font-size:12.5px;order:3;flex-basis:100%}
                 <label><input type="radio" name="lugar" value="un evento"><span>Evento</span></label>
               </div>
             </fieldset>
-            <div class="ev-out" aria-live="polite"><span class="mono">Su mensaje</span><p id="evMsg">Hola, quiero pedir una evaluación de seguridad.</p></div>
+            <div class="ev-out" aria-live="polite"><span class="mono">Su mensaje</span><p id="evMsg">Hola, vi la web de L&amp;A 365 y quiero pedir una evaluación de seguridad. ¿Me pueden contactar?</p></div>
             <div class="ev-send">
               <a class="btn btn-primary magnetic" id="evGo" href="#" target="_blank" rel="noopener"><span class="chip"><svg><use href="#wa"/></svg></span>Enviar por WhatsApp<svg class="arrow"><use href="#arrow"/></svg></a>
               <a class="ev-mail" id="evMail" href="mailto:lyaseguridadventas@gmail.com">o envíelo por mail</a>
@@ -625,14 +625,15 @@ footer .wrap > span:nth-child(2){font-size:12.5px;order:3;flex-basis:100%}
 (() => {
   // ---------- WhatsApp: número y mensaje en un solo lugar ----------
   const WA_NUMBER = '5491128464110';
-  const WA_TEXT = 'Hola, quiero pedir una evaluación de seguridad para mi ';
+  // Mensajes completos: si el visitante los manda sin tocar, igual se entienden y dicen que vienen de la web.
+  const WA_TEXT = 'Hola, vi la web de L&A 365 y quiero pedir una evaluación de seguridad. ¿Me pueden contactar?';
   const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(WA_TEXT)}`;
   document.querySelectorAll('[data-wa]').forEach(a => { a.href = waUrl; a.target = '_blank'; a.rel = 'noopener'; });
 
   // ---------- Contacto: el mensaje se arma con lo que marca el visitante ----------
   const ev = document.getElementById('ev'), evMsg = document.getElementById('evMsg'), evGo = document.getElementById('evGo'), evMail = document.getElementById('evMail'), evOut = evMsg.parentNode;
   const MAIL = 'lyaseguridadventas@gmail.com';
-  const compose = lugar => `Hola, quiero pedir una evaluación de seguridad${lugar ? ` para ${lugar}` : ''}.`;
+  const compose = lugar => `Hola, vi la web de L&A 365 y quiero pedir una evaluación de seguridad${lugar ? ` para ${lugar}` : ''}. ¿Me pueden contactar?`;
   const evUpdate = flash => {
     const msg = compose(new FormData(ev).get('lugar'));
     evMsg.textContent = msg;
