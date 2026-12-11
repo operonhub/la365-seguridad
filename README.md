@@ -101,5 +101,6 @@ Confirmado por el cliente el 2026-12-11:
 Falta:
 - [x] **Dominio `la365seguridad.com`:** comprado en Vercel el 2026-12-11 (a nombre de Santiago, renovación automática anual). `www` y `la365-seguridad.vercel.app` redirigen al dominio. `SITE_URL` ya está completo: el sitio es indexable.
 - [ ] **Confirmar que 11 2846-4110 tiene WhatsApp.** Todos los botones de WhatsApp apuntan a ese número.
+- [x] **Google Search Console:** propiedad de dominio `la365seguridad.com` verificada el 2026-12-11 en la cuenta de Santiago, con sitemap enviado e indexación de la home pedida. **No borrar** el registro TXT `google-site-verification=…` del DNS en Vercel: si se borra, se pierde la verificación.
 - [ ] **Fotos.** Las de los monitores son de Unsplash, que permite uso comercial. `personal-dorso` y `guardia-planta` son del cliente (generadas con IA). Si hay fotos reales del personal, conviene reemplazarlas.
 - [ ] **Netlify.** Sacar el cartel "Powered by Netlify" de la vista previa desde el panel del sitio.
