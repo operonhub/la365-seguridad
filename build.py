@@ -30,12 +30,12 @@ PREVIEW_URL = "https://la365-seguridad.vercel.app"  # URL de vista previa (Verce
 # también se ve en la página. Fuentes verificadas el 2026-12-03:
 #   · Razón social, CUIT y habilitación: Boletín Oficial CABA, Disposición 223/DGSPCB/26 (14/07/2026),
 #     y el listado "Empresas Habilitadas" de la Dirección General de Seguridad Privada (vigencia 13/07/2028).
-#   · Teléfonos, email e Instagram: material entregado por el cliente (falta confirmar cuál es el principal).
+#   · Teléfono (24 h), email e Instagram: confirmados por el cliente el 2026-12-11. Cubre solo CABA.
 BUSINESS = {
     "name": "L&A 365 Seguridad Privada",
     "legalName": "L&A 365 S.R.L.",
     "taxID": "30-71904442-1",
-    "telephone": ["+54 11 5118-2434", "+54 11 2893-1692"],
+    "telephone": ["+54 11 2846-4110"],
     "email": "lyaseguridadventas@gmail.com",
     "instagram": "https://www.instagram.com/seguridadprivada_lya/",
     "area": "Ciudad Autónoma de Buenos Aires",

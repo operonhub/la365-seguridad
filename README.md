@@ -90,11 +90,16 @@ La habilitación **no** incluye servicios con armas. La página no debe ofrecerl
 
 ## Pendiente del cliente
 
-- [ ] **Dominio oficial.** Hasta tenerlo, el sitio sigue en vista previa con noindex.
-- [ ] **Email correcto.** Hay dos: `lyaseguridadventas@` y `seguridadprivadalya@`. La página usa el primero.
-- [ ] **WhatsApp principal.** Hay tres números; la página usa 11 5118-2434.
-- [ ] **Zona de cobertura.** Va a la FAQ y a `areaServed`.
-- [ ] **Publicación de datos legales.** Confirmar que quiere mostrar en el footer el CUIT y la disposición de habilitación.
+Confirmado por el cliente el 2026-12-11:
+- [x] **Email:** `lyaseguridadventas@gmail.com` es el único de contacto. El dominio no lleva mail propio.
+- [x] **Teléfono:** 11 2846-4110, atendido las 24 h. Es el único que figura en la página, en los datos estructurados y en el WhatsApp.
+- [x] **Zona:** solo Ciudad de Buenos Aires. Por eso se sacó "barrio privado" del formulario y de los puestos.
+- [x] **Habilitación:** se muestra (CUIT y disposición en el footer y en el contacto).
+- [x] **Formulario:** lo pidió "lo más sencillo posible". Quedó en un solo paso (qué necesita proteger), con envío por WhatsApp o por mail.
+- [x] **Google Maps:** todavía no tiene local. La ficha se arma cuando lo tenga.
+
+Falta:
+- [ ] **Dominio `la365seguridad.com`:** acordado, falta comprarlo. Después, completar `SITE_URL`, conectarlo en Vercel, cambiar `LOGO` y `WEB` en la firma del kit de marca y regenerar el zip.
+- [ ] **Confirmar que 11 2846-4110 tiene WhatsApp.** Todos los botones de WhatsApp apuntan a ese número.
 - [ ] **Fotos.** Las de los monitores son de Unsplash, que permite uso comercial. `personal-dorso` y `guardia-planta` son del cliente (generadas con IA). Si hay fotos reales del personal, conviene reemplazarlas.
-- [ ] **Google Business Profile.** Crear o reclamar la ficha con el mismo nombre, teléfono y zona que la web. Lo hace el cliente, o alguien con su autorización.
 - [ ] **Netlify.** Sacar el cartel "Powered by Netlify" de la vista previa desde el panel del sitio.

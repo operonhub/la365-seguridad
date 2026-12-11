@@ -304,7 +304,6 @@ section{padding:clamp(84px,11vw,150px) 0;position:relative}
 .ev{margin-top:30px;display:grid;gap:22px}
 .ev fieldset{border:0;padding:0;margin:0;min-width:0}
 .ev legend{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:11px;margin-bottom:12px;padding:0}
-.ev legend i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--gold-lo);color:var(--gold);font-size:10px;letter-spacing:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips label{position:relative;cursor:pointer}
 .chips input{position:absolute;opacity:0;pointer-events:none}
@@ -312,14 +311,13 @@ section{padding:clamp(84px,11vw,150px) 0;position:relative}
 @media (hover:hover){.chips label:hover span{color:var(--text);box-shadow:inset 0 0 0 1px rgba(236,230,216,.4)}}
 .chips input:checked + span{color:var(--gold-hi);background:rgba(216,171,69,.09);box-shadow:inset 0 0 0 1px var(--gold)}
 .chips input:focus-visible + span{outline:2px solid var(--gold-hi);outline-offset:2px}
-.ev input[type=text]{width:100%;max-width:420px;height:48px;padding:0 16px;border:0;border-radius:6px;background:rgba(0,0,0,.28);box-shadow:inset 0 0 0 1px rgba(236,230,216,.16);color:var(--text);font:inherit;font-size:16px;transition:box-shadow .3s}
-.ev input[type=text]::placeholder{color:#6f695f}
-.ev input[type=text]:focus{outline:0;box-shadow:inset 0 0 0 1px var(--gold)}
 .ev-out{border-left:2px solid var(--gold-lo);padding:12px 16px;background:rgba(0,0,0,.24);border-radius:0 6px 6px 0;transition:background .5s}
 .ev-out .mono{font-size:10px;color:var(--muted)}
 .cta-card .ev-out p{color:var(--text);margin-top:4px;font-size:16px;max-width:none}
 .ev-out.pulse{background:rgba(216,171,69,.1);transition-duration:.05s}
-.cta-card .ev .btn{margin-top:4px;justify-self:start}
+.ev-send{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap;margin-top:4px}
+.ev-mail{color:var(--muted);font-size:15px;text-decoration:underline;text-decoration-color:rgba(236,230,216,.25);text-underline-offset:4px;transition:color .3s,text-decoration-color .3s}
+.ev-mail:hover{color:var(--text);text-decoration-color:var(--gold)}
 
 footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:8px 28px;flex-wrap:wrap;align-items:center}
@@ -424,7 +422,7 @@ footer .wrap > span:nth-child(2){font-size:12.5px;order:3;flex-basis:100%}
         <p class="lead h-fade">Vigilancia física, control de accesos y custodia para empresas, industrias, consorcios y comercios. Personal uniformado y capacitado, todos los días del año.</p>
         <div class="hero-ctas h-fade">
           <a class="btn btn-primary magnetic" data-wa href="#"><span class="chip"><svg><use href="#wa"/></svg></span>Pedir evaluación<span class="opt">&nbsp;por WhatsApp</span><svg class="arrow"><use href="#arrow"/></svg></a>
-          <a class="btn btn-ghost magnetic" href="tel:+541151182434"><span class="chip"><svg><use href="#phone"/></svg></span>Llamar ahora</a>
+          <a class="btn btn-ghost magnetic" href="tel:+541128464110"><span class="chip"><svg><use href="#phone"/></svg></span>Llamar ahora</a>
         </div>
         <div class="facts h-fade">
           <div><b class="wide"><span data-count="24">24</span><small>h</small></b><span>Atención permanente</span></div>
@@ -451,8 +449,8 @@ footer .wrap > span:nth-child(2){font-size:12.5px;order:3;flex-basis:100%}
         <span class="mon-cam mono">Puesto 04</span><span class="mon-rec mono">En servicio</span><h3>Comercios</h3><span class="mon-st mono">Reporte 21:47</span></li>
       <li class="mon"><img src="assets/mon/consorcios.webp" alt="Vigilador en la puerta de acceso de un edificio" width="640" height="400" loading="lazy" decoding="async">
         <span class="mon-cam mono">Puesto 05</span><span class="mon-rec mono">En servicio</span><h3>Consorcios</h3><span class="mon-st mono">Reporte 22:03</span></li>
-      <li class="mon"><img src="assets/mon/barrios.webp" alt="Garita de control en el ingreso de un barrio privado" width="640" height="400" loading="lazy" decoding="async">
-        <span class="mon-cam mono">Puesto 06</span><span class="mon-rec mono">En servicio</span><h3>Barrios privados</h3><span class="mon-st mono">Reporte 21:55</span></li>
+      <li class="mon"><img src="assets/mon/barrios.webp" alt="Garita de control en el ingreso de un complejo residencial" width="640" height="400" loading="lazy" decoding="async">
+        <span class="mon-cam mono">Puesto 06</span><span class="mon-rec mono">En servicio</span><h3>Complejos residenciales</h3><span class="mon-st mono">Reporte 21:55</span></li>
       <li class="mon"><img src="assets/mon/depositos.webp" alt="Vigilador controlando el portón de un depósito" width="640" height="400" loading="lazy" decoding="async">
         <span class="mon-cam mono">Puesto 07</span><span class="mon-rec mono">En servicio</span><h3>Depósitos</h3><span class="mon-st mono">Reporte 22:04</span></li>
       <li class="mon"><img src="assets/mon/educacion.webp" alt="Dos vigiladores coordinando en el ingreso de una institución" width="640" height="400" loading="lazy" decoding="async">
@@ -581,36 +579,27 @@ footer .wrap > span:nth-child(2){font-size:12.5px;order:3;flex-basis:100%}
         <div>
           <div class="eyebrow mono">Contacto</div>
           <h2 class="h2 wide">Pida una evaluación de seguridad.</h2>
-          <p>Marque tres datos y le dejamos el mensaje listo. Le respondemos con una propuesta personalizada.</p>
+          <p>Elija qué necesita proteger y le dejamos el mensaje listo. Le respondemos con una propuesta personalizada.</p>
           <form class="ev" id="ev" autocomplete="off">
-            <fieldset><legend class="mono"><i>1</i>¿Qué necesita proteger?</legend>
+            <fieldset><legend class="mono">¿Qué necesita proteger?</legend>
               <div class="chips">
                 <label><input type="radio" name="lugar" value="un edificio o consorcio"><span>Edificio o consorcio</span></label>
                 <label><input type="radio" name="lugar" value="una empresa u oficina"><span>Empresa u oficina</span></label>
+                <label><input type="radio" name="lugar" value="un comercio"><span>Comercio</span></label>
                 <label><input type="radio" name="lugar" value="una planta industrial o depósito"><span>Planta o depósito</span></label>
                 <label><input type="radio" name="lugar" value="una obra en construcción"><span>Obra</span></label>
-                <label><input type="radio" name="lugar" value="un barrio privado"><span>Barrio privado</span></label>
                 <label><input type="radio" name="lugar" value="un evento"><span>Evento</span></label>
               </div>
             </fieldset>
-            <fieldset><legend class="mono"><i>2</i>¿En qué horario?</legend>
-              <div class="chips">
-                <label><input type="radio" name="horario" value="con cobertura las 24 horas"><span>Las 24 h</span></label>
-                <label><input type="radio" name="horario" value="solo de noche"><span>Solo de noche</span></label>
-                <label><input type="radio" name="horario" value="los fines de semana"><span>Fines de semana</span></label>
-                <label><input type="radio" name="horario" value="con horario a definir"><span>A definir</span></label>
-              </div>
-            </fieldset>
-            <fieldset><legend class="mono"><i>3</i><label for="evZona">¿Dónde?</label></legend>
-              <input type="text" id="evZona" name="zona" maxlength="60" placeholder="Barrio o localidad (ej.: Palermo)" enterkeyhint="send">
-            </fieldset>
             <div class="ev-out" aria-live="polite"><span class="mono">Su mensaje</span><p id="evMsg">Hola, quiero pedir una evaluación de seguridad.</p></div>
-            <a class="btn btn-primary magnetic" id="evGo" href="#" target="_blank" rel="noopener"><span class="chip"><svg><use href="#wa"/></svg></span>Enviar por WhatsApp<svg class="arrow"><use href="#arrow"/></svg></a>
+            <div class="ev-send">
+              <a class="btn btn-primary magnetic" id="evGo" href="#" target="_blank" rel="noopener"><span class="chip"><svg><use href="#wa"/></svg></span>Enviar por WhatsApp<svg class="arrow"><use href="#arrow"/></svg></a>
+              <a class="ev-mail" id="evMail" href="mailto:lyaseguridadventas@gmail.com">o envíelo por mail</a>
+            </div>
           </form>
         </div>
         <div class="contact">
-          <a href="tel:+541151182434"><span class="mono">Teléfono / WhatsApp</span><b>11 5118-2434</b></a>
-          <a href="tel:+541128931692"><span class="mono">Teléfono / WhatsApp</span><b>11 2893-1692</b></a>
+          <a href="tel:+541128464110"><span class="mono">Teléfono / WhatsApp · 24 h</span><b>11 2846-4110</b></a>
           <a href="mailto:lyaseguridadventas@gmail.com"><span class="mono">Email comercial</span><b>lyaseguridadventas@gmail.com</b></a>
           <a href="https://www.instagram.com/seguridadprivada_lya/" target="_blank" rel="noopener"><span class="mono">Instagram</span><b>@seguridadprivada_lya</b></a>
           <p class="hab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.6-4.6 1.4 1.4-6 6Z"/></svg><span>Empresa habilitada por el Gobierno de la Ciudad · Registro de Seguridad Privada</span></p>
@@ -635,30 +624,24 @@ footer .wrap > span:nth-child(2){font-size:12.5px;order:3;flex-basis:100%}
 <script>
 (() => {
   // ---------- WhatsApp: número y mensaje en un solo lugar ----------
-  const WA_NUMBER = '5491151182434';
+  const WA_NUMBER = '5491128464110';
   const WA_TEXT = 'Hola, quiero pedir una evaluación de seguridad para mi ';
   const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(WA_TEXT)}`;
   document.querySelectorAll('[data-wa]').forEach(a => { a.href = waUrl; a.target = '_blank'; a.rel = 'noopener'; });
 
   // ---------- Contacto: el mensaje se arma con lo que marca el visitante ----------
-  const ev = document.getElementById('ev'), evMsg = document.getElementById('evMsg'), evGo = document.getElementById('evGo'), evOut = evMsg.parentNode;
-  const compose = ({ lugar, horario, zona }) => {
-    let m = 'Hola, quiero pedir una evaluación de seguridad';
-    if (lugar) m += ` para ${lugar}`;
-    if (zona) m += ` en ${zona}`;
-    if (horario) m += `, ${horario}`;
-    return m + '.';
-  };
+  const ev = document.getElementById('ev'), evMsg = document.getElementById('evMsg'), evGo = document.getElementById('evGo'), evMail = document.getElementById('evMail'), evOut = evMsg.parentNode;
+  const MAIL = 'lyaseguridadventas@gmail.com';
+  const compose = lugar => `Hola, quiero pedir una evaluación de seguridad${lugar ? ` para ${lugar}` : ''}.`;
   const evUpdate = flash => {
-    const d = new FormData(ev);
-    const msg = compose({ lugar: d.get('lugar'), horario: d.get('horario'), zona: (d.get('zona') || '').trim().replace(/\s+/g, ' ') });
+    const msg = compose(new FormData(ev).get('lugar'));
     evMsg.textContent = msg;
     evGo.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+    evMail.href = `mailto:${MAIL}?subject=${encodeURIComponent('Pedido de evaluación de seguridad')}&body=${encodeURIComponent(msg)}`;
     if (flash) { evOut.classList.add('pulse'); setTimeout(() => evOut.classList.remove('pulse'), 120); }
   };
   ev.addEventListener('change', () => evUpdate(true));
-  ev.addEventListener('input', () => evUpdate(false));
-  ev.addEventListener('submit', e => { e.preventDefault(); evUpdate(false); open(evGo.href, '_blank', 'noopener'); });
+  ev.addEventListener('submit', e => e.preventDefault());
   evUpdate(false);
 
   // ---------- Relojes (hora de Buenos Aires) ----------
