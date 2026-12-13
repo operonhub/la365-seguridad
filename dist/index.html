@@ -154,14 +154,17 @@ header.solid{background:rgba(11,11,12,.82);backdrop-filter:blur(12px) saturate(1
 /* ================= SECTORES: muro de monitores ================= */
 .monitors{background:var(--panel);border-block:1px solid var(--line)}
 .wall{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:10px;background:#070707;border-radius:6px;box-shadow:inset 0 0 0 1px #1f1d1a,0 40px 80px -40px #000}
-.mon{position:relative;aspect-ratio:16/10;background:radial-gradient(120% 90% at 50% 40%,#141312,#0a0a0a);border-radius:3px;overflow:hidden;isolation:isolate;color:var(--gold);transition:box-shadow .4s}
+/* .mon es el monitor (vidrio apagado); .mon-scr es la imagen encendida, que se abre desde una línea al prenderse */
+.mon{position:relative;aspect-ratio:16/10;background:linear-gradient(160deg,rgba(255,255,255,.04),transparent 42%),radial-gradient(120% 90% at 50% 40%,#121110,#080808);border-radius:3px;overflow:hidden;isolation:isolate;color:var(--gold)}
+.mon-scr{position:absolute;inset:0;z-index:1}
 .mon img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) sepia(.32) contrast(1.18) brightness(.62);transform:scale(1.06);transition:filter .5s,transform 9s linear}
 .mon.on img{transform:scale(1.01)}
 .mon-st{position:absolute;right:11px;top:25px;z-index:4;font-size:9px;letter-spacing:.14em;color:#8f887a}
 .zz,.zz *,.zz *::before,.zz *::after{animation-play-state:paused!important}
 .mon::before{content:"";position:absolute;inset:-50%;z-index:2;pointer-events:none;background-image:var(--noise);opacity:.07;animation:static .4s steps(4) infinite;transition:opacity .35s}
-.mon::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px),linear-gradient(rgba(0,0,0,.55),transparent 28%,transparent 55%,rgba(0,0,0,.85)),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.6))}
-.mon.boot::before{opacity:.85}
+.mon-nz{position:absolute;inset:-50%;z-index:2;pointer-events:none;background-image:var(--noise);opacity:0;animation:static .4s steps(4) infinite}
+.mon-fl{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse at center,#fff8e6,#e9dcc0 60%,#bfae8a);opacity:0}
+.mon-fx{position:absolute;inset:0;z-index:3;pointer-events:none;transition:box-shadow .4s;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px),linear-gradient(rgba(0,0,0,.55),transparent 28%,transparent 55%,rgba(0,0,0,.85)),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.6))}
 @keyframes static{25%{transform:translate(-7%,4%)}50%{transform:translate(5%,-6%)}75%{transform:translate(-3%,-2%)}}
 .mon-cam,.mon-rec{position:absolute;top:9px;z-index:4;font-size:10px;letter-spacing:.14em;color:#bdb6a7}
 .mon-cam{left:11px}
@@ -170,7 +173,7 @@ header.solid{background:rgba(11,11,12,.82);backdrop-filter:blur(12px) saturate(1
 .mon-rec::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 6px var(--gold);animation:blink 2.4s steps(2) infinite}
 .mon h3{position:absolute;left:11px;bottom:8px;z-index:4;font-size:clamp(13px,1.15vw,16px);font-weight:700;letter-spacing:-.005em;line-height:1.15;color:var(--text)}
 @media (hover:hover){
-  .mon:hover{box-shadow:inset 0 0 0 1px var(--gold)}
+  .mon:hover .mon-fx{box-shadow:inset 0 0 0 1px var(--gold)}
   .mon:hover img{filter:grayscale(.15) sepia(.15) contrast(1.08) brightness(.85);animation:jitter .5s steps(2) 1}
 }
 @keyframes jitter{25%{transform:translate(2px,-1px)}50%{transform:translate(-2px,1px)}75%{transform:translate(1px,0)}}
@@ -455,22 +458,22 @@ footer .wrap > span:nth-child(2){font-size:12.5px;order:3;flex-basis:100%}
         <p class="rv">Empresas, industrias, consorcios y eventos. Cada objetivo tiene personal propio en el lugar, y desde la central lo supervisamos las 24 horas.</p>
       </div>
       <ul class="wall" id="wall">
-      <li class="mon"><img src="assets/mon/empresas.webp" alt="Vigilador en el hall de acceso de un edificio corporativo" width="640" height="400" loading="lazy" decoding="async">
-        <span class="mon-cam mono">Puesto 02</span><span class="mon-rec mono">En servicio</span><h3>Empresas</h3><span class="mon-st mono">Reporte 21:58</span></li>
-      <li class="mon"><img src="assets/mon/industrias.webp" alt="Vigilador de L&amp;A 365 en el ingreso de una planta industrial" width="640" height="400" loading="lazy" decoding="async">
-        <span class="mon-cam mono">Puesto 03</span><span class="mon-rec mono">En servicio</span><h3>Industrias</h3><span class="mon-st mono">Reporte 22:01</span></li>
-      <li class="mon"><img src="assets/mon/comercios.webp" alt="Vigilador recorriendo el salón de un comercio" width="640" height="400" loading="lazy" decoding="async">
-        <span class="mon-cam mono">Puesto 04</span><span class="mon-rec mono">En servicio</span><h3>Comercios</h3><span class="mon-st mono">Reporte 21:47</span></li>
-      <li class="mon"><img src="assets/mon/consorcios.webp" alt="Vigilador en la puerta de acceso de un edificio" width="640" height="400" loading="lazy" decoding="async">
-        <span class="mon-cam mono">Puesto 05</span><span class="mon-rec mono">En servicio</span><h3>Consorcios</h3><span class="mon-st mono">Reporte 22:03</span></li>
-      <li class="mon"><img src="assets/mon/barrios.webp" alt="Garita de control en el ingreso de un complejo residencial" width="640" height="400" loading="lazy" decoding="async">
-        <span class="mon-cam mono">Puesto 06</span><span class="mon-rec mono">En servicio</span><h3>Complejos residenciales</h3><span class="mon-st mono">Reporte 21:55</span></li>
-      <li class="mon"><img src="assets/mon/depositos.webp" alt="Vigilador controlando el portón de un depósito" width="640" height="400" loading="lazy" decoding="async">
-        <span class="mon-cam mono">Puesto 07</span><span class="mon-rec mono">En servicio</span><h3>Depósitos</h3><span class="mon-st mono">Reporte 22:04</span></li>
-      <li class="mon"><img src="assets/mon/educacion.webp" alt="Dos vigiladores coordinando en el ingreso de una institución" width="640" height="400" loading="lazy" decoding="async">
-        <span class="mon-cam mono">Puesto 08</span><span class="mon-rec mono">En servicio</span><h3>Instituciones educativas</h3><span class="mon-st mono">Reporte 21:52</span></li>
-      <li class="mon"><img src="assets/mon/eventos.webp" alt="Vigilador supervisando al público en un evento" width="640" height="400" loading="lazy" decoding="async">
-        <span class="mon-cam mono">Puesto 09</span><span class="mon-rec mono">En servicio</span><h3>Eventos</h3><span class="mon-st mono">Reporte 22:00</span></li>
+      <li class="mon"><div class="mon-scr"><img src="assets/mon/empresas.webp" alt="Vigilador en el hall de acceso de un edificio corporativo" width="640" height="400" loading="lazy" decoding="async">
+        <span class="mon-cam mono">Puesto 02</span><span class="mon-rec mono">En servicio</span><h3>Empresas</h3><span class="mon-st mono">Reporte 21:58</span><i class="mon-nz"></i><i class="mon-fx"></i><i class="mon-fl"></i></div></li>
+      <li class="mon"><div class="mon-scr"><img src="assets/mon/industrias.webp" alt="Vigilador de L&amp;A 365 en el ingreso de una planta industrial" width="640" height="400" loading="lazy" decoding="async">
+        <span class="mon-cam mono">Puesto 03</span><span class="mon-rec mono">En servicio</span><h3>Industrias</h3><span class="mon-st mono">Reporte 22:01</span><i class="mon-nz"></i><i class="mon-fx"></i><i class="mon-fl"></i></div></li>
+      <li class="mon"><div class="mon-scr"><img src="assets/mon/comercios.webp" alt="Vigilador recorriendo el salón de un comercio" width="640" height="400" loading="lazy" decoding="async">
+        <span class="mon-cam mono">Puesto 04</span><span class="mon-rec mono">En servicio</span><h3>Comercios</h3><span class="mon-st mono">Reporte 21:47</span><i class="mon-nz"></i><i class="mon-fx"></i><i class="mon-fl"></i></div></li>
+      <li class="mon"><div class="mon-scr"><img src="assets/mon/consorcios.webp" alt="Vigilador en la puerta de acceso de un edificio" width="640" height="400" loading="lazy" decoding="async">
+        <span class="mon-cam mono">Puesto 05</span><span class="mon-rec mono">En servicio</span><h3>Consorcios</h3><span class="mon-st mono">Reporte 22:03</span><i class="mon-nz"></i><i class="mon-fx"></i><i class="mon-fl"></i></div></li>
+      <li class="mon"><div class="mon-scr"><img src="assets/mon/barrios.webp" alt="Garita de control en el ingreso de un complejo residencial" width="640" height="400" loading="lazy" decoding="async">
+        <span class="mon-cam mono">Puesto 06</span><span class="mon-rec mono">En servicio</span><h3>Complejos residenciales</h3><span class="mon-st mono">Reporte 21:55</span><i class="mon-nz"></i><i class="mon-fx"></i><i class="mon-fl"></i></div></li>
+      <li class="mon"><div class="mon-scr"><img src="assets/mon/depositos.webp" alt="Vigilador controlando el portón de un depósito" width="640" height="400" loading="lazy" decoding="async">
+        <span class="mon-cam mono">Puesto 07</span><span class="mon-rec mono">En servicio</span><h3>Depósitos</h3><span class="mon-st mono">Reporte 22:04</span><i class="mon-nz"></i><i class="mon-fx"></i><i class="mon-fl"></i></div></li>
+      <li class="mon"><div class="mon-scr"><img src="assets/mon/educacion.webp" alt="Dos vigiladores coordinando en el ingreso de una institución" width="640" height="400" loading="lazy" decoding="async">
+        <span class="mon-cam mono">Puesto 08</span><span class="mon-rec mono">En servicio</span><h3>Instituciones educativas</h3><span class="mon-st mono">Reporte 21:52</span><i class="mon-nz"></i><i class="mon-fx"></i><i class="mon-fl"></i></div></li>
+      <li class="mon"><div class="mon-scr"><img src="assets/mon/eventos.webp" alt="Vigilador supervisando al público en un evento" width="640" height="400" loading="lazy" decoding="async">
+        <span class="mon-cam mono">Puesto 09</span><span class="mon-rec mono">En servicio</span><h3>Eventos</h3><span class="mon-st mono">Reporte 22:00</span><i class="mon-nz"></i><i class="mon-fx"></i><i class="mon-fl"></i></div></li>
       </ul>
     </div>
   </section>
@@ -791,17 +794,46 @@ footer .wrap > span:nth-child(2){font-size:12.5px;order:3;flex-basis:100%}
   });
   gsap.utils.toArray('.rv').forEach(el => gsap.from(el, { y: 34, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%' } }));
 
-  // ---------- Monitores: se encienden uno por uno (línea de tubo → estática → imagen) ----------
-  const mons = gsap.utils.toArray('.mon');
-  gsap.set(mons, { clipPath: 'inset(50% 0% 50% 0%)' });
+  // ---------- Monitores: la central se enciende ----------
+  // Las fotos se piden mucho antes de llegar (1.500 px) y cada monitor espera a tener su imagen
+  // decodificada antes de prenderse: nunca se abre una pantalla vacía. Mientras tanto se ve apagado.
+  // Secuencia de tubo: línea de luz → se abre → destello y estática → la imagen entra titilando → textos.
+  const wall = document.querySelector('.wall'), mons = gsap.utils.toArray('.mon');
+  const ready = new Map(mons.map(m => {
+    const img = m.querySelector('img');
+    return [m, new Promise(ok => {
+      const done = () => (img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(ok);
+      img.complete && img.naturalWidth ? done() : img.addEventListener('load', done, { once: true });
+      img.addEventListener('error', ok, { once: true });
+      setTimeout(ok, 2500); // red muy lenta: se prende igual
+    })];
+  }));
+  new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { mons.forEach(m => { const i = m.querySelector('img'); i.fetchPriority = 'low'; i.loading = 'eager'; }); io.disconnect(); } },
+    { rootMargin: '1500px 0px' }).observe(wall);
+  const scrOf = m => m.querySelector('.mon-scr'), hudOf = m => m.querySelectorAll('.mon-cam, .mon-st, h3');
+  gsap.set(mons.map(scrOf), { clipPath: 'inset(50% 50% 50% 50%)' });
+  gsap.set(mons.map(hudOf), { opacity: 0 });
   const powerOn = m => {
-    m.classList.add('boot');
+    const img = m.querySelector('img');
     gsap.timeline()
-      .fromTo(m, { clipPath: 'inset(49.6% 0% 49.6% 0%)', filter: 'brightness(4)' }, { clipPath: 'inset(49.6% 0% 49.6% 0%)', duration: .08 })
-      .to(m, { clipPath: 'inset(0% 0% 0% 0%)', filter: 'brightness(1)', duration: .45, ease: 'expo.out' })
-      .add(() => { m.classList.remove('boot'); m.classList.add('on'); }, '+=.25');
+      .set(m.querySelector('.mon-fl'), { opacity: 1 })
+      .to(scrOf(m), { clipPath: 'inset(49.3% 0% 49.3% 0%)', duration: .18, ease: 'power2.out' })
+      .to(scrOf(m), { clipPath: 'inset(0% 0% 0% 0%)', duration: .5, ease: 'expo.out' })
+      .to(m.querySelector('.mon-fl'), { opacity: 0, duration: .28, ease: 'power3.out' }, '<.04')
+      .fromTo(m.querySelector('.mon-nz'), { opacity: .9 }, { opacity: 0, duration: .9, ease: 'steps(6)' }, '<')
+      .fromTo(img, { opacity: 0 }, { opacity: 1, duration: .55, ease: 'steps(5)' }, '<.1')
+      .add(() => m.classList.add('on'), '<.25')
+      .to(hudOf(m), { opacity: 1, duration: .24, ease: 'steps(3)', stagger: .07 }, '<');
   };
-  ScrollTrigger.batch(mons, { start: 'top 88%', once: true, onEnter: batch => batch.forEach((m, i) => gsap.delayedCall(i * .14, powerOn, [m])) });
+  // Se prenden en orden de recorrido (no fila por fila), cada uno apenas tiene su imagen.
+  let queue = Promise.resolve();
+  const boot = list => list.forEach(m => {
+    queue = queue.then(() => Promise.race([ready.get(m), new Promise(r => setTimeout(r, 900))]))
+                 .then(() => { powerOn(m); return new Promise(r => setTimeout(r, 110)); });
+  });
+  const order = [0, 5, 2, 7, 1, 4, 6, 3]; // escritorio: salteado, como una central que va levantando cámaras
+  if (desk.matches) ScrollTrigger.create({ trigger: wall, start: 'top 82%', once: true, onEnter: () => boot(order.map(i => mons[i])) });
+  else ScrollTrigger.batch(mons, { start: 'top 92%', once: true, onEnter: boot });
 
   // ---------- Método: el libro de novedades se escribe solo, entrada por entrada ----------
   // Cada renglón aparece palabra por palabra cuando entra en pantalla. Las entradas se encolan:
